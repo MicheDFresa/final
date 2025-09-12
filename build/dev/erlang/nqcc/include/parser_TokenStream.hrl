@@ -1,0 +1,1 @@
+-record(token_stream, {tokens :: list(tokens:token()), position :: integer()}).
