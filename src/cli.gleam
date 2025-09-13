@@ -5,6 +5,7 @@ import gleam/io
 import gleam/result
 import glint
 import settings
+import simplifile
 
 /// Configuration structure for compiler invocation
 ///
@@ -144,6 +145,18 @@ fn nqcc_command(command_handler: fn(Config) -> Nil) -> glint.Command(Nil) {
     |> glint.flag_help("Clean intermediate (.s, .o) and executable files"),
   )
 
+  use clean_ast_flag <- glint.flag(
+    glint.bool_flag("clean-ast")
+    |> glint.flag_default(False)
+    |> glint.flag_help("Clean AST output file (ast_output.txt)"),
+  )
+
+  use clean_test_ast_flag <- glint.flag(
+    glint.bool_flag("clean-test-ast")
+    |> glint.flag_default(False)
+    |> glint.flag_help("Clean test AST output file (ast_output_test.txt)"),
+  )
+
   use target_opt <- glint.flag(
     glint.string_flag("target")
     |> glint.flag_default("osx")
@@ -158,6 +171,8 @@ fn nqcc_command(command_handler: fn(Config) -> Nil) -> glint.Command(Nil) {
   let assert Ok(assembly) = assembly_flag(flags)
   let assert Ok(object) = object_flag(flags)
   let assert Ok(clean) = clean_flag(flags)
+  let assert Ok(clean_ast) = clean_ast_flag(flags)
+  let assert Ok(clean_test_ast) = clean_test_ast_flag(flags)
   let assert Ok(target_str) = target_opt(flags)
 
   case args {
@@ -167,22 +182,39 @@ fn nqcc_command(command_handler: fn(Config) -> Nil) -> glint.Command(Nil) {
       io.println("Error: No source file provided")
     }
     [src_file, ..] -> {
-      // Parse and validate all flags into structured configuration
-      // Delegate to command_handler for actual compilation logic
-      case
-        parse_config(
-          lex,
-          parse,
-          codegen,
-          assembly,
-          object,
-          clean,
-          target_str,
-          src_file,
-        )
-      {
-        Ok(config) -> command_handler(config)
-        Error(e) -> io.println("Error: " <> e)
+      // Handle specific clean commands first
+      case clean_ast {
+        True -> {
+          // Clean only ast_output.txt
+          let _ = simplifile.delete("ast_output.txt")
+          io.println("Cleaned: ast_output.txt")
+        }
+        False -> case clean_test_ast {
+          True -> {
+            // Clean only ast_output_test.txt
+            let _ = simplifile.delete("ast_output_test.txt") 
+            io.println("Cleaned: ast_output_test.txt")
+          }
+          False -> {
+            // Parse and validate all flags into structured configuration
+            // Delegate to command_handler for actual compilation logic
+            case
+              parse_config(
+                lex,
+                parse,
+                codegen,
+                assembly,
+                object,
+                clean,
+                target_str,
+                src_file,
+              )
+            {
+              Ok(config) -> command_handler(config)
+              Error(e) -> io.println("Error: " <> e)
+            }
+          }
+        }
       }
     }
   }

@@ -1,6 +1,6 @@
 -module(glint).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/glint.gleam").
+-define(FILEPATH, "src\\glint.gleam").
 -export([pretty_help/2, with_name/2, without_exit/1, as_module/1, with_indent_width/2, with_max_output_width/2, with_min_first_column_width/2, with_column_gap/2, global_help/2, map_command/2, command_help/2, unnamed_args/2, named_arg/2, default_pretty_help/0, flag_constraint/2, flag_help/2, flag_default/2, flag/2, command/1, get_flag/2, int_flag/1, ints_flag/1, bool_flag/1, string_flag/1, strings_flag/1, float_flag/1, floats_flag/1, path_help/3, add/3, group_flag/3, new/0, execute/2, run_and_handle/3, run/2]).
 -export_type([config/0, pretty_help/0, glint/1, args_count/0, command/1, internal_command/1, named_args/0, command_node/1, out/1, value/0, flag/1, flag_internals/1, flag_entry/0, flags/0]).
 
@@ -79,7 +79,7 @@
 
 -opaque flags() :: {flags, gleam@dict:dict(binary(), flag_entry())}.
 
--file("src/glint.gleam", 63).
+-file("src\\glint.gleam", 63).
 ?DOC(
     " Enable custom colours for help text headers.\n"
     "\n"
@@ -103,7 +103,7 @@ pretty_help(Glint, Pretty) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 71).
+-file("src\\glint.gleam", 71).
 ?DOC(
     " Give the current glint application a name.\n"
     "\n"
@@ -127,7 +127,7 @@ with_name(Glint, Name) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 79).
+-file("src\\glint.gleam", 79).
 ?DOC(
     " By default, Glint exits with error status 1 when an error is encountered (eg. invalid flag or command not found)\n"
     "\n"
@@ -151,7 +151,7 @@ without_exit(Glint) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 87).
+-file("src\\glint.gleam", 87).
 ?DOC(
     " Adjust the generated help text to reflect that the current glint app should be run as a gleam module.\n"
     "\n"
@@ -175,7 +175,7 @@ as_module(Glint) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 96).
+-file("src\\glint.gleam", 96).
 ?DOC(
     " Adjusts the indent width used to indent content under the usage, flags,\n"
     " and subcommands headings in the help output.\n"
@@ -200,7 +200,7 @@ with_indent_width(Glint, Indent_width) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 104).
+-file("src\\glint.gleam", 104).
 ?DOC(
     " Adjusts the output width at which help text will wrap onto a new line.\n"
     "\n"
@@ -224,7 +224,7 @@ with_max_output_width(Glint, Max_output_width) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 112).
+-file("src\\glint.gleam", 112).
 ?DOC(
     " Adjusts the minimum width of the column containing flag and command names in the help output.\n"
     "\n"
@@ -248,7 +248,7 @@ with_min_first_column_width(Glint, Min_first_column_width) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 123).
+-file("src\\glint.gleam", 123).
 ?DOC(
     " Adjusts the size of the gap between columns in the help output.\n"
     "\n"
@@ -272,7 +272,7 @@ with_column_gap(Glint, Column_gap) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 240).
+-file("src\\glint.gleam", 240).
 ?DOC(
     " Set help text for the application as a whole.\n"
     "\n"
@@ -303,7 +303,7 @@ global_help(Glint, Description) ->
         end,
         erlang:element(3, Glint)}.
 
--file("src/glint.gleam", 289).
+-file("src\\glint.gleam", 289).
 ?DOC(" Trim each path element and remove any resulting empty strings.\n").
 -spec sanitize_path(list(binary())) -> list(binary()).
 sanitize_path(Path) ->
@@ -311,7 +311,7 @@ sanitize_path(Path) ->
     _pipe@1 = gleam@list:map(_pipe, fun gleam@string:trim/1),
     gleam@list:filter(_pipe@1, fun(S) -> S /= <<""/utf8>> end).
 
--file("src/glint.gleam", 322).
+-file("src\\glint.gleam", 322).
 ?DOC(
     " Map the output of a [`Command`](#Command)\n"
     "\n"
@@ -328,7 +328,7 @@ map_command(Command, Fun) ->
         erlang:element(5, Command),
         erlang:element(6, Command)}.
 
--file("src/glint.gleam", 340).
+-file("src\\glint.gleam", 340).
 ?DOC(
     " Attach a helptext description to a [`Command(a)`](#Command)\n"
     "\n"
@@ -348,7 +348,7 @@ command_help(Desc, F) ->
         erlang:element(5, _record),
         erlang:element(6, _record)}.
 
--file("src/glint.gleam", 359).
+-file("src\\glint.gleam", 359).
 ?DOC(
     " Specify a specific number of unnamed args that a given command expects.\n"
     "\n"
@@ -375,7 +375,7 @@ unnamed_args(Count, F) ->
         {some, Count},
         erlang:element(6, _record)}.
 
--file("src/glint.gleam", 387).
+-file("src\\glint.gleam", 387).
 ?DOC(
     " Add a list of named arguments to a [`Command(a)`](#Command). The value can be retrieved from the command's [`NamedArgs`](#NamedArgs)\n"
     "\n"
@@ -419,10 +419,10 @@ named_arg(Name, F) ->
                                     function => <<"named_arg"/utf8>>,
                                     line => 394,
                                     value => _assert_fail,
-                                    start => 11174,
-                                    'end' => 11230,
-                                    pattern_start => 11185,
-                                    pattern_end => 11192})
+                                    start => 11567,
+                                    'end' => 11623,
+                                    pattern_start => 11578,
+                                    pattern_end => 11585})
                 end,
                 Arg@1
             end
@@ -435,7 +435,7 @@ named_arg(Name, F) ->
         erlang:element(5, Cmd),
         [Name | erlang:element(6, Cmd)]}.
 
--file("src/glint.gleam", 519).
+-file("src\\glint.gleam", 519).
 -spec args_compare(args_count(), integer()) -> {ok, nil} | {error, snag:snag()}.
 args_compare(Expected, Actual) ->
     gleam@result:map_error(case Expected of
@@ -460,7 +460,7 @@ args_compare(Expected, Actual) ->
             )
         end).
 
--file("src/glint.gleam", 642).
+-file("src\\glint.gleam", 642).
 ?DOC(
     " Default colouring for help text.\n"
     "\n"
@@ -482,10 +482,10 @@ default_pretty_help() ->
                         function => <<"default_pretty_help"/utf8>>,
                         line => 643,
                         value => _assert_fail,
-                        start => 18767,
-                        'end' => 18830,
-                        pattern_start => 18778,
-                        pattern_end => 18794})
+                        start => 19409,
+                        'end' => 19472,
+                        pattern_start => 19420,
+                        pattern_end => 19436})
     end,
     Flags_colour@1 = case gleam_community@colour:from_rgb255(255, 175, 243) of
         {ok, Flags_colour} -> Flags_colour;
@@ -497,10 +497,10 @@ default_pretty_help() ->
                         function => <<"default_pretty_help"/utf8>>,
                         line => 644,
                         value => _assert_fail@1,
-                        start => 18833,
-                        'end' => 18896,
-                        pattern_start => 18844,
-                        pattern_end => 18860})
+                        start => 19476,
+                        'end' => 19539,
+                        pattern_start => 19487,
+                        pattern_end => 19503})
     end,
     Subcommands_colour@1 = case gleam_community@colour:from_rgb255(
         252,
@@ -516,14 +516,14 @@ default_pretty_help() ->
                         function => <<"default_pretty_help"/utf8>>,
                         line => 645,
                         value => _assert_fail@2,
-                        start => 18899,
-                        'end' => 18968,
-                        pattern_start => 18910,
-                        pattern_end => 18932})
+                        start => 19543,
+                        'end' => 19612,
+                        pattern_start => 19554,
+                        pattern_end => 19576})
     end,
     {pretty_help, Usage_colour@1, Flags_colour@1, Subcommands_colour@1}.
 
--file("src/glint.gleam", 717).
+-file("src\\glint.gleam", 717).
 ?DOC(" generate the string representation for the type of a flag\n").
 -spec flag_type_info(flag_entry()) -> binary().
 flag_type_info(Flag) ->
@@ -550,7 +550,7 @@ flag_type_info(Flag) ->
             <<"STRING"/utf8>>
     end.
 
--file("src/glint.gleam", 744).
+-file("src\\glint.gleam", 744).
 ?DOC(" build the help representation for a list of subcommands\n").
 -spec build_subcommands_help(gleam@dict:dict(binary(), command_node(any()))) -> list(glint@internal@help:metadata()).
 build_subcommands_help(Subcommands) ->
@@ -562,7 +562,7 @@ build_subcommands_help(Subcommands) ->
         end
     ).
 
--file("src/glint.gleam", 893).
+-file("src\\glint.gleam", 893).
 ?DOC(" initialize custom builders using a Value constructor and a parsing function\n").
 -spec new_builder(
     binary(),
@@ -573,7 +573,7 @@ build_subcommands_help(Subcommands) ->
 new_builder(Name, Valuer, Getter, P) ->
     {flag, Name, <<""/utf8>>, P, Valuer, Getter, none}.
 
--file("src/glint.gleam", 911).
+-file("src\\glint.gleam", 911).
 ?DOC(" convert a (Flag(a) into its corresponding FlagEntry representation\n").
 -spec build_flag(flag(any())) -> flag_entry().
 build_flag(Fb) ->
@@ -583,7 +583,7 @@ build_flag(Fb) ->
         ),
         erlang:element(3, Fb)}.
 
--file("src/glint.gleam", 964).
+-file("src\\glint.gleam", 964).
 -spec attempt(
     {ok, HXU} | {error, HXV},
     fun((HXU) -> {ok, any()} | {error, HXV})
@@ -591,7 +591,7 @@ build_flag(Fb) ->
 attempt(Val, F) ->
     gleam@result:'try'(Val, fun(A) -> gleam@result:replace(F(A), A) end).
 
--file("src/glint.gleam", 957).
+-file("src\\glint.gleam", 957).
 ?DOC(
     " attach a Constraint(a) to a Parser(a,Snag)\n"
     " this function should not be used directly unless\n"
@@ -603,7 +603,7 @@ attempt(Val, F) ->
 wrap_with_constraint(P, Constraint) ->
     fun(Input) -> attempt(P(Input), Constraint) end.
 
--file("src/glint.gleam", 948).
+-file("src\\glint.gleam", 948).
 ?DOC(
     " Attach a constraint to a flag.\n"
     "\n"
@@ -645,7 +645,7 @@ flag_constraint(Builder, Constraint) ->
         erlang:element(6, Builder),
         erlang:element(7, Builder)}.
 
--file("src/glint.gleam", 993).
+-file("src\\glint.gleam", 993).
 ?DOC(
     " Attach a help text description to a flag.\n"
     "\n"
@@ -672,7 +672,7 @@ flag_help(Flag, Description) ->
         erlang:element(6, Flag),
         erlang:element(7, Flag)}.
 
--file("src/glint.gleam", 1006).
+-file("src\\glint.gleam", 1006).
 ?DOC(
     " Set the default value for a flag.\n"
     "\n"
@@ -693,12 +693,12 @@ flag_default(Flag, Default) ->
         erlang:element(6, Flag),
         {some, Default}}.
 
--file("src/glint.gleam", 1016).
+-file("src\\glint.gleam", 1016).
 -spec insert(flags(), binary(), flag_entry()) -> flags().
 insert(Flags, Name, Flag) ->
     {flags, gleam@dict:insert(erlang:element(2, Flags), Name, Flag)}.
 
--file("src/glint.gleam", 421).
+-file("src\\glint.gleam", 421).
 ?DOC(
     " Add a [`Flag(a)`](#Flag) to a [`Command(a)`](#Command)\n"
     "\n"
@@ -741,17 +741,17 @@ flag(Flag, F) ->
         erlang:element(5, Cmd),
         erlang:element(6, Cmd)}.
 
--file("src/glint.gleam", 1020).
+-file("src\\glint.gleam", 1020).
 -spec merge(flags(), flags()) -> flags().
 merge(A, B) ->
     {flags, maps:merge(erlang:element(2, A), erlang:element(2, B))}.
 
--file("src/glint.gleam", 1024).
+-file("src\\glint.gleam", 1024).
 -spec fold(flags(), HYJ, fun((HYJ, binary(), flag_entry()) -> HYJ)) -> HYJ.
 fold(Flags, Acc, F) ->
     gleam@dict:fold(erlang:element(2, Flags), Acc, F).
 
--file("src/glint.gleam", 731).
+-file("src\\glint.gleam", 731).
 ?DOC(" build the help representation for a list of flags\n").
 -spec build_flags_help(flags()) -> list(glint@internal@help:flag()).
 build_flags_help(Flags) ->
@@ -766,7 +766,7 @@ build_flags_help(Flags) ->
         end
     ).
 
--file("src/glint.gleam", 687).
+-file("src\\glint.gleam", 687).
 ?DOC(" build the help representation for a subtree of commands\n").
 -spec build_command_help(binary(), command_node(any())) -> glint@internal@help:command().
 build_command_help(Name, Node) ->
@@ -800,18 +800,18 @@ build_command_help(Name, Node) ->
         end,
         Named_args}.
 
--file("src/glint.gleam", 1028).
+-file("src\\glint.gleam", 1028).
 -spec new_flags() -> flags().
 new_flags() ->
     {flags, maps:new()}.
 
--file("src/glint.gleam", 278).
+-file("src\\glint.gleam", 278).
 ?DOC(" Helper for initializing empty commands\n").
 -spec empty_command() -> command_node(any()).
 empty_command() ->
     {command_node, none, maps:new(), new_flags(), <<""/utf8>>}.
 
--file("src/glint.gleam", 308).
+-file("src\\glint.gleam", 308).
 ?DOC(
     " Create a [Command(a)](#Command) from a [Runner(a)](#Runner).\n"
     "\n"
@@ -831,17 +831,17 @@ empty_command() ->
 command(Runner) ->
     {command, Runner, new_flags(), <<""/utf8>>, none, []}.
 
--file("src/glint.gleam", 1079).
+-file("src\\glint.gleam", 1079).
 -spec access_type_error(binary()) -> {ok, any()} | {error, snag:snag()}.
 access_type_error(Flag_type) ->
     snag:error(<<"cannot access flag as "/utf8, Flag_type/binary>>).
 
--file("src/glint.gleam", 1083).
+-file("src\\glint.gleam", 1083).
 -spec flag_not_provided_error() -> {ok, any()} | {error, snag:snag()}.
 flag_not_provided_error() ->
     snag:error(<<"no value provided"/utf8>>).
 
--file("src/glint.gleam", 1087).
+-file("src\\glint.gleam", 1087).
 -spec construct_value(
     binary(),
     flag_internals(HYQ),
@@ -857,7 +857,7 @@ construct_value(Input, Internal, Constructor) ->
         end
     ).
 
--file("src/glint.gleam", 1098).
+-file("src\\glint.gleam", 1098).
 ?DOC(" Computes the new flag value given the input and the expected flag type\n").
 -spec compute_flag(binary(), value()) -> {ok, value()} | {error, snag:snag()}.
 compute_flag(Input, Current) ->
@@ -928,12 +928,12 @@ compute_flag(Input, Current) ->
     end(_pipe),
     snag:context(_pipe@1, <<"failed to compute value for flag"/utf8>>).
 
--file("src/glint.gleam", 1113).
+-file("src\\glint.gleam", 1113).
 -spec layer_invalid_flag(snag:snag(), binary()) -> snag:snag().
 layer_invalid_flag(Err, Flag) ->
     snag:layer(Err, <<<<"invalid flag '"/utf8, Flag/binary>>/binary, "'"/utf8>>).
 
--file("src/glint.gleam", 1117).
+-file("src\\glint.gleam", 1117).
 -spec no_value_flag_err(binary()) -> snag:snag().
 no_value_flag_err(Flag_input) ->
     _pipe = (<<<<"flag '"/utf8, Flag_input/binary>>/binary,
@@ -941,14 +941,14 @@ no_value_flag_err(Flag_input) ->
     _pipe@1 = snag:new(_pipe),
     layer_invalid_flag(_pipe@1, Flag_input).
 
--file("src/glint.gleam", 1123).
+-file("src\\glint.gleam", 1123).
 -spec undefined_flag_err(binary()) -> snag:snag().
 undefined_flag_err(Key) ->
     _pipe = <<"flag provided but not defined"/utf8>>,
     _pipe@1 = snag:new(_pipe),
     layer_invalid_flag(_pipe@1, Key).
 
--file("src/glint.gleam", 1129).
+-file("src\\glint.gleam", 1129).
 -spec cannot_parse(binary(), binary()) -> snag:snag().
 cannot_parse(Value, Kind) ->
     _pipe = (<<<<<<"cannot parse value '"/utf8, Value/binary>>/binary,
@@ -956,14 +956,14 @@ cannot_parse(Value, Kind) ->
         Kind/binary>>),
     snag:new(_pipe).
 
--file("src/glint.gleam", 1138).
+-file("src\\glint.gleam", 1138).
 ?DOC(" Access the contents for the associated flag\n").
 -spec get(flags(), binary()) -> {ok, flag_entry()} | {error, snag:snag()}.
 get(Flags, Name) ->
     _pipe = gleam_stdlib:map_get(erlang:element(2, Flags), Name),
     gleam@result:replace_error(_pipe, undefined_flag_err(Name)).
 
--file("src/glint.gleam", 1045).
+-file("src\\glint.gleam", 1045).
 -spec update_flag_value(flags(), {binary(), binary()}) -> {ok, flags()} |
     {error, snag:snag()}.
 update_flag_value(Flags, Data) ->
@@ -990,7 +990,7 @@ update_flag_value(Flags, Data) ->
         end
     ).
 
--file("src/glint.gleam", 1058).
+-file("src\\glint.gleam", 1058).
 -spec attempt_toggle_flag(flags(), binary()) -> {ok, flags()} |
     {error, snag:snag()}.
 attempt_toggle_flag(Flags, Key) ->
@@ -1034,7 +1034,7 @@ attempt_toggle_flag(Flags, Key) ->
             end end
     ).
 
--file("src/glint.gleam", 1143).
+-file("src\\glint.gleam", 1143).
 -spec get_value(
     flags(),
     binary(),
@@ -1049,7 +1049,7 @@ get_value(Flags, Key, Kind) ->
             "'"/utf8>>
     ).
 
--file("src/glint.gleam", 1158).
+-file("src\\glint.gleam", 1158).
 ?DOC(
     " Gets the value for the associated flag.\n"
     "\n"
@@ -1060,7 +1060,7 @@ get_value(Flags, Key, Kind) ->
 get_flag(Flags, Flag) ->
     (erlang:element(6, Flag))(Flags, erlang:element(2, Flag)).
 
--file("src/glint.gleam", 1164).
+-file("src\\glint.gleam", 1164).
 ?DOC(" Gets the current value for the associated int flag\n").
 -spec get_int_flag(flags(), binary()) -> {ok, integer()} | {error, snag:snag()}.
 get_int_flag(Flags, Name) ->
@@ -1075,7 +1075,7 @@ get_int_flag(Flags, Name) ->
                     access_type_error(<<"int"/utf8>>)
             end end).
 
--file("src/glint.gleam", 829).
+-file("src\\glint.gleam", 829).
 ?DOC(" Initialise an int flag.\n").
 -spec int_flag(binary()) -> flag(integer()).
 int_flag(Name) ->
@@ -1091,7 +1091,7 @@ int_flag(Name) ->
             ) end
     ).
 
--file("src/glint.gleam", 1175).
+-file("src\\glint.gleam", 1175).
 ?DOC(" Gets the current value for the associated ints flag\n").
 -spec get_ints_flag(flags(), binary()) -> {ok, list(integer())} |
     {error, snag:snag()}.
@@ -1107,7 +1107,7 @@ get_ints_flag(Flags, Name) ->
                     access_type_error(<<"int list"/utf8>>)
             end end).
 
--file("src/glint.gleam", 838).
+-file("src\\glint.gleam", 838).
 ?DOC(" Initialise an int list flag.\n").
 -spec ints_flag(binary()) -> flag(list(integer())).
 ints_flag(Name) ->
@@ -1124,7 +1124,7 @@ ints_flag(Name) ->
             ) end
     ).
 
--file("src/glint.gleam", 1186).
+-file("src\\glint.gleam", 1186).
 ?DOC(" Gets the current value for the associated bool flag\n").
 -spec get_bool_flag(flags(), binary()) -> {ok, boolean()} | {error, snag:snag()}.
 get_bool_flag(Flags, Name) ->
@@ -1139,7 +1139,7 @@ get_bool_flag(Flags, Name) ->
                     access_type_error(<<"bool"/utf8>>)
             end end).
 
--file("src/glint.gleam", 882).
+-file("src\\glint.gleam", 882).
 ?DOC(" Initialise a boolean flag.\n").
 -spec bool_flag(binary()) -> flag(boolean()).
 bool_flag(Name) ->
@@ -1165,7 +1165,7 @@ bool_flag(Name) ->
             end end
     ).
 
--file("src/glint.gleam", 1197).
+-file("src\\glint.gleam", 1197).
 ?DOC(" Gets the current value for the associated string flag\n").
 -spec get_string_flag(flags(), binary()) -> {ok, binary()} |
     {error, snag:snag()}.
@@ -1181,7 +1181,7 @@ get_string_flag(Flags, Name) ->
                     access_type_error(<<"string"/utf8>>)
             end end).
 
--file("src/glint.gleam", 867).
+-file("src\\glint.gleam", 867).
 ?DOC(" Initialise a string flag.\n").
 -spec string_flag(binary()) -> flag(binary()).
 string_flag(Name) ->
@@ -1192,7 +1192,7 @@ string_flag(Name) ->
         fun(S) -> {ok, S} end
     ).
 
--file("src/glint.gleam", 1208).
+-file("src\\glint.gleam", 1208).
 ?DOC(" Gets the current value for the associated strings flag\n").
 -spec get_strings_flag(flags(), binary()) -> {ok, list(binary())} |
     {error, snag:snag()}.
@@ -1208,7 +1208,7 @@ get_strings_flag(Flags, Name) ->
                     access_type_error(<<"string list"/utf8>>)
             end end).
 
--file("src/glint.gleam", 873).
+-file("src\\glint.gleam", 873).
 ?DOC(" Intitialise a string list flag.\n").
 -spec strings_flag(binary()) -> flag(list(binary())).
 strings_flag(Name) ->
@@ -1221,7 +1221,7 @@ strings_flag(Name) ->
             {ok, _pipe@1} end
     ).
 
--file("src/glint.gleam", 1222).
+-file("src\\glint.gleam", 1222).
 ?DOC(" Gets the current value for the associated float flag\n").
 -spec get_floats(flags(), binary()) -> {ok, float()} | {error, snag:snag()}.
 get_floats(Flags, Name) ->
@@ -1236,7 +1236,7 @@ get_floats(Flags, Name) ->
                     access_type_error(<<"float"/utf8>>)
             end end).
 
--file("src/glint.gleam", 848).
+-file("src\\glint.gleam", 848).
 ?DOC("Initialise a float flag.\n").
 -spec float_flag(binary()) -> flag(float()).
 float_flag(Name) ->
@@ -1252,7 +1252,7 @@ float_flag(Name) ->
             ) end
     ).
 
--file("src/glint.gleam", 1233).
+-file("src\\glint.gleam", 1233).
 ?DOC(" Gets the current value for the associated float flag\n").
 -spec get_floats_flag(flags(), binary()) -> {ok, list(float())} |
     {error, snag:snag()}.
@@ -1268,7 +1268,7 @@ get_floats_flag(Flags, Name) ->
                     access_type_error(<<"float list"/utf8>>)
             end end).
 
--file("src/glint.gleam", 857).
+-file("src\\glint.gleam", 857).
 ?DOC(" Initialise a float list flag.\n").
 -spec floats_flag(binary()) -> flag(list(float())).
 floats_flag(Name) ->
@@ -1288,7 +1288,7 @@ floats_flag(Name) ->
             ) end
     ).
 
--file("src/glint.gleam", 1259).
+-file("src\\glint.gleam", 1259).
 -spec do_update_at(
     command_node(HZS),
     list(binary()),
@@ -1318,7 +1318,7 @@ do_update_at(Node, Path, F) ->
                 erlang:element(5, Node)}
     end.
 
--file("src/glint.gleam", 1248).
+-file("src\\glint.gleam", 1248).
 -spec update_at(
     glint(HZM),
     list(binary()),
@@ -1329,7 +1329,7 @@ update_at(Glint, Path, F) ->
         erlang:element(2, Glint),
         do_update_at(erlang:element(3, Glint), sanitize_path(Path), F)}.
 
--file("src/glint.gleam", 220).
+-file("src\\glint.gleam", 220).
 ?DOC(
     " Set the help text for a specific command path.\n"
     "\n"
@@ -1352,7 +1352,7 @@ path_help(Glint, Path, Description) ->
         end
     ).
 
--file("src/glint.gleam", 258).
+-file("src\\glint.gleam", 258).
 ?DOC(
     " Adds a new command to be run at the specified path.\n"
     "\n"
@@ -1387,7 +1387,7 @@ add(Glint, Path, Command) ->
         end
     ).
 
--file("src/glint.gleam", 432).
+-file("src\\glint.gleam", 432).
 ?DOC(
     " Add a flag for a group of commands.\n"
     " The provided flags will be available to all commands at or beyond the provided path\n"
@@ -1410,7 +1410,7 @@ group_flag(Glint, Path, Flag) ->
         end
     ).
 
--file("src/glint.gleam", 210).
+-file("src\\glint.gleam", 210).
 ?DOC(" Create a new glint instance.\n").
 -spec new() -> glint(any()).
 new() ->
@@ -1418,7 +1418,7 @@ new() ->
         {config, none, none, false, none, true, 4, 80, 20, 2},
         empty_command()}.
 
--file("src/glint.gleam", 668).
+-file("src\\glint.gleam", 668).
 -spec build_help_config(config()) -> glint@internal@help:config().
 build_help_config(Config) ->
     {config,
@@ -1444,7 +1444,7 @@ build_help_config(Config) ->
         <<"--"/utf8>>,
         <<"="/utf8>>}.
 
--file("src/glint.gleam", 657).
+-file("src\\glint.gleam", 657).
 ?DOC(" generate the help text for a command\n").
 -spec cmd_help(list(binary()), command_node(any()), config()) -> binary().
 cmd_help(Path, Cmd, Config) ->
@@ -1457,7 +1457,7 @@ cmd_help(Path, Cmd, Config) ->
         build_help_config(Config)
     ).
 
--file("src/glint.gleam", 1036).
+-file("src\\glint.gleam", 1036).
 ?DOC(
     " Updates a flag value, ensuring that the new value can satisfy the required type.\n"
     " Assumes that all flag inputs passed in start with --\n"
@@ -1477,7 +1477,7 @@ update_flags(Flags, Flag_input) ->
             attempt_toggle_flag(Flags, Flag_input@1)
     end.
 
--file("src/glint.gleam", 533).
+-file("src\\glint.gleam", 533).
 ?DOC(" Executes the current root command.\n").
 -spec execute_root(
     list(binary()),
@@ -1596,7 +1596,7 @@ execute_root(Path, Config, Cmd, Args, Flag_inputs) ->
         end
     ).
 
--file("src/glint.gleam", 477).
+-file("src\\glint.gleam", 477).
 ?DOC(" Find which command to execute and run it with computed flags and args\n").
 -spec do_execute(
     command_node(HVJ),
@@ -1653,7 +1653,7 @@ do_execute(Cmd, Config, Args, Flags, Help, Command_path) ->
             end
     end.
 
--file("src/glint.gleam", 456).
+-file("src\\glint.gleam", 456).
 ?DOC(false).
 -spec execute(glint(HVD), list(binary())) -> {ok, out(HVD)} | {error, binary()}.
 execute(Glint, Args) ->
@@ -1694,7 +1694,7 @@ execute(Glint, Args) ->
         []
     ).
 
--file("src/glint.gleam", 613).
+-file("src\\glint.gleam", 613).
 ?DOC(
     " Run a glint app with a custom handler for command output.\n"
     " This function prints any errors enountered or the help text if requested.\n"
@@ -1723,7 +1723,7 @@ run_and_handle(Glint, Args, Handle) ->
             nil
     end.
 
--file("src/glint.gleam", 603).
+-file("src\\glint.gleam", 603).
 ?DOC(
     " Run a glint app and print any errors enountered, or the help text if requested.\n"
     " This function ignores any value returned by the command that was run.\n"

@@ -1,6 +1,6 @@
 -module(gleam@erlang@application).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/erlang/application.gleam").
+-define(FILEPATH, "src\\gleam\\erlang\\application.gleam").
 -export([priv_directory/1]).
 -export_type([start_type/0]).
 
@@ -23,7 +23,7 @@
     {takeover, gleam@erlang@node:node_()} |
     {failover, gleam@erlang@node:node_()}.
 
--file("src/gleam/erlang/application.gleam", 37).
+-file("src\\gleam\\erlang\\application.gleam", 37).
 ?DOC(
     " Returns the path of an application's `priv` directory, where extra non-Gleam\n"
     " or Erlang files are typically kept. Each Gleam package is an Erlang\n"

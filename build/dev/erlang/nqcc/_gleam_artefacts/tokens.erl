@@ -1,6 +1,6 @@
 -module(tokens).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/tokens.gleam").
+-define(FILEPATH, "src\\tokens.gleam").
 -export([token_defs/0]).
 -export_type([token/0, token_def/0]).
 
@@ -27,7 +27,7 @@
         gleam@regexp:regexp(),
         fun((binary()) -> token())}.
 
--file("src/tokens.gleam", 176).
+-file("src\\tokens.gleam", 176).
 ?DOC(
     " Creates a converter function for tokens that match fixed strings\n"
     "\n"
@@ -45,7 +45,7 @@
 literal(Token) ->
     fun(_) -> Token end.
 
--file("src/tokens.gleam", 192).
+-file("src\\tokens.gleam", 192).
 ?DOC(
     " Convert matched identifier/keyword strings to appropriate tokens\n"
     "\n"
@@ -76,7 +76,7 @@ convert_identifier(S) ->
             {identifier, Other}
     end.
 
--file("src/tokens.gleam", 213).
+-file("src\\tokens.gleam", 213).
 ?DOC(
     " Convert numeric string literals to integer constant tokens\n"
     "\n"
@@ -106,7 +106,7 @@ convert_int(S) ->
                     line => 216})
     end.
 
--file("src/tokens.gleam", 240).
+-file("src\\tokens.gleam", 240).
 ?DOC(
     " Define all token patterns and their converters for the C language lexer\n"
     "\n"

@@ -1,6 +1,6 @@
 -module(gleam@int).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/int.gleam").
+-define(FILEPATH, "src\\gleam\\int.gleam").
 -export([absolute_value/1, parse/1, base_parse/2, to_string/1, to_base_string/2, to_base2/1, to_base8/1, to_base16/1, to_base36/1, to_float/1, power/2, square_root/1, compare/2, min/2, max/2, clamp/3, is_even/1, is_odd/1, negate/1, sum/1, product/1, digits/2, undigits/2, random/1, divide/2, remainder/2, modulo/2, floor_divide/2, add/2, multiply/2, subtract/2, bitwise_and/2, bitwise_not/1, bitwise_or/2, bitwise_exclusive_or/2, bitwise_shift_left/2, bitwise_shift_right/2]).
 
 -if(?OTP_RELEASE >= 27).
@@ -25,7 +25,7 @@
     " in mathematics.\n"
 ).
 
--file("src/gleam/int.gleam", 30).
+-file("src\\gleam\\int.gleam", 30).
 ?DOC(
     " Returns the absolute value of the input.\n"
     "\n"
@@ -51,7 +51,7 @@ absolute_value(X) ->
             X * -1
     end.
 
--file("src/gleam/int.gleam", 107).
+-file("src\\gleam\\int.gleam", 107).
 ?DOC(
     " Parses a given string as an int if possible.\n"
     "\n"
@@ -71,7 +71,7 @@ absolute_value(X) ->
 parse(String) ->
     gleam_stdlib:parse_int(String).
 
--file("src/gleam/int.gleam", 139).
+-file("src\\gleam\\int.gleam", 139).
 ?DOC(
     " Parses a given string as an int in a given base if possible.\n"
     " Supports only bases 2 to 36, for values outside of which this function returns an `Error(Nil)`.\n"
@@ -113,7 +113,7 @@ base_parse(String, Base) ->
             {error, nil}
     end.
 
--file("src/gleam/int.gleam", 161).
+-file("src\\gleam\\int.gleam", 161).
 ?DOC(
     " Prints a given int to a string.\n"
     "\n"
@@ -128,7 +128,7 @@ base_parse(String, Base) ->
 to_string(X) ->
     erlang:integer_to_binary(X).
 
--file("src/gleam/int.gleam", 194).
+-file("src\\gleam\\int.gleam", 194).
 ?DOC(
     " Prints a given int to a string using the base number provided.\n"
     " Supports only bases 2 to 36, for values outside of which this function returns an `Error(Nil)`.\n"
@@ -171,7 +171,7 @@ to_base_string(X, Base) ->
             {error, nil}
     end.
 
--file("src/gleam/int.gleam", 214).
+-file("src\\gleam\\int.gleam", 214).
 ?DOC(
     " Prints a given int to a string using base-2.\n"
     "\n"
@@ -186,7 +186,7 @@ to_base_string(X, Base) ->
 to_base2(X) ->
     erlang:integer_to_binary(X, 2).
 
--file("src/gleam/int.gleam", 227).
+-file("src\\gleam\\int.gleam", 227).
 ?DOC(
     " Prints a given int to a string using base-8.\n"
     "\n"
@@ -201,7 +201,7 @@ to_base2(X) ->
 to_base8(X) ->
     erlang:integer_to_binary(X, 8).
 
--file("src/gleam/int.gleam", 240).
+-file("src\\gleam\\int.gleam", 240).
 ?DOC(
     " Prints a given int to a string using base-16.\n"
     "\n"
@@ -216,7 +216,7 @@ to_base8(X) ->
 to_base16(X) ->
     erlang:integer_to_binary(X, 16).
 
--file("src/gleam/int.gleam", 253).
+-file("src\\gleam\\int.gleam", 253).
 ?DOC(
     " Prints a given int to a string using base-36.\n"
     "\n"
@@ -231,7 +231,7 @@ to_base16(X) ->
 to_base36(X) ->
     erlang:integer_to_binary(X, 36).
 
--file("src/gleam/int.gleam", 278).
+-file("src\\gleam\\int.gleam", 278).
 ?DOC(
     " Takes an int and returns its value as a float.\n"
     "\n"
@@ -256,7 +256,7 @@ to_base36(X) ->
 to_float(X) ->
     erlang:float(X).
 
--file("src/gleam/int.gleam", 67).
+-file("src\\gleam\\int.gleam", 67).
 ?DOC(
     " Returns the results of the base being raised to the power of the\n"
     " exponent, as a `Float`.\n"
@@ -293,7 +293,7 @@ power(Base, Exponent) ->
     _pipe = erlang:float(Base),
     gleam@float:power(_pipe, Exponent).
 
--file("src/gleam/int.gleam", 86).
+-file("src\\gleam\\int.gleam", 86).
 ?DOC(
     " Returns the square root of the input as a `Float`.\n"
     "\n"
@@ -314,7 +314,7 @@ square_root(X) ->
     _pipe = erlang:float(X),
     gleam@float:square_root(_pipe).
 
--file("src/gleam/int.gleam", 314).
+-file("src\\gleam\\int.gleam", 314).
 ?DOC(
     " Compares two ints, returning an order.\n"
     "\n"
@@ -351,7 +351,7 @@ compare(A, B) ->
             end
     end.
 
--file("src/gleam/int.gleam", 334).
+-file("src\\gleam\\int.gleam", 334).
 ?DOC(
     " Compares two ints, returning the smaller of the two.\n"
     "\n"
@@ -372,7 +372,7 @@ min(A, B) ->
             B
     end.
 
--file("src/gleam/int.gleam", 350).
+-file("src\\gleam\\int.gleam", 350).
 ?DOC(
     " Compares two ints, returning the larger of the two.\n"
     "\n"
@@ -393,7 +393,7 @@ max(A, B) ->
             B
     end.
 
--file("src/gleam/int.gleam", 289).
+-file("src\\gleam\\int.gleam", 289).
 ?DOC(
     " Restricts an int between a lower and upper bound.\n"
     "\n"
@@ -410,7 +410,7 @@ clamp(X, Min_bound, Max_bound) ->
     _pipe@1 = min(_pipe, Max_bound),
     max(_pipe@1, Min_bound).
 
--file("src/gleam/int.gleam", 371).
+-file("src\\gleam\\int.gleam", 371).
 ?DOC(
     " Returns whether the value provided is even.\n"
     "\n"
@@ -430,7 +430,7 @@ clamp(X, Min_bound, Max_bound) ->
 is_even(X) ->
     (X rem 2) =:= 0.
 
--file("src/gleam/int.gleam", 389).
+-file("src\\gleam\\int.gleam", 389).
 ?DOC(
     " Returns whether the value provided is odd.\n"
     "\n"
@@ -450,7 +450,7 @@ is_even(X) ->
 is_odd(X) ->
     (X rem 2) /= 0.
 
--file("src/gleam/int.gleam", 402).
+-file("src\\gleam\\int.gleam", 402).
 ?DOC(
     " Returns the negative of the value provided.\n"
     "\n"
@@ -465,7 +465,7 @@ is_odd(X) ->
 negate(X) ->
     -1 * X.
 
--file("src/gleam/int.gleam", 419).
+-file("src\\gleam\\int.gleam", 419).
 -spec sum_loop(list(integer()), integer()) -> integer().
 sum_loop(Numbers, Initial) ->
     case Numbers of
@@ -476,7 +476,7 @@ sum_loop(Numbers, Initial) ->
             Initial
     end.
 
--file("src/gleam/int.gleam", 415).
+-file("src\\gleam\\int.gleam", 415).
 ?DOC(
     " Sums a list of ints.\n"
     "\n"
@@ -491,7 +491,7 @@ sum_loop(Numbers, Initial) ->
 sum(Numbers) ->
     sum_loop(Numbers, 0).
 
--file("src/gleam/int.gleam", 439).
+-file("src\\gleam\\int.gleam", 439).
 -spec product_loop(list(integer()), integer()) -> integer().
 product_loop(Numbers, Initial) ->
     case Numbers of
@@ -502,7 +502,7 @@ product_loop(Numbers, Initial) ->
             Initial
     end.
 
--file("src/gleam/int.gleam", 435).
+-file("src\\gleam\\int.gleam", 435).
 ?DOC(
     " Multiplies a list of ints and returns the product.\n"
     "\n"
@@ -517,7 +517,7 @@ product_loop(Numbers, Initial) ->
 product(Numbers) ->
     product_loop(Numbers, 1).
 
--file("src/gleam/int.gleam", 454).
+-file("src\\gleam\\int.gleam", 454).
 -spec digits_loop(integer(), integer(), list(integer())) -> list(integer()).
 digits_loop(X, Base, Acc) ->
     case absolute_value(X) < Base of
@@ -534,7 +534,7 @@ digits_loop(X, Base, Acc) ->
                     end | Acc])
     end.
 
--file("src/gleam/int.gleam", 447).
+-file("src\\gleam\\int.gleam", 447).
 -spec digits(integer(), integer()) -> {ok, list(integer())} | {error, nil}.
 digits(X, Base) ->
     case Base < 2 of
@@ -545,7 +545,7 @@ digits(X, Base) ->
             {ok, digits_loop(X, Base, [])}
     end.
 
--file("src/gleam/int.gleam", 469).
+-file("src\\gleam\\int.gleam", 469).
 -spec undigits_loop(list(integer()), integer(), integer()) -> {ok, integer()} |
     {error, nil}.
 undigits_loop(Numbers, Base, Acc) ->
@@ -560,7 +560,7 @@ undigits_loop(Numbers, Base, Acc) ->
             undigits_loop(Rest, Base, (Acc * Base) + Digit@1)
     end.
 
--file("src/gleam/int.gleam", 462).
+-file("src\\gleam\\int.gleam", 462).
 -spec undigits(list(integer()), integer()) -> {ok, integer()} | {error, nil}.
 undigits(Numbers, Base) ->
     case Base < 2 of
@@ -571,7 +571,7 @@ undigits(Numbers, Base) ->
             undigits_loop(Numbers, Base, 0)
     end.
 
--file("src/gleam/int.gleam", 498).
+-file("src\\gleam\\int.gleam", 498).
 ?DOC(
     " Generates a random int between zero and the given maximum.\n"
     "\n"
@@ -600,7 +600,7 @@ random(Max) ->
     _pipe@1 = math:floor(_pipe),
     erlang:round(_pipe@1).
 
--file("src/gleam/int.gleam", 531).
+-file("src\\gleam\\int.gleam", 531).
 ?DOC(
     " Performs a truncated integer division.\n"
     "\n"
@@ -642,7 +642,7 @@ divide(Dividend, Divisor) ->
                 end}
     end.
 
--file("src/gleam/int.gleam", 583).
+-file("src\\gleam\\int.gleam", 583).
 ?DOC(
     " Computes the remainder of an integer division of inputs as a `Result`.\n"
     "\n"
@@ -702,7 +702,7 @@ remainder(Dividend, Divisor) ->
                 end}
     end.
 
--file("src/gleam/int.gleam", 625).
+-file("src\\gleam\\int.gleam", 625).
 ?DOC(
     " Computes the modulo of an integer division of inputs as a `Result`.\n"
     "\n"
@@ -759,7 +759,7 @@ modulo(Dividend, Divisor) ->
             end
     end.
 
--file("src/gleam/int.gleam", 669).
+-file("src\\gleam\\int.gleam", 669).
 ?DOC(
     " Performs a *floored* integer division, which means that the result will\n"
     " always be rounded towards negative infinity.\n"
@@ -817,7 +817,7 @@ floor_divide(Dividend, Divisor) ->
             end
     end.
 
--file("src/gleam/int.gleam", 703).
+-file("src\\gleam\\int.gleam", 703).
 ?DOC(
     " Adds two integers together.\n"
     "\n"
@@ -846,7 +846,7 @@ floor_divide(Dividend, Divisor) ->
 add(A, B) ->
     A + B.
 
--file("src/gleam/int.gleam", 731).
+-file("src\\gleam\\int.gleam", 731).
 ?DOC(
     " Multiplies two integers together.\n"
     "\n"
@@ -876,7 +876,7 @@ add(A, B) ->
 multiply(A, B) ->
     A * B.
 
--file("src/gleam/int.gleam", 764).
+-file("src\\gleam\\int.gleam", 764).
 ?DOC(
     " Subtracts one int from another.\n"
     "\n"
@@ -911,7 +911,7 @@ multiply(A, B) ->
 subtract(A, B) ->
     A - B.
 
--file("src/gleam/int.gleam", 776).
+-file("src\\gleam\\int.gleam", 776).
 ?DOC(
     " Calculates the bitwise AND of its arguments.\n"
     "\n"
@@ -923,7 +923,7 @@ subtract(A, B) ->
 bitwise_and(X, Y) ->
     erlang:'band'(X, Y).
 
--file("src/gleam/int.gleam", 786).
+-file("src\\gleam\\int.gleam", 786).
 ?DOC(
     " Calculates the bitwise NOT of its argument.\n"
     "\n"
@@ -935,7 +935,7 @@ bitwise_and(X, Y) ->
 bitwise_not(X) ->
     erlang:'bnot'(X).
 
--file("src/gleam/int.gleam", 796).
+-file("src\\gleam\\int.gleam", 796).
 ?DOC(
     " Calculates the bitwise OR of its arguments.\n"
     "\n"
@@ -947,7 +947,7 @@ bitwise_not(X) ->
 bitwise_or(X, Y) ->
     erlang:'bor'(X, Y).
 
--file("src/gleam/int.gleam", 806).
+-file("src\\gleam\\int.gleam", 806).
 ?DOC(
     " Calculates the bitwise XOR of its arguments.\n"
     "\n"
@@ -959,7 +959,7 @@ bitwise_or(X, Y) ->
 bitwise_exclusive_or(X, Y) ->
     erlang:'bxor'(X, Y).
 
--file("src/gleam/int.gleam", 816).
+-file("src\\gleam\\int.gleam", 816).
 ?DOC(
     " Calculates the result of an arithmetic left bitshift.\n"
     "\n"
@@ -971,7 +971,7 @@ bitwise_exclusive_or(X, Y) ->
 bitwise_shift_left(X, Y) ->
     erlang:'bsl'(X, Y).
 
--file("src/gleam/int.gleam", 826).
+-file("src\\gleam\\int.gleam", 826).
 ?DOC(
     " Calculates the result of an arithmetic right bitshift.\n"
     "\n"

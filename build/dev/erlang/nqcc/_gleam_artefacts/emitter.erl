@@ -1,6 +1,6 @@
 -module(emitter).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/emitter.gleam").
+-define(FILEPATH, "src\\emitter.gleam").
 -export([emit/3]).
 
 -if(?OTP_RELEASE >= 27).
@@ -11,7 +11,7 @@
 -define(DOC(Str), -compile([])).
 -endif.
 
--file("src/emitter.gleam", 201).
+-file("src\\emitter.gleam", 201).
 ?DOC(
     " Format assembly operand for macOS assembler syntax\n"
     "\n"
@@ -42,7 +42,7 @@ show_operand_macos(Operand) ->
             <<"$"/utf8, (gleam@string:inspect(I))/binary>>
     end.
 
--file("src/emitter.gleam", 171).
+-file("src\\emitter.gleam", 171).
 ?DOC(
     " Convert abstract assembly instruction to macOS assembler syntax\n"
     "\n"
@@ -76,7 +76,7 @@ emit_instruction_macos(Instruction) ->
             <<""/utf8>>
     end.
 
--file("src/emitter.gleam", 226).
+-file("src\\emitter.gleam", 226).
 ?DOC(
     " Format assembly operand for Linux/GNU assembler syntax\n"
     "\n"
@@ -107,7 +107,7 @@ show_operand(Operand) ->
             <<"$"/utf8, (gleam@string:inspect(I))/binary>>
     end.
 
--file("src/emitter.gleam", 145).
+-file("src\\emitter.gleam", 145).
 ?DOC(
     " Convert abstract assembly instruction to Linux/GNU assembler syntax\n"
     "\n"
@@ -141,7 +141,7 @@ emit_instruction(Instruction) ->
             <<"\tret\n"/utf8>>
     end.
 
--file("src/emitter.gleam", 252).
+-file("src\\emitter.gleam", 252).
 ?DOC(
     " Generate platform-specific function label names for assembly output\n"
     "\n"
@@ -173,7 +173,7 @@ show_label(Name, Platform) ->
             Name
     end.
 
--file("src/emitter.gleam", 283).
+-file("src\\emitter.gleam", 283).
 ?DOC(
     " Generate platform-specific stack security metadata for object files\n"
     "\n"
@@ -210,7 +210,7 @@ emit_stack_note(Platform) ->
             <<"\t.section .note.GNU-stack,\"\",@progbits\n"/utf8>>
     end.
 
--file("src/emitter.gleam", 91).
+-file("src\\emitter.gleam", 91).
 ?DOC(
     " Convert function definition to platform-specific assembly text\n"
     "\n"
@@ -283,7 +283,7 @@ emit_assembly(Func_def, Platform) ->
             end
     end.
 
--file("src/emitter.gleam", 47).
+-file("src\\emitter.gleam", 47).
 ?DOC(
     " Assembly emission module - converts abstract assembly to platform-specific text format\n"
     "\n"

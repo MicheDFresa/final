@@ -1,6 +1,6 @@
 -module(glint@internal@utils).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/glint/internal/utils.gleam").
+-define(FILEPATH, "src\\glint\\internal\\utils.gleam").
 -export([max_string_length/1, wordwrap/2]).
 
 -if(?OTP_RELEASE >= 27).
@@ -13,7 +13,7 @@
 
 ?MODULEDOC(false).
 
--file("src/glint/internal/utils.gleam", 8).
+-file("src\\glint\\internal\\utils.gleam", 8).
 ?DOC(false).
 -spec max_string_length(list(binary())) -> integer().
 max_string_length(Strings) ->
@@ -21,7 +21,7 @@ max_string_length(Strings) ->
             _pipe@1 = string:length(_pipe),
             gleam@int:max(_pipe@1, Max) end).
 
--file("src/glint/internal/utils.gleam", 27).
+-file("src\\glint\\internal\\utils.gleam", 27).
 ?DOC(false).
 -spec do_wordwrap(list(binary()), integer(), binary(), list(binary())) -> list(binary()).
 do_wordwrap(Tokens, Max_width, Line, Lines) ->
@@ -52,7 +52,7 @@ do_wordwrap(Tokens, Max_width, Line, Lines) ->
             lists:reverse([Line | Lines])
     end.
 
--file("src/glint/internal/utils.gleam", 63).
+-file("src\\glint\\internal\\utils.gleam", 63).
 ?DOC(false).
 -spec space_split_lines(binary()) -> list(binary()).
 space_split_lines(S) ->
@@ -88,7 +88,7 @@ space_split_lines(S) ->
     end,
     lists:reverse(erlang:element(1, Lines)).
 
--file("src/glint/internal/utils.gleam", 19).
+-file("src\\glint\\internal\\utils.gleam", 19).
 ?DOC(false).
 -spec wordwrap(binary(), integer()) -> list(binary()).
 wordwrap(S, Max_width) ->

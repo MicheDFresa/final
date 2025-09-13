@@ -1,9 +1,9 @@
 -module(ast_printer_test).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "test/ast_printer_test.gleam").
+-define(FILEPATH, "test\\ast_printer_test.gleam").
 -export([print_program_output_test/0]).
 
--file("test/ast_printer_test.gleam", 6).
+-file("test\\ast_printer_test.gleam", 6).
 -spec print_program_output_test() -> nil.
 print_program_output_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 42}}}},

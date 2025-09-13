@@ -1,6 +1,6 @@
 -module(glint@constraint).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/glint/constraint.gleam").
+-define(FILEPATH, "src\\glint\\constraint.gleam").
 -export([one_of/1, none_of/1, each/1]).
 
 -if(?OTP_RELEASE >= 27).
@@ -11,7 +11,7 @@
 -define(DOC(Str), -compile([])).
 -endif.
 
--file("src/glint/constraint.gleam", 21).
+-file("src\\glint\\constraint.gleam", 21).
 ?DOC(
     " Returns a Constraint that ensures the parsed flag value is one of the allowed values.\n"
     "\n"
@@ -51,7 +51,7 @@ one_of(Allowed) ->
                 )
         end end.
 
--file("src/glint/constraint.gleam", 52).
+-file("src\\glint\\constraint.gleam", 52).
 ?DOC(
     " Returns a Constraint that ensures the parsed flag value is not one of the disallowed values.\n"
     "\n"
@@ -91,7 +91,7 @@ none_of(Disallowed) ->
                 )
         end end.
 
--file("src/glint/constraint.gleam", 102).
+-file("src\\glint\\constraint.gleam", 102).
 ?DOC(
     " This is a convenience function for applying a Constraint(a) to a List(a).\n"
     " This is useful because the default behaviour for constraints on lists is that they will apply to the list as a whole.\n"

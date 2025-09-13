@@ -1,6 +1,6 @@
 -module(gleam_community@ansi).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam_community/ansi.gleam").
+-define(FILEPATH, "src\\gleam_community\\ansi.gleam").
 -export([strip/1, reset/1, bold/1, dim/1, italic/1, underline/1, inverse/1, hidden/1, strikethrough/1, black/1, red/1, green/1, yellow/1, blue/1, magenta/1, cyan/1, white/1, bright_black/1, grey/1, gray/1, bright_red/1, bright_green/1, bright_yellow/1, bright_blue/1, bright_magenta/1, bright_cyan/1, bright_white/1, pink/1, hex/2, colour/2, color/2, bg_black/1, bg_red/1, bg_green/1, bg_yellow/1, bg_blue/1, bg_magenta/1, bg_cyan/1, bg_white/1, bg_bright_black/1, bg_bright_red/1, bg_bright_green/1, bg_bright_yellow/1, bg_bright_blue/1, bg_bright_magenta/1, bg_bright_cyan/1, bg_bright_white/1, bg_pink/1, bg_hex/2, bg_colour/2, bg_color/2]).
 -export_type([code/0]).
 
@@ -99,7 +99,7 @@
 
 -type code() :: {code, binary(), binary(), binary()}.
 
--file("src/gleam_community/ansi.gleam", 129).
+-file("src\\gleam_community\\ansi.gleam", 129).
 ?DOC(" Applies colour and background based on colour code and its associated text\n").
 -spec run(binary(), code()) -> binary().
 run(Text, Code) ->
@@ -111,7 +111,7 @@ run(Text, Code) ->
             ))/binary>>/binary,
         (erlang:element(3, Code))/binary>>.
 
--file("src/gleam_community/ansi.gleam", 2344).
+-file("src\\gleam_community\\ansi.gleam", 2344).
 ?DOC(
     " Strips the ansi control characters from the text.\n"
     "\n"
@@ -158,16 +158,16 @@ strip(Text) ->
                         function => <<"strip"/utf8>>,
                         line => 2346,
                         value => _assert_fail,
-                        start => 68014,
-                        'end' => 68098,
-                        pattern_start => 68025,
-                        pattern_end => 68030})
+                        start => 70359,
+                        'end' => 70444,
+                        pattern_start => 70370,
+                        pattern_end => 70375})
     end,
     _pipe = R@1,
     _pipe@1 = gleam@regexp:split(_pipe, Text),
     gleam@string:join(_pipe@1, <<""/utf8>>).
 
--file("src/gleam_community/ansi.gleam", 117).
+-file("src\\gleam_community\\ansi.gleam", 117).
 ?DOC(" Builds colour code\n").
 -spec code(list(integer()), integer()) -> code().
 code(Open, Close) ->
@@ -182,13 +182,13 @@ code(Open, Close) ->
         <<<<<<"\x{001b}"/utf8, "["/utf8>>/binary, Close_str/binary>>/binary,
             "m"/utf8>>}.
 
--file("src/gleam_community/ansi.gleam", 136).
+-file("src\\gleam_community\\ansi.gleam", 136).
 ?DOC(" Reset the text modified\n").
 -spec reset(binary()) -> binary().
 reset(Text) ->
     run(Text, code([0], 0)).
 
--file("src/gleam_community/ansi.gleam", 182).
+-file("src\\gleam_community\\ansi.gleam", 182).
 ?DOC(
     " Style the given text bold.\n"
     "\n"
@@ -236,7 +236,7 @@ reset(Text) ->
 bold(Text) ->
     run(Text, code([1], 22)).
 
--file("src/gleam_community/ansi.gleam", 228).
+-file("src\\gleam_community\\ansi.gleam", 228).
 ?DOC(
     " Style the given text's colour to be dimmer.\n"
     "\n"
@@ -284,7 +284,7 @@ bold(Text) ->
 dim(Text) ->
     run(Text, code([2], 22)).
 
--file("src/gleam_community/ansi.gleam", 274).
+-file("src\\gleam_community\\ansi.gleam", 274).
 ?DOC(
     " Style the given text italic.\n"
     "\n"
@@ -332,7 +332,7 @@ dim(Text) ->
 italic(Text) ->
     run(Text, code([3], 23)).
 
--file("src/gleam_community/ansi.gleam", 320).
+-file("src\\gleam_community\\ansi.gleam", 320).
 ?DOC(
     " Style the given text's colour to be dimmer.\n"
     "\n"
@@ -380,7 +380,7 @@ italic(Text) ->
 underline(Text) ->
     run(Text, code([4], 24)).
 
--file("src/gleam_community/ansi.gleam", 366).
+-file("src\\gleam_community\\ansi.gleam", 366).
 ?DOC(
     " Inverse the given text's colour, and background colour.\n"
     "\n"
@@ -428,7 +428,7 @@ underline(Text) ->
 inverse(Text) ->
     run(Text, code([7], 27)).
 
--file("src/gleam_community/ansi.gleam", 412).
+-file("src\\gleam_community\\ansi.gleam", 412).
 ?DOC(
     " Style the given text to be hidden.\n"
     "\n"
@@ -476,7 +476,7 @@ inverse(Text) ->
 hidden(Text) ->
     run(Text, code([8], 28)).
 
--file("src/gleam_community/ansi.gleam", 458).
+-file("src\\gleam_community\\ansi.gleam", 458).
 ?DOC(
     " Style the given text to be striked through.\n"
     "\n"
@@ -524,7 +524,7 @@ hidden(Text) ->
 strikethrough(Text) ->
     run(Text, code([9], 29)).
 
--file("src/gleam_community/ansi.gleam", 506).
+-file("src\\gleam_community\\ansi.gleam", 506).
 ?DOC(
     " Colour the given text black.\n"
     "\n"
@@ -572,7 +572,7 @@ strikethrough(Text) ->
 black(Text) ->
     run(Text, code([30], 39)).
 
--file("src/gleam_community/ansi.gleam", 552).
+-file("src\\gleam_community\\ansi.gleam", 552).
 ?DOC(
     " Colour the given text red.\n"
     "\n"
@@ -620,7 +620,7 @@ black(Text) ->
 red(Text) ->
     run(Text, code([31], 39)).
 
--file("src/gleam_community/ansi.gleam", 598).
+-file("src\\gleam_community\\ansi.gleam", 598).
 ?DOC(
     " Colour the given text green.\n"
     "\n"
@@ -668,7 +668,7 @@ red(Text) ->
 green(Text) ->
     run(Text, code([32], 39)).
 
--file("src/gleam_community/ansi.gleam", 644).
+-file("src\\gleam_community\\ansi.gleam", 644).
 ?DOC(
     " Colour the given text yellow.\n"
     "\n"
@@ -716,7 +716,7 @@ green(Text) ->
 yellow(Text) ->
     run(Text, code([33], 39)).
 
--file("src/gleam_community/ansi.gleam", 690).
+-file("src\\gleam_community\\ansi.gleam", 690).
 ?DOC(
     " Colour the given text blue.\n"
     "\n"
@@ -764,7 +764,7 @@ yellow(Text) ->
 blue(Text) ->
     run(Text, code([34], 39)).
 
--file("src/gleam_community/ansi.gleam", 736).
+-file("src\\gleam_community\\ansi.gleam", 736).
 ?DOC(
     " Colour the given text magenta.\n"
     "\n"
@@ -812,7 +812,7 @@ blue(Text) ->
 magenta(Text) ->
     run(Text, code([35], 39)).
 
--file("src/gleam_community/ansi.gleam", 782).
+-file("src\\gleam_community\\ansi.gleam", 782).
 ?DOC(
     " Colour the given text cyan.\n"
     "\n"
@@ -860,7 +860,7 @@ magenta(Text) ->
 cyan(Text) ->
     run(Text, code([36], 39)).
 
--file("src/gleam_community/ansi.gleam", 828).
+-file("src\\gleam_community\\ansi.gleam", 828).
 ?DOC(
     " Colour the given text white.\n"
     "\n"
@@ -908,7 +908,7 @@ cyan(Text) ->
 white(Text) ->
     run(Text, code([37], 39)).
 
--file("src/gleam_community/ansi.gleam", 928).
+-file("src\\gleam_community\\ansi.gleam", 928).
 ?DOC(
     " Colour the given text bright black. This should increase the luminosity of\n"
     " the base colour, but some terminals will interpret this as bold instead.\n"
@@ -957,7 +957,7 @@ white(Text) ->
 bright_black(Text) ->
     run(Text, code([90], 39)).
 
--file("src/gleam_community/ansi.gleam", 874).
+-file("src\\gleam_community\\ansi.gleam", 874).
 ?DOC(
     " Colour the given text gray.\n"
     "\n"
@@ -1005,7 +1005,7 @@ bright_black(Text) ->
 grey(Text) ->
     bright_black(Text).
 
--file("src/gleam_community/ansi.gleam", 881).
+-file("src\\gleam_community\\ansi.gleam", 881).
 ?DOC(
     " This is an alias for [`grey`](#grey) for those who prefer the American English\n"
     " spelling.\n"
@@ -1014,7 +1014,7 @@ grey(Text) ->
 gray(Text) ->
     bright_black(Text).
 
--file("src/gleam_community/ansi.gleam", 975).
+-file("src\\gleam_community\\ansi.gleam", 975).
 ?DOC(
     " Colour the given text bright red. This should increase the luminosity of\n"
     " the base colour, but some terminals will interpret this as bold instead.\n"
@@ -1063,7 +1063,7 @@ gray(Text) ->
 bright_red(Text) ->
     run(Text, code([91], 39)).
 
--file("src/gleam_community/ansi.gleam", 1020).
+-file("src\\gleam_community\\ansi.gleam", 1020).
 ?DOC(
     " Colour the given text bright green. This should increase the luminosity of\n"
     " the base colour, but some terminals will interpret this as bold instead.\n"
@@ -1110,7 +1110,7 @@ bright_red(Text) ->
 bright_green(Text) ->
     run(Text, code([92], 39)).
 
--file("src/gleam_community/ansi.gleam", 1065).
+-file("src\\gleam_community\\ansi.gleam", 1065).
 ?DOC(
     " Colour the given text bright yellow. This should increase the luminosity of\n"
     " the base colour, but some terminals will interpret this as bold instead.\n"
@@ -1157,7 +1157,7 @@ bright_green(Text) ->
 bright_yellow(Text) ->
     run(Text, code([93], 39)).
 
--file("src/gleam_community/ansi.gleam", 1110).
+-file("src\\gleam_community\\ansi.gleam", 1110).
 ?DOC(
     " Colour the given text bright blue. This should increase the luminosity of\n"
     " the base colour, but some terminals will interpret this as bold instead.\n"
@@ -1204,7 +1204,7 @@ bright_yellow(Text) ->
 bright_blue(Text) ->
     run(Text, code([94], 39)).
 
--file("src/gleam_community/ansi.gleam", 1155).
+-file("src\\gleam_community\\ansi.gleam", 1155).
 ?DOC(
     " Colour the given text bright gremagentaen. This should increase the luminosity\n"
     " of the base colour, but some terminals will interpret this as bold instead.\n"
@@ -1251,7 +1251,7 @@ bright_blue(Text) ->
 bright_magenta(Text) ->
     run(Text, code([95], 39)).
 
--file("src/gleam_community/ansi.gleam", 1200).
+-file("src\\gleam_community\\ansi.gleam", 1200).
 ?DOC(
     " Colour the given text bright cyan. This should increase the luminosity of\n"
     " the base colour, but some terminals will interpret this as bold instead.\n"
@@ -1298,7 +1298,7 @@ bright_magenta(Text) ->
 bright_cyan(Text) ->
     run(Text, code([96], 39)).
 
--file("src/gleam_community/ansi.gleam", 1245).
+-file("src\\gleam_community\\ansi.gleam", 1245).
 ?DOC(
     " Colour the given text bright white. This should increase the luminosity of\n"
     " the base colour, but some terminals will interpret this as bold instead.\n"
@@ -1345,7 +1345,7 @@ bright_cyan(Text) ->
 bright_white(Text) ->
     run(Text, code([97], 39)).
 
--file("src/gleam_community/ansi.gleam", 1291).
+-file("src\\gleam_community\\ansi.gleam", 1291).
 ?DOC(
     " Colour the given text pink.\n"
     "\n"
@@ -1393,7 +1393,7 @@ bright_white(Text) ->
 pink(Text) ->
     run(Text, code([38, 5, 219], 39)).
 
--file("src/gleam_community/ansi.gleam", 1342).
+-file("src\\gleam_community\\ansi.gleam", 1342).
 ?DOC(
     " Colour the given text the given colour represented by a hex `Int`.\n"
     "\n"
@@ -1463,7 +1463,7 @@ hex(Text, Colour) ->
         )
     ).
 
--file("src/gleam_community/ansi.gleam", 1405).
+-file("src\\gleam_community\\ansi.gleam", 1405).
 ?DOC(
     " Colour the given text the given colour represented by a `Colour`.\n"
     "\n"
@@ -1514,7 +1514,7 @@ colour(Text, Colour) ->
     Hex_colour = gleam_community@colour:to_rgb_hex(Colour),
     hex(Text, Hex_colour).
 
--file("src/gleam_community/ansi.gleam", 1413).
+-file("src\\gleam_community\\ansi.gleam", 1413).
 ?DOC(
     " This is an alias for [`colour`](#colour) for those who prefer the American English\n"
     " spelling.\n"
@@ -1523,7 +1523,7 @@ colour(Text, Colour) ->
 color(Text, Color) ->
     colour(Text, Color).
 
--file("src/gleam_community/ansi.gleam", 1461).
+-file("src\\gleam_community\\ansi.gleam", 1461).
 ?DOC(
     " Colour the given text's background black.\n"
     "\n"
@@ -1571,7 +1571,7 @@ color(Text, Color) ->
 bg_black(Text) ->
     run(Text, code([40], 49)).
 
--file("src/gleam_community/ansi.gleam", 1507).
+-file("src\\gleam_community\\ansi.gleam", 1507).
 ?DOC(
     " Colour the given text's background red.\n"
     "\n"
@@ -1619,7 +1619,7 @@ bg_black(Text) ->
 bg_red(Text) ->
     run(Text, code([41], 49)).
 
--file("src/gleam_community/ansi.gleam", 1553).
+-file("src\\gleam_community\\ansi.gleam", 1553).
 ?DOC(
     " Colour the given text's background green.\n"
     "\n"
@@ -1667,7 +1667,7 @@ bg_red(Text) ->
 bg_green(Text) ->
     run(Text, code([42], 49)).
 
--file("src/gleam_community/ansi.gleam", 1599).
+-file("src\\gleam_community\\ansi.gleam", 1599).
 ?DOC(
     " Colour the given text's background yellow.\n"
     "\n"
@@ -1715,7 +1715,7 @@ bg_green(Text) ->
 bg_yellow(Text) ->
     run(Text, code([43], 49)).
 
--file("src/gleam_community/ansi.gleam", 1645).
+-file("src\\gleam_community\\ansi.gleam", 1645).
 ?DOC(
     " Colour the given text's background blue.\n"
     "\n"
@@ -1763,7 +1763,7 @@ bg_yellow(Text) ->
 bg_blue(Text) ->
     run(Text, code([44], 49)).
 
--file("src/gleam_community/ansi.gleam", 1691).
+-file("src\\gleam_community\\ansi.gleam", 1691).
 ?DOC(
     " Colour the given text's background magenta.\n"
     "\n"
@@ -1811,7 +1811,7 @@ bg_blue(Text) ->
 bg_magenta(Text) ->
     run(Text, code([45], 49)).
 
--file("src/gleam_community/ansi.gleam", 1737).
+-file("src\\gleam_community\\ansi.gleam", 1737).
 ?DOC(
     " Colour the given text's background cyan.\n"
     "\n"
@@ -1859,7 +1859,7 @@ bg_magenta(Text) ->
 bg_cyan(Text) ->
     run(Text, code([46], 49)).
 
--file("src/gleam_community/ansi.gleam", 1783).
+-file("src\\gleam_community\\ansi.gleam", 1783).
 ?DOC(
     " Colour the given text's background white.\n"
     "\n"
@@ -1907,7 +1907,7 @@ bg_cyan(Text) ->
 bg_white(Text) ->
     run(Text, code([47], 49)).
 
--file("src/gleam_community/ansi.gleam", 1829).
+-file("src\\gleam_community\\ansi.gleam", 1829).
 ?DOC(
     " Colour the given text's background bright black.\n"
     "\n"
@@ -1955,7 +1955,7 @@ bg_white(Text) ->
 bg_bright_black(Text) ->
     run(Text, code([100], 49)).
 
--file("src/gleam_community/ansi.gleam", 1875).
+-file("src\\gleam_community\\ansi.gleam", 1875).
 ?DOC(
     " Colour the given text's background bright red.\n"
     "\n"
@@ -2003,7 +2003,7 @@ bg_bright_black(Text) ->
 bg_bright_red(Text) ->
     run(Text, code([101], 49)).
 
--file("src/gleam_community/ansi.gleam", 1921).
+-file("src\\gleam_community\\ansi.gleam", 1921).
 ?DOC(
     " Colour the given text's background bright green.\n"
     "\n"
@@ -2051,7 +2051,7 @@ bg_bright_red(Text) ->
 bg_bright_green(Text) ->
     run(Text, code([102], 49)).
 
--file("src/gleam_community/ansi.gleam", 1967).
+-file("src\\gleam_community\\ansi.gleam", 1967).
 ?DOC(
     " Colour the given text's background bright yellow.\n"
     "\n"
@@ -2099,7 +2099,7 @@ bg_bright_green(Text) ->
 bg_bright_yellow(Text) ->
     run(Text, code([103], 49)).
 
--file("src/gleam_community/ansi.gleam", 2013).
+-file("src\\gleam_community\\ansi.gleam", 2013).
 ?DOC(
     " Colour the given text's background bright blue.\n"
     "\n"
@@ -2147,7 +2147,7 @@ bg_bright_yellow(Text) ->
 bg_bright_blue(Text) ->
     run(Text, code([104], 49)).
 
--file("src/gleam_community/ansi.gleam", 2059).
+-file("src\\gleam_community\\ansi.gleam", 2059).
 ?DOC(
     " Colour the given text's background bright magenta.\n"
     "\n"
@@ -2195,7 +2195,7 @@ bg_bright_blue(Text) ->
 bg_bright_magenta(Text) ->
     run(Text, code([105], 49)).
 
--file("src/gleam_community/ansi.gleam", 2105).
+-file("src\\gleam_community\\ansi.gleam", 2105).
 ?DOC(
     " Colour the given text's background bright cyan.\n"
     "\n"
@@ -2243,7 +2243,7 @@ bg_bright_magenta(Text) ->
 bg_bright_cyan(Text) ->
     run(Text, code([106], 49)).
 
--file("src/gleam_community/ansi.gleam", 2151).
+-file("src\\gleam_community\\ansi.gleam", 2151).
 ?DOC(
     " Colour the given text's background bright white.\n"
     "\n"
@@ -2291,7 +2291,7 @@ bg_bright_cyan(Text) ->
 bg_bright_white(Text) ->
     run(Text, code([107], 49)).
 
--file("src/gleam_community/ansi.gleam", 2197).
+-file("src\\gleam_community\\ansi.gleam", 2197).
 ?DOC(
     " Colour the given text's background pink.\n"
     "\n"
@@ -2339,7 +2339,7 @@ bg_bright_white(Text) ->
 bg_pink(Text) ->
     run(Text, code([48, 5, 219], 49)).
 
--file("src/gleam_community/ansi.gleam", 2248).
+-file("src\\gleam_community\\ansi.gleam", 2248).
 ?DOC(
     " Colour the given text's background the given colour represented by a hex `Int`.\n"
     "\n"
@@ -2408,7 +2408,7 @@ bg_hex(Text, Colour) ->
         )
     ).
 
--file("src/gleam_community/ansi.gleam", 2310).
+-file("src\\gleam_community\\ansi.gleam", 2310).
 ?DOC(
     " Colour the given text's background with the given colour represented by a `Colour`.\n"
     "\n"
@@ -2459,7 +2459,7 @@ bg_colour(Text, Colour) ->
     Hex_colour = gleam_community@colour:to_rgb_hex(Colour),
     bg_hex(Text, Hex_colour).
 
--file("src/gleam_community/ansi.gleam", 2357).
+-file("src\\gleam_community\\ansi.gleam", 2357).
 ?DOC(
     " This is an alias for [`bg_colour`](#bg_colour) for those who prefer the American English\n"
     " spelling.\n"

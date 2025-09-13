@@ -1,9 +1,9 @@
 -module(ast_printer).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/ast_printer.gleam").
+-define(FILEPATH, "src\\ast_printer.gleam").
 -export([write_program_to_file/2]).
 
--file("src/ast_printer.gleam", 39).
+-file("src\\ast_printer.gleam", 39).
 -spec expression_to_string(ast:expression(), integer()) -> binary().
 expression_to_string(Expr, Indent) ->
     Pad = gleam@string:repeat(<<" "/utf8>>, Indent),
@@ -14,7 +14,7 @@ expression_to_string(Expr, Indent) ->
                 "\n"/utf8>>
     end.
 
--file("src/ast_printer.gleam", 31).
+-file("src\\ast_printer.gleam", 31).
 -spec statement_to_string(ast:statement(), integer()) -> binary().
 statement_to_string(Statement, Indent) ->
     Pad = gleam@string:repeat(<<" "/utf8>>, Indent),
@@ -24,7 +24,7 @@ statement_to_string(Statement, Indent) ->
                 (expression_to_string(Expr, Indent + 2))/binary>>
     end.
 
--file("src/ast_printer.gleam", 24).
+-file("src\\ast_printer.gleam", 24).
 -spec function_to_string(ast:function_definition()) -> binary().
 function_to_string(Func) ->
     case Func of
@@ -33,7 +33,7 @@ function_to_string(Func) ->
                 (statement_to_string(Body, 2))/binary>>
     end.
 
--file("src/ast_printer.gleam", 18).
+-file("src\\ast_printer.gleam", 18).
 -spec program_to_string(ast:program()) -> binary().
 program_to_string(Program) ->
     case Program of
@@ -41,7 +41,7 @@ program_to_string(Program) ->
             function_to_string(Func)
     end.
 
--file("src/ast_printer.gleam", 10).
+-file("src\\ast_printer.gleam", 10).
 -spec write_program_to_file(ast:program(), binary()) -> nil.
 write_program_to_file(Program, Filename) ->
     Output = program_to_string(Program),

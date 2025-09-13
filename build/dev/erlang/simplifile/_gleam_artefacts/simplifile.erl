@@ -1,6 +1,6 @@
 -module(simplifile).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/simplifile.gleam").
+-define(FILEPATH, "src\\simplifile.gleam").
 -export([describe_error/1, file_info_permissions_octal/1, file_info_type/1, file_info/1, link_info/1, delete/1, delete_all/1, read_bits/1, read/1, write_bits/2, write/2, append_bits/2, append/2, is_directory/1, create_directory/1, create_symlink/2, create_link/2, read_directory/1, is_file/1, is_symlink/1, create_file/1, create_directory_all/1, copy_file/2, rename_file/2, rename/2, copy_directory/2, copy/2, rename_directory/2, clear_directory/1, get_files/1, file_permissions_to_octal/1, file_info_permissions/1, set_permissions_octal/2, set_permissions/2, current_directory/0]).
 -export_type([file_error/0, file_info/0, file_type/0, permission/0, file_permissions/0]).
 
@@ -83,7 +83,7 @@
         gleam@set:set(permission()),
         gleam@set:set(permission())}.
 
--file("src/simplifile.gleam", 124).
+-file("src\\simplifile.gleam", 124).
 ?DOC(
     " Convert an error into a human-readable description\n"
     " ## Example\n"
@@ -242,7 +242,7 @@ describe_error(Error) ->
             <<"Unknown error: "/utf8, Inner/binary>>
     end.
 
--file("src/simplifile.gleam", 223).
+-file("src\\simplifile.gleam", 223).
 ?DOC(
     " Extract the file permissions from a given FileInfo value in their octal representation.\n"
     "\n"
@@ -257,7 +257,7 @@ describe_error(Error) ->
 file_info_permissions_octal(File_info) ->
     erlang:'band'(erlang:element(3, File_info), 8#777).
 
--file("src/simplifile.gleam", 252).
+-file("src\\simplifile.gleam", 252).
 ?DOC(
     " Extract the file type from a given FileInfo value.\n"
     "\n"
@@ -284,7 +284,7 @@ file_info_type(File_info) ->
             other
     end.
 
--file("src/simplifile.gleam", 272).
+-file("src\\simplifile.gleam", 272).
 ?DOC(
     " Get information about a file at a given path\n"
     "\n"
@@ -297,7 +297,7 @@ file_info_type(File_info) ->
 file_info(Filepath) ->
     simplifile_erl:file_info(Filepath).
 
--file("src/simplifile.gleam", 282).
+-file("src\\simplifile.gleam", 282).
 ?DOC(
     " Get information about a file at a given path\n"
     "\n"
@@ -310,7 +310,7 @@ file_info(Filepath) ->
 link_info(Filepath) ->
     simplifile_erl:link_info(Filepath).
 
--file("src/simplifile.gleam", 326).
+-file("src\\simplifile.gleam", 326).
 ?DOC(
     " Delete a file or directory at a given path. Performs a recursive\n"
     " delete on a directory.\n"
@@ -324,7 +324,7 @@ link_info(Filepath) ->
 delete(Path) ->
     simplifile_erl:delete(Path).
 
--file("src/simplifile.gleam", 333).
+-file("src\\simplifile.gleam", 333).
 ?DOC(
     " Delete all files/directories specified in a list of paths.\n"
     " Recursively deletes provided directories.\n"
@@ -350,7 +350,7 @@ delete_all(Paths) ->
             end
     end.
 
--file("src/simplifile.gleam", 367).
+-file("src\\simplifile.gleam", 367).
 ?DOC(
     " Read a files contents as a bitstring\n"
     " ## Example\n"
@@ -362,7 +362,7 @@ delete_all(Paths) ->
 read_bits(Filepath) ->
     simplifile_erl:read_bits(Filepath).
 
--file("src/simplifile.gleam", 290).
+-file("src\\simplifile.gleam", 290).
 ?DOC(
     " Read a files contents as a string\n"
     " ## Example\n"
@@ -386,7 +386,7 @@ read(Filepath) ->
             {error, E}
     end.
 
--file("src/simplifile.gleam", 377).
+-file("src\\simplifile.gleam", 377).
 ?DOC(
     " Write a bitstring to a file at the given path\n"
     " ## Example\n"
@@ -398,7 +398,7 @@ read(Filepath) ->
 write_bits(Filepath, Bits) ->
     simplifile_erl:write_bits(Filepath, Bits).
 
--file("src/simplifile.gleam", 308).
+-file("src\\simplifile.gleam", 308).
 ?DOC(
     " Write a string to a file at the given path\n"
     " ## Example\n"
@@ -412,7 +412,7 @@ write(Filepath, Contents) ->
     _pipe@1 = gleam_stdlib:identity(_pipe),
     simplifile_erl:write_bits(Filepath, _pipe@1).
 
--file("src/simplifile.gleam", 390).
+-file("src\\simplifile.gleam", 390).
 ?DOC(
     " Append a bitstring to the contents of a file at the given path\n"
     " ## Example\n"
@@ -424,7 +424,7 @@ write(Filepath, Contents) ->
 append_bits(Filepath, Bits) ->
     simplifile_erl:append_bits(Filepath, Bits).
 
--file("src/simplifile.gleam", 351).
+-file("src\\simplifile.gleam", 351).
 ?DOC(
     " Append a string to the contents of a file at the given path\n"
     " ## Example\n"
@@ -438,7 +438,7 @@ append(Filepath, Contents) ->
     _pipe@1 = gleam_stdlib:identity(_pipe),
     simplifile_erl:append_bits(Filepath, _pipe@1).
 
--file("src/simplifile.gleam", 404).
+-file("src\\simplifile.gleam", 404).
 ?DOC(
     " Checks if the provided filepath exists and is a directory.\n"
     " Returns an error if it lacks permissions to read the directory.\n"
@@ -452,7 +452,7 @@ append(Filepath, Contents) ->
 is_directory(Filepath) ->
     simplifile_erl:is_directory(Filepath).
 
--file("src/simplifile.gleam", 415).
+-file("src\\simplifile.gleam", 415).
 ?DOC(
     " Create a directory at the provided filepath. Returns an error if\n"
     " the directory already exists.\n"
@@ -466,7 +466,7 @@ is_directory(Filepath) ->
 create_directory(Filepath) ->
     simplifile_erl:create_directory(Filepath).
 
--file("src/simplifile.gleam", 430).
+-file("src\\simplifile.gleam", 430).
 ?DOC(
     " Create a symbolic link called symlink pointing to target.\n"
     " \n"
@@ -484,7 +484,7 @@ create_directory(Filepath) ->
 create_symlink(Target, Symlink) ->
     simplifile_erl:create_symlink(Target, Symlink).
 
--file("src/simplifile.gleam", 445).
+-file("src\\simplifile.gleam", 445).
 ?DOC(
     " Create a \"hard link\" called symlink pointing to target.\n"
     " This does not have the same relative pathing footgun as \n"
@@ -499,7 +499,7 @@ create_symlink(Target, Symlink) ->
 create_link(Target, Link) ->
     simplifile_erl:create_link(Target, Link).
 
--file("src/simplifile.gleam", 460).
+-file("src\\simplifile.gleam", 460).
 ?DOC(
     " Lists the contents of a directory.\n"
     " The list contains directory and file names, and is not recursive.\n"
@@ -513,7 +513,7 @@ create_link(Target, Link) ->
 read_directory(Path) ->
     simplifile_erl:read_directory(Path).
 
--file("src/simplifile.gleam", 472).
+-file("src\\simplifile.gleam", 472).
 ?DOC(
     " Checks if the file at the provided filepath exists and is a file.\n"
     " Returns an Error if it lacks permissions to read the file.\n"
@@ -527,7 +527,7 @@ read_directory(Path) ->
 is_file(Filepath) ->
     simplifile_erl:is_file(Filepath).
 
--file("src/simplifile.gleam", 484).
+-file("src\\simplifile.gleam", 484).
 ?DOC(
     " Checks if the file at the provided filepath exists and is a symbolic link.\n"
     " Returns an Error if it lacks permissions to read the file.\n"
@@ -541,7 +541,7 @@ is_file(Filepath) ->
 is_symlink(Filepath) ->
     simplifile_erl:is_symlink(Filepath).
 
--file("src/simplifile.gleam", 489).
+-file("src\\simplifile.gleam", 489).
 ?DOC(
     " Creates an empty file at the given filepath. Returns an `Error(Eexist)`\n"
     " if the file already exists.\n"
@@ -566,7 +566,7 @@ create_file(Filepath) ->
             simplifile_erl:write_bits(Filepath, <<>>)
     end.
 
--file("src/simplifile.gleam", 500).
+-file("src\\simplifile.gleam", 500).
 ?DOC(
     " Recursively creates necessary directories for a given directory\n"
     " path. Note that if you pass a path that \"looks like\" a file, i.e.\n"
@@ -590,7 +590,7 @@ create_directory_all(Dirpath) ->
     end,
     simplifile_erl:create_dir_all(<<Path@1/binary, "/"/utf8>>).
 
--file("src/simplifile.gleam", 539).
+-file("src\\simplifile.gleam", 539).
 ?DOC(
     " Copy a file at a given path to another path.\n"
     " Note: destination should include the filename, not just the directory\n"
@@ -600,7 +600,7 @@ copy_file(Src, Dest) ->
     _pipe = file:copy(Src, Dest),
     gleam@result:replace(_pipe, nil).
 
--file("src/simplifile.gleam", 553).
+-file("src\\simplifile.gleam", 553).
 ?DOC(
     " Rename a file at a given path to another path.\n"
     " Note: destination should include the filename, not just the directory\n"
@@ -609,13 +609,13 @@ copy_file(Src, Dest) ->
 rename_file(Src, Dest) ->
     simplifile_erl:rename_file(Src, Dest).
 
--file("src/simplifile.gleam", 558).
+-file("src\\simplifile.gleam", 558).
 ?DOC(" Rename a file or directory.\n").
 -spec rename(binary(), binary()) -> {ok, nil} | {error, file_error()}.
 rename(Src, Dest) ->
     simplifile_erl:rename_file(Src, Dest).
 
--file("src/simplifile.gleam", 569).
+-file("src\\simplifile.gleam", 569).
 -spec do_copy_directory(binary(), binary()) -> {ok, nil} | {error, file_error()}.
 do_copy_directory(Src, Dest) ->
     gleam@result:'try'(
@@ -670,7 +670,7 @@ do_copy_directory(Src, Dest) ->
         end
     ).
 
--file("src/simplifile.gleam", 561).
+-file("src\\simplifile.gleam", 561).
 ?DOC(" Copy a directory recursively\n").
 -spec copy_directory(binary(), binary()) -> {ok, nil} | {error, file_error()}.
 copy_directory(Src, Dest) ->
@@ -679,7 +679,7 @@ copy_directory(Src, Dest) ->
         fun(_) -> do_copy_directory(Src, Dest) end
     ).
 
--file("src/simplifile.gleam", 523).
+-file("src\\simplifile.gleam", 523).
 ?DOC(
     " Copy a file or a directory to a new path. Copies directories recursively.\n"
     " \n"
@@ -711,7 +711,7 @@ copy(Src, Dest) ->
             end end
     ).
 
--file("src/simplifile.gleam", 605).
+-file("src\\simplifile.gleam", 605).
 ?DOC(" Copy a directory recursively and then delete the old one.\n").
 -spec rename_directory(binary(), binary()) -> {ok, nil} | {error, file_error()}.
 rename_directory(Src, Dest) ->
@@ -720,7 +720,7 @@ rename_directory(Src, Dest) ->
         fun(_) -> simplifile_erl:delete(Src) end
     ).
 
--file("src/simplifile.gleam", 615).
+-file("src\\simplifile.gleam", 615).
 ?DOC(
     " Clear the contents of a directory, deleting all files and directories within\n"
     " but leaving the top level directory in place.\n"
@@ -737,7 +737,7 @@ clear_directory(Path) ->
             delete_all(_pipe@1) end
     ).
 
--file("src/simplifile.gleam", 625).
+-file("src\\simplifile.gleam", 625).
 ?DOC(
     " Returns a list of filepaths for every file in the directory, including nested\n"
     " files.\n"
@@ -776,7 +776,7 @@ get_files(Directory) ->
         end
     ).
 
--file("src/simplifile.gleam", 648).
+-file("src\\simplifile.gleam", 648).
 -spec permission_to_integer(permission()) -> integer().
 permission_to_integer(Permission) ->
     case Permission of
@@ -790,7 +790,7 @@ permission_to_integer(Permission) ->
             8#1
     end.
 
--file("src/simplifile.gleam", 656).
+-file("src\\simplifile.gleam", 656).
 -spec integer_to_permissions(integer()) -> gleam@set:set(permission()).
 integer_to_permissions(Integer) ->
     case erlang:'band'(Integer, 7) of
@@ -827,7 +827,7 @@ integer_to_permissions(Integer) ->
                     line => 667})
     end.
 
--file("src/simplifile.gleam", 680).
+-file("src\\simplifile.gleam", 680).
 -spec file_permissions_to_octal(file_permissions()) -> integer().
 file_permissions_to_octal(Permissions) ->
     Make_permission_digit = fun(Permissions@1) -> _pipe = Permissions@1,
@@ -840,7 +840,7 @@ file_permissions_to_octal(Permissions) ->
     * 8))
     + Make_permission_digit(erlang:element(4, Permissions)).
 
--file("src/simplifile.gleam", 695).
+-file("src\\simplifile.gleam", 695).
 -spec octal_to_file_permissions(integer()) -> file_permissions().
 octal_to_file_permissions(Octal) ->
     {file_permissions,
@@ -859,13 +859,13 @@ octal_to_file_permissions(Octal) ->
             integer_to_permissions(_pipe@4)
         end}.
 
--file("src/simplifile.gleam", 228).
+-file("src\\simplifile.gleam", 228).
 ?DOC(" Extract the `FilePermissions` from a given FileInfo value.\n").
 -spec file_info_permissions(file_info()) -> file_permissions().
 file_info_permissions(File_info) ->
     octal_to_file_permissions(file_info_permissions_octal(File_info)).
 
--file("src/simplifile.gleam", 731).
+-file("src\\simplifile.gleam", 731).
 ?DOC(
     " Sets the permissions for a given file using an octal representation\n"
     "\n"
@@ -879,7 +879,7 @@ file_info_permissions(File_info) ->
 set_permissions_octal(Filepath, Permissions) ->
     simplifile_erl:set_permissions_octal(Filepath, Permissions).
 
--file("src/simplifile.gleam", 716).
+-file("src\\simplifile.gleam", 716).
 ?DOC(
     " Sets the permissions for a given file\n"
     "\n"
@@ -898,7 +898,7 @@ set_permissions(Filepath, Permissions) ->
         file_permissions_to_octal(Permissions)
     ).
 
--file("src/simplifile.gleam", 739).
+-file("src\\simplifile.gleam", 739).
 ?DOC(" Returns the current working directory\n").
 -spec current_directory() -> {ok, binary()} | {error, file_error()}.
 current_directory() ->

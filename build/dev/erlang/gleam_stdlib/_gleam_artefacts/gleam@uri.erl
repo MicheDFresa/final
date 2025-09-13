@@ -1,6 +1,6 @@
 -module(gleam@uri).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/uri.gleam").
+-define(FILEPATH, "src\\gleam\\uri.gleam").
 -export([parse_query/1, percent_encode/1, query_to_string/1, percent_decode/1, path_segments/1, to_string/1, origin/1, merge/2, parse/1]).
 -export_type([uri/0]).
 
@@ -32,7 +32,7 @@
         gleam@option:option(binary()),
         gleam@option:option(binary())}.
 
--file("src/gleam/uri.gleam", 289).
+-file("src\\gleam\\uri.gleam", 289).
 -spec is_valid_host_within_brackets_char(integer()) -> boolean().
 is_valid_host_within_brackets_char(Char) ->
     (((((48 >= Char) andalso (Char =< 57)) orelse ((65 >= Char) andalso (Char =< 90)))
@@ -40,7 +40,7 @@ is_valid_host_within_brackets_char(Char) ->
     orelse (Char =:= 58))
     orelse (Char =:= 46).
 
--file("src/gleam/uri.gleam", 503).
+-file("src\\gleam\\uri.gleam", 503).
 -spec parse_fragment(binary(), uri()) -> {ok, uri()} | {error, nil}.
 parse_fragment(Rest, Pieces) ->
     {ok,
@@ -53,7 +53,7 @@ parse_fragment(Rest, Pieces) ->
             erlang:element(7, Pieces),
             {some, Rest}}}.
 
--file("src/gleam/uri.gleam", 475).
+-file("src\\gleam\\uri.gleam", 475).
 -spec parse_query_with_question_mark_loop(binary(), binary(), uri(), integer()) -> {ok,
         uri()} |
     {error, nil}.
@@ -95,13 +95,13 @@ parse_query_with_question_mark_loop(Original, Uri_string, Pieces, Size) ->
             )
     end.
 
--file("src/gleam/uri.gleam", 468).
+-file("src\\gleam\\uri.gleam", 468).
 -spec parse_query_with_question_mark(binary(), uri()) -> {ok, uri()} |
     {error, nil}.
 parse_query_with_question_mark(Uri_string, Pieces) ->
     parse_query_with_question_mark_loop(Uri_string, Uri_string, Pieces, 0).
 
--file("src/gleam/uri.gleam", 434).
+-file("src\\gleam\\uri.gleam", 434).
 -spec parse_path_loop(binary(), binary(), uri(), integer()) -> {ok, uri()} |
     {error, nil}.
 parse_path_loop(Original, Uri_string, Pieces, Size) ->
@@ -146,12 +146,12 @@ parse_path_loop(Original, Uri_string, Pieces, Size) ->
             parse_path_loop(Original, Rest@2, Pieces, Size + 1)
     end.
 
--file("src/gleam/uri.gleam", 430).
+-file("src\\gleam\\uri.gleam", 430).
 -spec parse_path(binary(), uri()) -> {ok, uri()} | {error, nil}.
 parse_path(Uri_string, Pieces) ->
     parse_path_loop(Uri_string, Uri_string, Pieces, 0).
 
--file("src/gleam/uri.gleam", 385).
+-file("src\\gleam\\uri.gleam", 385).
 -spec parse_port_loop(binary(), uri(), integer()) -> {ok, uri()} | {error, nil}.
 parse_port_loop(Uri_string, Pieces, Port) ->
     case Uri_string of
@@ -233,7 +233,7 @@ parse_port_loop(Uri_string, Pieces, Port) ->
             {error, nil}
     end.
 
--file("src/gleam/uri.gleam", 353).
+-file("src\\gleam\\uri.gleam", 353).
 -spec parse_port(binary(), uri()) -> {ok, uri()} | {error, nil}.
 parse_port(Uri_string, Pieces) ->
     case Uri_string of
@@ -286,7 +286,7 @@ parse_port(Uri_string, Pieces) ->
             {error, nil}
     end.
 
--file("src/gleam/uri.gleam", 309).
+-file("src\\gleam\\uri.gleam", 309).
 -spec parse_host_outside_of_brackets_loop(binary(), binary(), uri(), integer()) -> {ok,
         uri()} |
     {error, nil}.
@@ -361,7 +361,7 @@ parse_host_outside_of_brackets_loop(Original, Uri_string, Pieces, Size) ->
             )
     end.
 
--file("src/gleam/uri.gleam", 229).
+-file("src\\gleam\\uri.gleam", 229).
 -spec parse_host_within_brackets_loop(binary(), binary(), uri(), integer()) -> {ok,
         uri()} |
     {error, nil}.
@@ -459,18 +459,18 @@ parse_host_within_brackets_loop(Original, Uri_string, Pieces, Size) ->
             end
     end.
 
--file("src/gleam/uri.gleam", 222).
+-file("src\\gleam\\uri.gleam", 222).
 -spec parse_host_within_brackets(binary(), uri()) -> {ok, uri()} | {error, nil}.
 parse_host_within_brackets(Uri_string, Pieces) ->
     parse_host_within_brackets_loop(Uri_string, Uri_string, Pieces, 0).
 
--file("src/gleam/uri.gleam", 302).
+-file("src\\gleam\\uri.gleam", 302).
 -spec parse_host_outside_of_brackets(binary(), uri()) -> {ok, uri()} |
     {error, nil}.
 parse_host_outside_of_brackets(Uri_string, Pieces) ->
     parse_host_outside_of_brackets_loop(Uri_string, Uri_string, Pieces, 0).
 
--file("src/gleam/uri.gleam", 199).
+-file("src\\gleam\\uri.gleam", 199).
 -spec parse_host(binary(), uri()) -> {ok, uri()} | {error, nil}.
 parse_host(Uri_string, Pieces) ->
     case Uri_string of
@@ -503,7 +503,7 @@ parse_host(Uri_string, Pieces) ->
             parse_host_outside_of_brackets(Uri_string, Pieces)
     end.
 
--file("src/gleam/uri.gleam", 167).
+-file("src\\gleam\\uri.gleam", 167).
 -spec parse_userinfo_loop(binary(), binary(), uri(), integer()) -> {ok, uri()} |
     {error, nil}.
 parse_userinfo_loop(Original, Uri_string, Pieces, Size) ->
@@ -540,12 +540,12 @@ parse_userinfo_loop(Original, Uri_string, Pieces, Size) ->
             parse_userinfo_loop(Original, Rest@2, Pieces, Size + 1)
     end.
 
--file("src/gleam/uri.gleam", 163).
+-file("src\\gleam\\uri.gleam", 163).
 -spec parse_authority_pieces(binary(), uri()) -> {ok, uri()} | {error, nil}.
 parse_authority_pieces(String, Pieces) ->
     parse_userinfo_loop(String, String, Pieces, 0).
 
--file("src/gleam/uri.gleam", 150).
+-file("src\\gleam\\uri.gleam", 150).
 -spec parse_authority_with_slashes(binary(), uri()) -> {ok, uri()} |
     {error, nil}.
 parse_authority_with_slashes(Uri_string, Pieces) ->
@@ -568,7 +568,7 @@ parse_authority_with_slashes(Uri_string, Pieces) ->
             parse_path(Uri_string, Pieces)
     end.
 
--file("src/gleam/uri.gleam", 91).
+-file("src\\gleam\\uri.gleam", 91).
 -spec parse_scheme_loop(binary(), binary(), uri(), integer()) -> {ok, uri()} |
     {error, nil}.
 parse_scheme_loop(Original, Uri_string, Pieces, Size) ->
@@ -649,7 +649,7 @@ parse_scheme_loop(Original, Uri_string, Pieces, Size) ->
             parse_scheme_loop(Original, Rest@5, Pieces, Size + 1)
     end.
 
--file("src/gleam/uri.gleam", 534).
+-file("src\\gleam\\uri.gleam", 534).
 ?DOC(
     " Parses an urlencoded query string into a list of key value pairs.\n"
     " Returns an error for invalid encoding.\n"
@@ -667,7 +667,7 @@ parse_scheme_loop(Original, Uri_string, Pieces, Size) ->
 parse_query(Query) ->
     gleam_stdlib:parse_query(Query).
 
--file("src/gleam/uri.gleam", 570).
+-file("src\\gleam\\uri.gleam", 570).
 ?DOC(
     " Encodes a string into a percent encoded representation.\n"
     "\n"
@@ -682,7 +682,7 @@ parse_query(Query) ->
 percent_encode(Value) ->
     gleam_stdlib:percent_encode(Value).
 
--file("src/gleam/uri.gleam", 555).
+-file("src\\gleam\\uri.gleam", 555).
 -spec query_pair({binary(), binary()}) -> gleam@string_tree:string_tree().
 query_pair(Pair) ->
     gleam_stdlib:identity(
@@ -691,7 +691,7 @@ query_pair(Pair) ->
             gleam_stdlib:percent_encode(erlang:element(2, Pair))]
     ).
 
--file("src/gleam/uri.gleam", 547).
+-file("src\\gleam\\uri.gleam", 547).
 ?DOC(
     " Encodes a list of key value pairs as a URI query string.\n"
     "\n"
@@ -715,7 +715,7 @@ query_to_string(Query) ->
     _pipe@3 = gleam_stdlib:identity(_pipe@2),
     unicode:characters_to_binary(_pipe@3).
 
--file("src/gleam/uri.gleam", 583).
+-file("src\\gleam\\uri.gleam", 583).
 ?DOC(
     " Decodes a percent encoded string.\n"
     "\n"
@@ -730,7 +730,7 @@ query_to_string(Query) ->
 percent_decode(Value) ->
     gleam_stdlib:percent_decode(Value).
 
--file("src/gleam/uri.gleam", 605).
+-file("src\\gleam\\uri.gleam", 605).
 -spec remove_dot_segments_loop(list(binary()), list(binary())) -> list(binary()).
 remove_dot_segments_loop(Input, Accumulator) ->
     case Input of
@@ -757,12 +757,12 @@ remove_dot_segments_loop(Input, Accumulator) ->
             remove_dot_segments_loop(Rest, Accumulator@5)
     end.
 
--file("src/gleam/uri.gleam", 601).
+-file("src\\gleam\\uri.gleam", 601).
 -spec remove_dot_segments(list(binary())) -> list(binary()).
 remove_dot_segments(Input) ->
     remove_dot_segments_loop(Input, []).
 
--file("src/gleam/uri.gleam", 597).
+-file("src\\gleam\\uri.gleam", 597).
 ?DOC(
     " Splits the path section of a URI into it's constituent segments.\n"
     "\n"
@@ -780,7 +780,7 @@ remove_dot_segments(Input) ->
 path_segments(Path) ->
     remove_dot_segments(gleam@string:split(Path, <<"/"/utf8>>)).
 
--file("src/gleam/uri.gleam", 636).
+-file("src\\gleam\\uri.gleam", 636).
 ?DOC(
     " Encodes a `Uri` value as a URI string.\n"
     "\n"
@@ -849,7 +849,7 @@ to_string(Uri) ->
     end,
     erlang:list_to_binary(Parts@5).
 
--file("src/gleam/uri.gleam", 680).
+-file("src\\gleam\\uri.gleam", 680).
 ?DOC(
     " Fetches the origin of a URI.\n"
     "\n"
@@ -897,17 +897,17 @@ origin(Uri) ->
             {error, nil}
     end.
 
--file("src/gleam/uri.gleam", 759).
+-file("src\\gleam\\uri.gleam", 759).
 -spec drop_last(list(DHB)) -> list(DHB).
 drop_last(Elements) ->
     gleam@list:take(Elements, erlang:length(Elements) - 1).
 
--file("src/gleam/uri.gleam", 763).
+-file("src\\gleam\\uri.gleam", 763).
 -spec join_segments(list(binary())) -> binary().
 join_segments(Segments) ->
     gleam@string:join([<<""/utf8>> | Segments], <<"/"/utf8>>).
 
--file("src/gleam/uri.gleam", 703).
+-file("src\\gleam\\uri.gleam", 703).
 ?DOC(
     " Resolves a URI with respect to the given base URI.\n"
     "\n"
@@ -1001,7 +1001,7 @@ merge(Base, Relative) ->
             {error, nil}
     end.
 
--file("src/gleam/uri.gleam", 81).
+-file("src\\gleam\\uri.gleam", 81).
 ?DOC(
     " Parses a compliant URI string into the `Uri` Type.\n"
     " If the string is not a valid URI string then an error is returned.\n"

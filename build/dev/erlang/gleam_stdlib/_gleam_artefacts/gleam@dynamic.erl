@@ -1,6 +1,6 @@
 -module(gleam@dynamic).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/dynamic.gleam").
+-define(FILEPATH, "src\\gleam\\dynamic.gleam").
 -export([classify/1, bool/1, string/1, float/1, int/1, bit_array/1, list/1, array/1, properties/1, nil/0]).
 -export_type([dynamic_/0]).
 
@@ -14,7 +14,7 @@
 
 -type dynamic_() :: any().
 
--file("src/gleam/dynamic.gleam", 30).
+-file("src\\gleam\\dynamic.gleam", 30).
 ?DOC(
     " Return a string indicating the type of the dynamic value.\n"
     "\n"
@@ -31,13 +31,13 @@
 classify(Data) ->
     gleam_stdlib:classify_dynamic(Data).
 
--file("src/gleam/dynamic.gleam", 36).
+-file("src\\gleam\\dynamic.gleam", 36).
 ?DOC(" Create a dynamic value from a bool.\n").
 -spec bool(boolean()) -> dynamic_().
 bool(A) ->
     gleam_stdlib:identity(A).
 
--file("src/gleam/dynamic.gleam", 44).
+-file("src\\gleam\\dynamic.gleam", 44).
 ?DOC(
     " Create a dynamic value from a string.\n"
     "\n"
@@ -47,31 +47,31 @@ bool(A) ->
 string(A) ->
     gleam_stdlib:identity(A).
 
--file("src/gleam/dynamic.gleam", 50).
+-file("src\\gleam\\dynamic.gleam", 50).
 ?DOC(" Create a dynamic value from a float.\n").
 -spec float(float()) -> dynamic_().
 float(A) ->
     gleam_stdlib:identity(A).
 
--file("src/gleam/dynamic.gleam", 56).
+-file("src\\gleam\\dynamic.gleam", 56).
 ?DOC(" Create a dynamic value from an int.\n").
 -spec int(integer()) -> dynamic_().
 int(A) ->
     gleam_stdlib:identity(A).
 
--file("src/gleam/dynamic.gleam", 62).
+-file("src\\gleam\\dynamic.gleam", 62).
 ?DOC(" Create a dynamic value from a bit array.\n").
 -spec bit_array(bitstring()) -> dynamic_().
 bit_array(A) ->
     gleam_stdlib:identity(A).
 
--file("src/gleam/dynamic.gleam", 68).
+-file("src\\gleam\\dynamic.gleam", 68).
 ?DOC(" Create a dynamic value from a list.\n").
 -spec list(list(dynamic_())) -> dynamic_().
 list(A) ->
     gleam_stdlib:identity(A).
 
--file("src/gleam/dynamic.gleam", 77).
+-file("src\\gleam\\dynamic.gleam", 77).
 ?DOC(
     " Create a dynamic value from a list, converting it to a sequential runtime\n"
     " format rather than the regular list format.\n"
@@ -82,7 +82,7 @@ list(A) ->
 array(A) ->
     erlang:list_to_tuple(A).
 
--file("src/gleam/dynamic.gleam", 85).
+-file("src\\gleam\\dynamic.gleam", 85).
 ?DOC(
     " Create a dynamic value made an unordered series of keys and values, where\n"
     " the keys are unique.\n"
@@ -94,7 +94,7 @@ array(A) ->
 properties(Entries) ->
     gleam_stdlib:identity(maps:from_list(Entries)).
 
--file("src/gleam/dynamic.gleam", 94).
+-file("src\\gleam\\dynamic.gleam", 94).
 ?DOC(
     " A dynamic value representing nothing.\n"
     "\n"

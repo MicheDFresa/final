@@ -1,6 +1,6 @@
 -module(gleam@erlang@node).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/erlang/node.gleam").
+-define(FILEPATH, "src\\gleam\\erlang\\node.gleam").
 -export([self/0, visible/0, connect/1, name/1]).
 -export_type([node_/0, connect_error/0]).
 
@@ -28,13 +28,13 @@
 
 -type connect_error() :: failed_to_connect | local_node_is_not_alive.
 
--file("src/gleam/erlang/node.gleam", 18).
+-file("src\\gleam\\erlang\\node.gleam", 18).
 ?DOC(" Return the current node.\n").
 -spec self() -> node_().
 self() ->
     erlang:node().
 
--file("src/gleam/erlang/node.gleam", 31).
+-file("src\\gleam\\erlang\\node.gleam", 31).
 ?DOC(
     " Return a list of all visible nodes in the cluster, not including the current\n"
     " node.\n"
@@ -50,7 +50,7 @@ self() ->
 visible() ->
     erlang:nodes().
 
--file("src/gleam/erlang/node.gleam", 52).
+-file("src\\gleam\\erlang\\node.gleam", 52).
 ?DOC(
     " Establish a connection to a node, so the nodes can send messages to each\n"
     " other and any other connected nodes.\n"
@@ -65,7 +65,7 @@ visible() ->
 connect(Node) ->
     gleam_erlang_ffi:connect_node(Node).
 
--file("src/gleam/erlang/node.gleam", 63).
+-file("src\\gleam\\erlang\\node.gleam", 63).
 ?DOC(
     " Get the atom name of a node.\n"
     "\n"

@@ -233,3 +233,15 @@ pub fn clean_project_files(src_file: String) -> Nil {
   let _ = simplifile.delete(base_name)
   io.println("Cleaned: " <> base_name)
 }
+
+/// Clean only the AST output file from parse mode
+pub fn clean_ast_output() -> Nil {
+  let _ = simplifile.delete("ast_output.txt")
+  io.println("Cleaned: ast_output.txt")
+}
+
+/// Clean only the test AST output file from tests
+pub fn clean_test_ast_output() -> Nil {
+  let _ = simplifile.delete("ast_output_test.txt")
+  io.println("Cleaned: ast_output_test.txt")
+}

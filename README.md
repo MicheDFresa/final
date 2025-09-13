@@ -157,6 +157,11 @@ gleam run [OPTIONS] <source-file.c>
 #### Debug Flags
 - `-d` - Debug mode (preserve intermediate files)
 
+#### Cleanup Flags
+- `--clean` - Clean all intermediate files (.s, .o, executable)
+- `--clean-ast` - Clean AST output file (ast_output.txt)
+- `--clean-test-ast` - Clean test AST output file (ast_output_test.txt)
+
 #### Help
 - `--help` - Show usage information
 
@@ -202,6 +207,35 @@ gleam run --target osx -s hello.c
 # Keep all intermediate files
 gleam run -d hello.c
 ls hello.*  # Shows: hello.c, hello.i, hello.s, hello
+```
+
+#### 5. AST Generation and Cleanup
+
+**Generate AST files:**
+```bash
+# Create ast_output.txt (AST from parsing source file)
+gleam run -- --parse sample/test_program.c
+
+# Create ast_output_test.txt (AST from running tests)
+gleam test
+```
+
+**Clean AST files:**
+```bash
+# Clean only ast_output.txt
+gleam run -- --clean-ast sample/test_program.c
+
+# Clean only ast_output_test.txt  
+gleam run -- --clean-test-ast sample/test_program.c
+
+# Clean all intermediate files (.s, .o, executable) - does NOT clean AST files
+gleam run -- --clean sample/test_program.c
+```
+
+**Check AST files:**
+```bash
+# See what AST files exist
+ls -la ast_output*.txt
 ```
 
 ## 🔄 Compilation Pipeline
@@ -254,6 +288,61 @@ The project includes comprehensive unit tests with 128 test cases covering:
 ### Test Documentation
 See [`test/README.md`](test/README.md) for detailed test documentation.
 
+### Tests added for the AST
+1. **Function returning another constant**
+   - Builds an AST that represents a program with a function foo returning the constant value 100.
+   - Uses ast_printer to write that AST into a file named ast_output_constant.txt.
+   - Reads the file and compares its content with the expected string:
+```bash
+   Function: foo
+    Return:
+      Constant: 100
+```
+2) **Empty function (no return)**
+   - Builds an AST that represents a program with a function empty that has no return value (NoOp).
+   - Uses ast_printer to write that AST into a file named ast_output_empty.txt.
+   - Reads the file and compares its content with the expected string:
+```bash
+   Function: empty
+     NoOp
+```
+3) **Function with multiple instructions**
+   - Builds an AST that represents a program with a function multi containing a block of two return statements: one returning 1 and another returning 2.
+   - Uses ast_printer to write that AST into a file named ast_output_multi.txt.
+   - Reads the file and compares its content with the expected string:
+```bash
+   Function: multi
+    Block:
+     Return:
+      Constant: 1
+     Return:
+      Constant: 2
+```
+4) **Function returning an expression**
+   - Builds an AST that represents a program with a function `expr` returning the expression `5 + 7`.
+   - Uses ast_printer to write that AST into a file named ast_output_expr.txt.
+   - Reads the file and compares its content with the expected string:
+```bash
+   Function: expr
+    Block:
+   Return:
+     BinaryOp: +
+       Constant: 5
+       Constant: 7
+```
+5) **Program with multiple functions**
+   - Builds an AST that represents a program with two functions: `first` returning 10 and `second` returning 20.
+   - Uses ast_printer to write that AST into a file named ast_output_funcs.txt.
+   - Reads the file and compares its content with the expected string:
+```bash
+   Function: first
+    Block:
+    Return:
+     Constant: 10
+   Function: second
+    Return:
+     Constant: 20
+```
 ## 🏗️ Architecture
 
 ### Core Components

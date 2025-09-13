@@ -1,6 +1,6 @@
 -module(gleam@list).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/list.gleam").
+-define(FILEPATH, "src\\gleam\\list.gleam").
 -export([length/1, count/2, reverse/1, is_empty/1, contains/2, first/1, rest/1, group/2, filter/2, filter_map/2, map/2, map2/3, map_fold/3, index_map/2, try_map/2, drop/2, take/2, new/0, wrap/1, append/2, prepend/2, flatten/1, flat_map/2, fold/3, fold_right/3, index_fold/3, try_fold/3, fold_until/3, find/2, find_map/2, all/2, any/2, zip/2, strict_zip/2, unzip/1, intersperse/2, unique/1, sort/2, range/2, repeat/2, split/2, split_while/2, key_find/2, key_filter/2, key_pop/2, key_set/3, each/2, try_each/2, partition/2, permutations/1, window/2, window_by_2/1, drop_while/2, take_while/2, chunk/2, sized_chunk/2, reduce/2, scan/3, last/1, combinations/2, combination_pairs/1, transpose/1, interleave/1, shuffle/1, max/2, sample/2]).
 -export_type([continue_or_stop/1, sorting/0]).
 
@@ -42,7 +42,7 @@
 
 -type sorting() :: ascending | descending.
 
--file("src/gleam/list.gleam", 60).
+-file("src\\gleam\\list.gleam", 60).
 -spec length_loop(list(any()), integer()) -> integer().
 length_loop(List, Count) ->
     case List of
@@ -53,7 +53,7 @@ length_loop(List, Count) ->
             Count
     end.
 
--file("src/gleam/list.gleam", 56).
+-file("src\\gleam\\list.gleam", 56).
 ?DOC(
     " Counts the number of elements in a given list.\n"
     "\n"
@@ -84,7 +84,7 @@ length_loop(List, Count) ->
 length(List) ->
     erlang:length(List).
 
--file("src/gleam/list.gleam", 93).
+-file("src\\gleam\\list.gleam", 93).
 -spec count_loop(list(YY), fun((YY) -> boolean()), integer()) -> integer().
 count_loop(List, Predicate, Acc) ->
     case List of
@@ -101,7 +101,7 @@ count_loop(List, Predicate, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 89).
+-file("src\\gleam\\list.gleam", 89).
 ?DOC(
     " Counts the number of elements in a given list satisfying a given predicate.\n"
     "\n"
@@ -129,7 +129,7 @@ count_loop(List, Predicate, Acc) ->
 count(List, Predicate) ->
     count_loop(List, Predicate, 0).
 
--file("src/gleam/list.gleam", 139).
+-file("src\\gleam\\list.gleam", 139).
 ?DOC(
     " Reverses a list and prepends it to another list.\n"
     " This function runs in linear time, proportional to the length of the list\n"
@@ -145,7 +145,7 @@ reverse_and_prepend(Prefix, Suffix) ->
             reverse_and_prepend(Rest, [First | Suffix])
     end.
 
--file("src/gleam/list.gleam", 131).
+-file("src\\gleam\\list.gleam", 131).
 ?DOC(
     " Creates a new list from a given list containing the same elements but in the\n"
     " opposite order.\n"
@@ -177,7 +177,7 @@ reverse_and_prepend(Prefix, Suffix) ->
 reverse(List) ->
     lists:reverse(List).
 
--file("src/gleam/list.gleam", 167).
+-file("src\\gleam\\list.gleam", 167).
 ?DOC(
     " Determines whether or not the list is empty.\n"
     "\n"
@@ -204,7 +204,7 @@ reverse(List) ->
 is_empty(List) ->
     List =:= [].
 
--file("src/gleam/list.gleam", 203).
+-file("src\\gleam\\list.gleam", 203).
 ?DOC(
     " Determines whether or not a given element exists within a given list.\n"
     "\n"
@@ -251,7 +251,7 @@ contains(List, Elem) ->
             contains(Rest, Elem)
     end.
 
--file("src/gleam/list.gleam", 230).
+-file("src\\gleam\\list.gleam", 230).
 ?DOC(
     " Gets the first element from the start of the list, if there is one.\n"
     "\n"
@@ -282,7 +282,7 @@ first(List) ->
             {ok, First}
     end.
 
--file("src/gleam/list.gleam", 259).
+-file("src\\gleam\\list.gleam", 259).
 ?DOC(
     " Returns the list minus the first element. If the list is empty, `Error(Nil)` is\n"
     " returned.\n"
@@ -316,7 +316,7 @@ rest(List) ->
             {ok, Rest}
     end.
 
--file("src/gleam/list.gleam", 301).
+-file("src\\gleam\\list.gleam", 301).
 -spec group_loop(list(ABA), fun((ABA) -> ABC), gleam@dict:dict(ABC, list(ABA))) -> gleam@dict:dict(ABC, list(ABA)).
 group_loop(List, To_key, Groups) ->
     case List of
@@ -335,7 +335,7 @@ group_loop(List, To_key, Groups) ->
             group_loop(Rest, To_key, Groups@1)
     end.
 
--file("src/gleam/list.gleam", 297).
+-file("src\\gleam\\list.gleam", 297).
 ?DOC(
     " Groups the elements from the given list by the given key function.\n"
     "\n"
@@ -372,7 +372,7 @@ group_loop(List, To_key, Groups) ->
 group(List, Key) ->
     group_loop(List, Key, maps:new()).
 
--file("src/gleam/list.gleam", 338).
+-file("src\\gleam\\list.gleam", 338).
 -spec filter_loop(list(ABM), fun((ABM) -> boolean()), list(ABM)) -> list(ABM).
 filter_loop(List, Fun, Acc) ->
     case List of
@@ -390,7 +390,7 @@ filter_loop(List, Fun, Acc) ->
             filter_loop(Rest, Fun, New_acc)
     end.
 
--file("src/gleam/list.gleam", 334).
+-file("src\\gleam\\list.gleam", 334).
 ?DOC(
     " Returns a new list containing only the elements from the first list for\n"
     " which the given functions returns `True`.\n"
@@ -411,7 +411,7 @@ filter_loop(List, Fun, Acc) ->
 filter(List, Predicate) ->
     filter_loop(List, Predicate, []).
 
--file("src/gleam/list.gleam", 370).
+-file("src\\gleam\\list.gleam", 370).
 -spec filter_map_loop(
     list(ABX),
     fun((ABX) -> {ok, ABZ} | {error, any()}),
@@ -433,7 +433,7 @@ filter_map_loop(List, Fun, Acc) ->
             filter_map_loop(Rest, Fun, New_acc)
     end.
 
--file("src/gleam/list.gleam", 366).
+-file("src\\gleam\\list.gleam", 366).
 ?DOC(
     " Returns a new list containing only the elements from the first list for\n"
     " which the given functions returns `Ok(_)`.\n"
@@ -454,7 +454,7 @@ filter_map_loop(List, Fun, Acc) ->
 filter_map(List, Fun) ->
     filter_map_loop(List, Fun, []).
 
--file("src/gleam/list.gleam", 401).
+-file("src\\gleam\\list.gleam", 401).
 -spec map_loop(list(ACJ), fun((ACJ) -> ACL), list(ACL)) -> list(ACL).
 map_loop(List, Fun, Acc) ->
     case List of
@@ -465,7 +465,7 @@ map_loop(List, Fun, Acc) ->
             map_loop(Rest, Fun, [Fun(First) | Acc])
     end.
 
--file("src/gleam/list.gleam", 397).
+-file("src\\gleam\\list.gleam", 397).
 ?DOC(
     " Returns a new list containing only the elements of the first list after the\n"
     " function has been applied to each one.\n"
@@ -481,7 +481,7 @@ map_loop(List, Fun, Acc) ->
 map(List, Fun) ->
     map_loop(List, Fun, []).
 
--file("src/gleam/list.gleam", 428).
+-file("src\\gleam\\list.gleam", 428).
 -spec map2_loop(list(ACU), list(ACW), fun((ACU, ACW) -> ACY), list(ACY)) -> list(ACY).
 map2_loop(List1, List2, Fun, Acc) ->
     case {List1, List2} of
@@ -495,7 +495,7 @@ map2_loop(List1, List2, Fun, Acc) ->
             map2_loop(As_, Bs, Fun, [Fun(A, B) | Acc])
     end.
 
--file("src/gleam/list.gleam", 424).
+-file("src\\gleam\\list.gleam", 424).
 ?DOC(
     " Combines two lists into a single list using the given function.\n"
     "\n"
@@ -517,7 +517,7 @@ map2_loop(List1, List2, Fun, Acc) ->
 map2(List1, List2, Fun) ->
     map2_loop(List1, List2, Fun, []).
 
--file("src/gleam/list.gleam", 461).
+-file("src\\gleam\\list.gleam", 461).
 -spec map_fold_loop(list(ADG), fun((ADI, ADG) -> {ADI, ADJ}), ADI, list(ADJ)) -> {ADI,
     list(ADJ)}.
 map_fold_loop(List, Fun, Acc, List_acc) ->
@@ -530,7 +530,7 @@ map_fold_loop(List, Fun, Acc, List_acc) ->
             map_fold_loop(Rest, Fun, Acc@1, [First@1 | List_acc])
     end.
 
--file("src/gleam/list.gleam", 453).
+-file("src\\gleam\\list.gleam", 453).
 ?DOC(
     " Similar to `map` but also lets you pass around an accumulated value.\n"
     "\n"
@@ -550,7 +550,7 @@ map_fold_loop(List, Fun, Acc, List_acc) ->
 map_fold(List, Initial, Fun) ->
     map_fold_loop(List, Fun, Initial, []).
 
--file("src/gleam/list.gleam", 493).
+-file("src\\gleam\\list.gleam", 493).
 -spec index_map_loop(
     list(ADQ),
     fun((ADQ, integer()) -> ADS),
@@ -567,7 +567,7 @@ index_map_loop(List, Fun, Index, Acc) ->
             index_map_loop(Rest, Fun, Index + 1, Acc@1)
     end.
 
--file("src/gleam/list.gleam", 489).
+-file("src\\gleam\\list.gleam", 489).
 ?DOC(
     " Returns a new list containing only the elements of the first list after the\n"
     " function has been applied to each one and their index.\n"
@@ -586,7 +586,7 @@ index_map_loop(List, Fun, Index, Acc) ->
 index_map(List, Fun) ->
     index_map_loop(List, Fun, 0, []).
 
--file("src/gleam/list.gleam", 547).
+-file("src\\gleam\\list.gleam", 547).
 -spec try_map_loop(list(AEE), fun((AEE) -> {ok, AEG} | {error, AEH}), list(AEG)) -> {ok,
         list(AEG)} |
     {error, AEH}.
@@ -605,7 +605,7 @@ try_map_loop(List, Fun, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 540).
+-file("src\\gleam\\list.gleam", 540).
 ?DOC(
     " Takes a function that returns a `Result` and applies it to each element in a\n"
     " given list in turn.\n"
@@ -645,7 +645,7 @@ try_map_loop(List, Fun, Acc) ->
 try_map(List, Fun) ->
     try_map_loop(List, Fun, []).
 
--file("src/gleam/list.gleam", 582).
+-file("src\\gleam\\list.gleam", 582).
 ?DOC(
     " Returns a list that is the given list with up to the given number of\n"
     " elements removed from the front of the list.\n"
@@ -683,7 +683,7 @@ drop(List, N) ->
             end
     end.
 
--file("src/gleam/list.gleam", 617).
+-file("src\\gleam\\list.gleam", 617).
 -spec take_loop(list(AEU), integer(), list(AEU)) -> list(AEU).
 take_loop(List, N, Acc) ->
     case N =< 0 of
@@ -700,7 +700,7 @@ take_loop(List, N, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 613).
+-file("src\\gleam\\list.gleam", 613).
 ?DOC(
     " Returns a list containing the first given number of elements from the given\n"
     " list.\n"
@@ -726,7 +726,7 @@ take_loop(List, N, Acc) ->
 take(List, N) ->
     take_loop(List, N, []).
 
--file("src/gleam/list.gleam", 637).
+-file("src\\gleam\\list.gleam", 637).
 ?DOC(
     " Returns a new empty list.\n"
     "\n"
@@ -741,7 +741,7 @@ take(List, N) ->
 new() ->
     [].
 
--file("src/gleam/list.gleam", 657).
+-file("src\\gleam\\list.gleam", 657).
 ?DOC(
     " Returns the given item wrapped in a list.\n"
     "\n"
@@ -762,7 +762,7 @@ new() ->
 wrap(Item) ->
     [Item].
 
--file("src/gleam/list.gleam", 678).
+-file("src\\gleam\\list.gleam", 678).
 -spec append_loop(list(AFG), list(AFG)) -> list(AFG).
 append_loop(First, Second) ->
     case First of
@@ -773,7 +773,7 @@ append_loop(First, Second) ->
             append_loop(Rest, [First@1 | Second])
     end.
 
--file("src/gleam/list.gleam", 674).
+-file("src\\gleam\\list.gleam", 674).
 ?DOC(
     " Joins one list onto the end of another.\n"
     "\n"
@@ -791,7 +791,7 @@ append_loop(First, Second) ->
 append(First, Second) ->
     lists:append(First, Second).
 
--file("src/gleam/list.gleam", 698).
+-file("src\\gleam\\list.gleam", 698).
 ?DOC(
     " Prefixes an item to a list. This can also be done using the dedicated\n"
     " syntax instead\n"
@@ -810,7 +810,7 @@ append(First, Second) ->
 prepend(List, Item) ->
     [Item | List].
 
--file("src/gleam/list.gleam", 719).
+-file("src\\gleam\\list.gleam", 719).
 -spec flatten_loop(list(list(AFR)), list(AFR)) -> list(AFR).
 flatten_loop(Lists, Acc) ->
     case Lists of
@@ -821,7 +821,7 @@ flatten_loop(Lists, Acc) ->
             flatten_loop(Further_lists, reverse_and_prepend(List, Acc))
     end.
 
--file("src/gleam/list.gleam", 715).
+-file("src\\gleam\\list.gleam", 715).
 ?DOC(
     " Joins a list of lists into a single list.\n"
     "\n"
@@ -839,7 +839,7 @@ flatten_loop(Lists, Acc) ->
 flatten(Lists) ->
     lists:append(Lists).
 
--file("src/gleam/list.gleam", 736).
+-file("src\\gleam\\list.gleam", 736).
 ?DOC(
     " Maps the list with the given function into a list of lists, and then flattens it.\n"
     "\n"
@@ -854,7 +854,7 @@ flatten(Lists) ->
 flat_map(List, Fun) ->
     lists:append(map(List, Fun)).
 
--file("src/gleam/list.gleam", 748).
+-file("src\\gleam\\list.gleam", 748).
 ?DOC(
     " Reduces a list of elements into a single value by calling a given function\n"
     " on each element, going from left to right.\n"
@@ -874,7 +874,7 @@ fold(List, Initial, Fun) ->
             fold(Rest, Fun(Initial, First), Fun)
     end.
 
--file("src/gleam/list.gleam", 770).
+-file("src\\gleam\\list.gleam", 770).
 ?DOC(
     " Reduces a list of elements into a single value by calling a given function\n"
     " on each element, going from right to left.\n"
@@ -897,7 +897,7 @@ fold_right(List, Initial, Fun) ->
             Fun(fold_right(Rest, Initial, Fun), First)
     end.
 
--file("src/gleam/list.gleam", 798).
+-file("src\\gleam\\list.gleam", 798).
 -spec index_fold_loop(
     list(AGK),
     AGM,
@@ -913,7 +913,7 @@ index_fold_loop(Over, Acc, With, Index) ->
             index_fold_loop(Rest, With(Acc, First, Index), With, Index + 1)
     end.
 
--file("src/gleam/list.gleam", 790).
+-file("src\\gleam\\list.gleam", 790).
 ?DOC(
     " Like fold but the folding function also receives the index of the current element.\n"
     "\n"
@@ -928,7 +928,7 @@ index_fold_loop(Over, Acc, With, Index) ->
 index_fold(List, Initial, Fun) ->
     index_fold_loop(List, Initial, Fun, 0).
 
--file("src/gleam/list.gleam", 830).
+-file("src\\gleam\\list.gleam", 830).
 ?DOC(
     " A variant of fold that might fail.\n"
     "\n"
@@ -967,7 +967,7 @@ try_fold(List, Initial, Fun) ->
             end
     end.
 
--file("src/gleam/list.gleam", 869).
+-file("src\\gleam\\list.gleam", 869).
 ?DOC(
     " A variant of fold that allows to stop folding earlier.\n"
     "\n"
@@ -1004,7 +1004,7 @@ fold_until(List, Initial, Fun) ->
             end
     end.
 
--file("src/gleam/list.gleam", 906).
+-file("src\\gleam\\list.gleam", 906).
 ?DOC(
     " Finds the first element in a given list for which the given function returns\n"
     " `True`.\n"
@@ -1044,7 +1044,7 @@ find(List, Is_desired) ->
             end
     end.
 
--file("src/gleam/list.gleam", 942).
+-file("src\\gleam\\list.gleam", 942).
 ?DOC(
     " Finds the first element in a given list for which the given function returns\n"
     " `Ok(new_value)`, then returns the wrapped `new_value`.\n"
@@ -1085,7 +1085,7 @@ find_map(List, Fun) ->
             end
     end.
 
--file("src/gleam/list.gleam", 977).
+-file("src\\gleam\\list.gleam", 977).
 ?DOC(
     " Returns `True` if the given function returns `True` for all the elements in\n"
     " the given list. If the function returns `False` for any of the elements it\n"
@@ -1124,7 +1124,7 @@ all(List, Predicate) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1014).
+-file("src\\gleam\\list.gleam", 1014).
 ?DOC(
     " Returns `True` if the given function returns `True` for any the elements in\n"
     " the given list. If the function returns `True` for any of the elements it\n"
@@ -1168,7 +1168,7 @@ any(List, Predicate) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1056).
+-file("src\\gleam\\list.gleam", 1056).
 -spec zip_loop(list(AHU), list(AHW), list({AHU, AHW})) -> list({AHU, AHW}).
 zip_loop(One, Other, Acc) ->
     case {One, Other} of
@@ -1179,7 +1179,7 @@ zip_loop(One, Other, Acc) ->
             lists:reverse(Acc)
     end.
 
--file("src/gleam/list.gleam", 1052).
+-file("src\\gleam\\list.gleam", 1052).
 ?DOC(
     " Takes two lists and returns a single list of 2-element tuples.\n"
     "\n"
@@ -1212,7 +1212,7 @@ zip_loop(One, Other, Acc) ->
 zip(List, Other) ->
     zip_loop(List, Other, []).
 
--file("src/gleam/list.gleam", 1097).
+-file("src\\gleam\\list.gleam", 1097).
 -spec strict_zip_loop(list(AIH), list(AIJ), list({AIH, AIJ})) -> {ok,
         list({AIH, AIJ})} |
     {error, nil}.
@@ -1235,7 +1235,7 @@ strict_zip_loop(One, Other, Acc) ->
             )
     end.
 
--file("src/gleam/list.gleam", 1090).
+-file("src\\gleam\\list.gleam", 1090).
 ?DOC(
     " Takes two lists and returns a single list of 2-element tuples.\n"
     "\n"
@@ -1267,7 +1267,7 @@ strict_zip_loop(One, Other, Acc) ->
 strict_zip(List, Other) ->
     strict_zip_loop(List, Other, []).
 
--file("src/gleam/list.gleam", 1128).
+-file("src\\gleam\\list.gleam", 1128).
 -spec unzip_loop(list({AIU, AIV}), list(AIU), list(AIV)) -> {list(AIU),
     list(AIV)}.
 unzip_loop(Input, One, Other) ->
@@ -1279,7 +1279,7 @@ unzip_loop(Input, One, Other) ->
             unzip_loop(Rest, [First_one | One], [First_other | Other])
     end.
 
--file("src/gleam/list.gleam", 1124).
+-file("src\\gleam\\list.gleam", 1124).
 ?DOC(
     " Takes a single list of 2-element tuples and returns two lists.\n"
     "\n"
@@ -1299,7 +1299,7 @@ unzip_loop(Input, One, Other) ->
 unzip(Input) ->
     unzip_loop(Input, [], []).
 
--file("src/gleam/list.gleam", 1163).
+-file("src\\gleam\\list.gleam", 1163).
 -spec intersperse_loop(list(AJE), AJE, list(AJE)) -> list(AJE).
 intersperse_loop(List, Separator, Acc) ->
     case List of
@@ -1310,7 +1310,7 @@ intersperse_loop(List, Separator, Acc) ->
             intersperse_loop(Rest, Separator, [First, Separator | Acc])
     end.
 
--file("src/gleam/list.gleam", 1156).
+-file("src\\gleam\\list.gleam", 1156).
 ?DOC(
     " Inserts a given value between each existing element in a given list.\n"
     "\n"
@@ -1341,7 +1341,7 @@ intersperse(List, Elem) ->
             intersperse_loop(Rest, Elem, [First])
     end.
 
--file("src/gleam/list.gleam", 1186).
+-file("src\\gleam\\list.gleam", 1186).
 -spec unique_loop(list(AJL), gleam@dict:dict(AJL, nil), list(AJL)) -> list(AJL).
 unique_loop(List, Seen, Acc) ->
     case List of
@@ -1362,7 +1362,7 @@ unique_loop(List, Seen, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1182).
+-file("src\\gleam\\list.gleam", 1182).
 ?DOC(
     " Removes any duplicate elements from a given list.\n"
     "\n"
@@ -1379,7 +1379,7 @@ unique_loop(List, Seen, Acc) ->
 unique(List) ->
     unique_loop(List, maps:new(), []).
 
--file("src/gleam/list.gleam", 1272).
+-file("src\\gleam\\list.gleam", 1272).
 ?DOC(
     " Given a list it returns slices of it that are locally sorted in ascending\n"
     " order.\n"
@@ -1536,7 +1536,7 @@ sequences(List, Compare, Growing, Direction, Prev, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1420).
+-file("src\\gleam\\list.gleam", 1420).
 ?DOC(
     " Merges two lists sorted in ascending order into a single list sorted in\n"
     " descending order according to the given comparator function.\n"
@@ -1573,7 +1573,7 @@ merge_ascendings(List1, List2, Compare, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1373).
+-file("src\\gleam\\list.gleam", 1373).
 ?DOC(
     " Given a list of ascending lists, it merges adjacent pairs into a single\n"
     " descending list, halving their number.\n"
@@ -1597,7 +1597,7 @@ merge_ascending_pairs(Sequences, Compare, Acc) ->
             merge_ascending_pairs(Rest, Compare, [Descending | Acc])
     end.
 
--file("src/gleam/list.gleam", 1447).
+-file("src\\gleam\\list.gleam", 1447).
 ?DOC(
     " This is exactly the same as merge_ascendings but mirrored: it merges two\n"
     " lists sorted in descending order into a single list sorted in ascending\n"
@@ -1635,7 +1635,7 @@ merge_descendings(List1, List2, Compare, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1395).
+-file("src\\gleam\\list.gleam", 1395).
 ?DOC(" This is the same as merge_ascending_pairs but flipped for descending lists.\n").
 -spec merge_descending_pairs(
     list(list(AKL)),
@@ -1655,7 +1655,7 @@ merge_descending_pairs(Sequences, Compare, Acc) ->
             merge_descending_pairs(Rest, Compare, [Ascending | Acc])
     end.
 
--file("src/gleam/list.gleam", 1339).
+-file("src\\gleam\\list.gleam", 1339).
 ?DOC(
     " Given some some sorted sequences (assumed to be sorted in `direction`) it\n"
     " merges them all together until we're left with just a list sorted in\n"
@@ -1686,7 +1686,7 @@ merge_all(Sequences, Direction, Compare) ->
             merge_all(Sequences@2, ascending, Compare)
     end.
 
--file("src/gleam/list.gleam", 1210).
+-file("src\\gleam\\list.gleam", 1210).
 ?DOC(
     " Sorts from smallest to largest based upon the ordering specified by a given\n"
     " function.\n"
@@ -1724,7 +1724,7 @@ sort(List, Compare) ->
             merge_all(Sequences, ascending, Compare)
     end.
 
--file("src/gleam/list.gleam", 1487).
+-file("src\\gleam\\list.gleam", 1487).
 -spec range_loop(integer(), integer(), list(integer())) -> list(integer()).
 range_loop(Start, Stop, Acc) ->
     case gleam@int:compare(Start, Stop) of
@@ -1738,7 +1738,7 @@ range_loop(Start, Stop, Acc) ->
             range_loop(Start, Stop - 1, [Stop | Acc])
     end.
 
--file("src/gleam/list.gleam", 1483).
+-file("src\\gleam\\list.gleam", 1483).
 ?DOC(
     " Creates a list of ints ranging from a given start and finish.\n"
     "\n"
@@ -1763,7 +1763,7 @@ range_loop(Start, Stop, Acc) ->
 range(Start, Stop) ->
     range_loop(Start, Stop, []).
 
--file("src/gleam/list.gleam", 1513).
+-file("src\\gleam\\list.gleam", 1513).
 -spec repeat_loop(ALG, integer(), list(ALG)) -> list(ALG).
 repeat_loop(Item, Times, Acc) ->
     case Times =< 0 of
@@ -1774,7 +1774,7 @@ repeat_loop(Item, Times, Acc) ->
             repeat_loop(Item, Times - 1, [Item | Acc])
     end.
 
--file("src/gleam/list.gleam", 1509).
+-file("src\\gleam\\list.gleam", 1509).
 ?DOC(
     " Builds a list of a given value a given number of times.\n"
     "\n"
@@ -1794,7 +1794,7 @@ repeat_loop(Item, Times, Acc) ->
 repeat(A, Times) ->
     repeat_loop(A, Times, []).
 
--file("src/gleam/list.gleam", 1546).
+-file("src\\gleam\\list.gleam", 1546).
 -spec split_loop(list(ALN), integer(), list(ALN)) -> {list(ALN), list(ALN)}.
 split_loop(List, N, Taken) ->
     case N =< 0 of
@@ -1811,7 +1811,7 @@ split_loop(List, N, Taken) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1542).
+-file("src\\gleam\\list.gleam", 1542).
 ?DOC(
     " Splits a list in two before the given index.\n"
     "\n"
@@ -1839,7 +1839,7 @@ split_loop(List, N, Taken) ->
 split(List, Index) ->
     split_loop(List, Index, []).
 
--file("src/gleam/list.gleam", 1582).
+-file("src\\gleam\\list.gleam", 1582).
 -spec split_while_loop(list(ALW), fun((ALW) -> boolean()), list(ALW)) -> {list(ALW),
     list(ALW)}.
 split_while_loop(List, F, Acc) ->
@@ -1857,7 +1857,7 @@ split_while_loop(List, F, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1575).
+-file("src\\gleam\\list.gleam", 1575).
 ?DOC(
     " Splits a list in two before the first element that a given function returns\n"
     " `False` for.\n"
@@ -1881,7 +1881,7 @@ split_while_loop(List, F, Acc) ->
 split_while(List, Predicate) ->
     split_while_loop(List, Predicate, []).
 
--file("src/gleam/list.gleam", 1622).
+-file("src\\gleam\\list.gleam", 1622).
 ?DOC(
     " Given a list of 2-element tuples, finds the first tuple that has a given\n"
     " key as the first element and returns the second element.\n"
@@ -1924,7 +1924,7 @@ key_find(Keyword_list, Desired_key) ->
         end
     ).
 
--file("src/gleam/list.gleam", 1653).
+-file("src\\gleam\\list.gleam", 1653).
 ?DOC(
     " Given a list of 2-element tuples, finds all tuples that have a given\n"
     " key as the first element and returns the second element.\n"
@@ -1960,7 +1960,7 @@ key_filter(Keyword_list, Desired_key) ->
         end
     ).
 
--file("src/gleam/list.gleam", 1693).
+-file("src\\gleam\\list.gleam", 1693).
 -spec key_pop_loop(list({AMQ, AMR}), AMQ, list({AMQ, AMR})) -> {ok,
         {AMR, list({AMQ, AMR})}} |
     {error, nil}.
@@ -1976,7 +1976,7 @@ key_pop_loop(List, Key, Checked) ->
             key_pop_loop(Rest@1, Key, [First | Checked])
     end.
 
--file("src/gleam/list.gleam", 1689).
+-file("src\\gleam\\list.gleam", 1689).
 ?DOC(
     " Given a list of 2-element tuples, finds the first tuple that has a given\n"
     " key as the first element. This function will return the second element\n"
@@ -2006,7 +2006,7 @@ key_pop_loop(List, Key, Checked) ->
 key_pop(List, Key) ->
     key_pop_loop(List, Key, []).
 
--file("src/gleam/list.gleam", 1727).
+-file("src\\gleam\\list.gleam", 1727).
 -spec key_set_loop(list({ANB, ANC}), ANB, ANC, list({ANB, ANC})) -> list({ANB,
     ANC}).
 key_set_loop(List, Key, Value, Inspected) ->
@@ -2021,7 +2021,7 @@ key_set_loop(List, Key, Value, Inspected) ->
             lists:reverse([{Key, Value} | Inspected])
     end.
 
--file("src/gleam/list.gleam", 1723).
+-file("src\\gleam\\list.gleam", 1723).
 ?DOC(
     " Given a list of 2-element tuples, inserts a key and value into the list.\n"
     "\n"
@@ -2044,7 +2044,7 @@ key_set_loop(List, Key, Value, Inspected) ->
 key_set(List, Key, Value) ->
     key_set_loop(List, Key, Value, []).
 
--file("src/gleam/list.gleam", 1755).
+-file("src\\gleam\\list.gleam", 1755).
 ?DOC(
     " Calls a function for each element in a list, discarding the return value.\n"
     "\n"
@@ -2071,7 +2071,7 @@ each(List, F) ->
             each(Rest, F)
     end.
 
--file("src/gleam/list.gleam", 1781).
+-file("src\\gleam\\list.gleam", 1781).
 ?DOC(
     " Calls a `Result` returning function for each element in a list, discarding\n"
     " the return value. If the function returns `Error` then the iteration is\n"
@@ -2106,7 +2106,7 @@ try_each(List, Fun) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1814).
+-file("src\\gleam\\list.gleam", 1814).
 -spec partition_loop(list(BGM), fun((BGM) -> boolean()), list(BGM), list(BGM)) -> {list(BGM),
     list(BGM)}.
 partition_loop(List, Categorise, Trues, Falses) ->
@@ -2124,7 +2124,7 @@ partition_loop(List, Categorise, Trues, Falses) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1807).
+-file("src\\gleam\\list.gleam", 1807).
 ?DOC(
     " Partitions a list into a tuple/pair of lists\n"
     " by a given categorisation function.\n"
@@ -2142,7 +2142,7 @@ partition_loop(List, Categorise, Trues, Falses) ->
 partition(List, Categorise) ->
     partition_loop(List, Categorise, [], []).
 
--file("src/gleam/list.gleam", 1834).
+-file("src\\gleam\\list.gleam", 1834).
 ?DOC(
     " Returns all the permutations of a list.\n"
     "\n"
@@ -2182,7 +2182,7 @@ permutations(List) ->
             lists:append(_pipe@3)
     end.
 
--file("src/gleam/list.gleam", 1874).
+-file("src\\gleam\\list.gleam", 1874).
 -spec window_loop(list(list(AOI)), list(AOI), integer()) -> list(list(AOI)).
 window_loop(Acc, List, N) ->
     Window = take(List, N),
@@ -2194,7 +2194,7 @@ window_loop(Acc, List, N) ->
             lists:reverse(Acc)
     end.
 
--file("src/gleam/list.gleam", 1867).
+-file("src\\gleam\\list.gleam", 1867).
 ?DOC(
     " Returns a list of sliding windows.\n"
     "\n"
@@ -2220,7 +2220,7 @@ window(List, N) ->
             window_loop([], List, N)
     end.
 
--file("src/gleam/list.gleam", 1897).
+-file("src\\gleam\\list.gleam", 1897).
 ?DOC(
     " Returns a list of tuples containing two contiguous elements.\n"
     "\n"
@@ -2240,7 +2240,7 @@ window(List, N) ->
 window_by_2(List) ->
     zip(List, drop(List, 1)).
 
--file("src/gleam/list.gleam", 1910).
+-file("src\\gleam\\list.gleam", 1910).
 ?DOC(
     " Drops the first elements in a given list for which the predicate function returns `True`.\n"
     "\n"
@@ -2267,7 +2267,7 @@ drop_while(List, Predicate) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1940).
+-file("src\\gleam\\list.gleam", 1940).
 -spec take_while_loop(list(AOX), fun((AOX) -> boolean()), list(AOX)) -> list(AOX).
 take_while_loop(List, Predicate, Acc) ->
     case List of
@@ -2284,7 +2284,7 @@ take_while_loop(List, Predicate, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 1933).
+-file("src\\gleam\\list.gleam", 1933).
 ?DOC(
     " Takes the first elements in a given list for which the predicate function returns `True`.\n"
     "\n"
@@ -2299,7 +2299,7 @@ take_while_loop(List, Predicate, Acc) ->
 take_while(List, Predicate) ->
     take_while_loop(List, Predicate, []).
 
--file("src/gleam/list.gleam", 1972).
+-file("src\\gleam\\list.gleam", 1972).
 -spec chunk_loop(list(APG), fun((APG) -> API), API, list(APG), list(list(APG))) -> list(list(APG)).
 chunk_loop(List, F, Previous_key, Current_chunk, Acc) ->
     case List of
@@ -2318,7 +2318,7 @@ chunk_loop(List, F, Previous_key, Current_chunk, Acc) ->
             lists:reverse([lists:reverse(Current_chunk) | Acc])
     end.
 
--file("src/gleam/list.gleam", 1965).
+-file("src\\gleam\\list.gleam", 1965).
 ?DOC(
     " Returns a list of chunks in which\n"
     " the return value of calling `f` on each element is the same.\n"
@@ -2340,7 +2340,7 @@ chunk(List, F) ->
             chunk_loop(Rest, F, F(First), [First], [])
     end.
 
--file("src/gleam/list.gleam", 2017).
+-file("src\\gleam\\list.gleam", 2017).
 -spec sized_chunk_loop(
     list(APS),
     integer(),
@@ -2376,7 +2376,7 @@ sized_chunk_loop(List, Count, Left, Current_chunk, Acc) ->
             end
     end.
 
--file("src/gleam/list.gleam", 2013).
+-file("src\\gleam\\list.gleam", 2013).
 ?DOC(
     " Returns a list of chunks containing `count` elements each.\n"
     "\n"
@@ -2401,7 +2401,7 @@ sized_chunk_loop(List, Count, Left, Current_chunk, Acc) ->
 sized_chunk(List, Count) ->
     sized_chunk_loop(List, Count, Count, [], []).
 
--file("src/gleam/list.gleam", 2061).
+-file("src\\gleam\\list.gleam", 2061).
 ?DOC(
     " This function acts similar to fold, but does not take an initial state.\n"
     " Instead, it starts from the first element in the list\n"
@@ -2433,7 +2433,7 @@ reduce(List, Fun) ->
             {ok, fold(Rest, First, Fun)}
     end.
 
--file("src/gleam/list.gleam", 2085).
+-file("src\\gleam\\list.gleam", 2085).
 -spec scan_loop(list(AQH), AQJ, list(AQJ), fun((AQJ, AQH) -> AQJ)) -> list(AQJ).
 scan_loop(List, Accumulator, Accumulated, Fun) ->
     case List of
@@ -2445,7 +2445,7 @@ scan_loop(List, Accumulator, Accumulated, Fun) ->
             scan_loop(Rest, Next, [Next | Accumulated], Fun)
     end.
 
--file("src/gleam/list.gleam", 2077).
+-file("src\\gleam\\list.gleam", 2077).
 ?DOC(
     " Similar to `fold`, but yields the state of the accumulator at each stage.\n"
     "\n"
@@ -2460,7 +2460,7 @@ scan_loop(List, Accumulator, Accumulated, Fun) ->
 scan(List, Initial, Fun) ->
     scan_loop(List, Initial, [], Fun).
 
--file("src/gleam/list.gleam", 2118).
+-file("src\\gleam\\list.gleam", 2118).
 ?DOC(
     " Returns the last element in the given list.\n"
     "\n"
@@ -2493,7 +2493,7 @@ last(List) ->
             last(Rest)
     end.
 
--file("src/gleam/list.gleam", 2140).
+-file("src\\gleam\\list.gleam", 2140).
 ?DOC(
     " Return unique combinations of elements in the list.\n"
     "\n"
@@ -2525,7 +2525,7 @@ combinations(Items, N) ->
             fold(_pipe@2, combinations(Rest, N), fun(Acc, C) -> [C | Acc] end)
     end.
 
--file("src/gleam/list.gleam", 2165).
+-file("src\\gleam\\list.gleam", 2165).
 -spec combination_pairs_loop(list(AQX), list({AQX, AQX})) -> list({AQX, AQX}).
 combination_pairs_loop(Items, Acc) ->
     case Items of
@@ -2538,7 +2538,7 @@ combination_pairs_loop(Items, Acc) ->
             combination_pairs_loop(Rest, Acc@1)
     end.
 
--file("src/gleam/list.gleam", 2161).
+-file("src\\gleam\\list.gleam", 2161).
 ?DOC(
     " Return unique pair combinations of elements in the list.\n"
     "\n"
@@ -2553,7 +2553,7 @@ combination_pairs_loop(Items, Acc) ->
 combination_pairs(Items) ->
     combination_pairs_loop(Items, []).
 
--file("src/gleam/list.gleam", 2220).
+-file("src\\gleam\\list.gleam", 2220).
 -spec take_firsts(list(list(ARR)), list(ARR), list(list(ARR))) -> {list(ARR),
     list(list(ARR))}.
 take_firsts(Rows, Column, Remaining_rows) ->
@@ -2569,7 +2569,7 @@ take_firsts(Rows, Column, Remaining_rows) ->
             take_firsts(Rest_rows, [First | Column], Remaining_rows@1)
     end.
 
--file("src/gleam/list.gleam", 2207).
+-file("src\\gleam\\list.gleam", 2207).
 -spec transpose_loop(list(list(ARK)), list(list(ARK))) -> list(list(ARK)).
 transpose_loop(Rows, Columns) ->
     case Rows of
@@ -2587,7 +2587,7 @@ transpose_loop(Rows, Columns) ->
             end
     end.
 
--file("src/gleam/list.gleam", 2203).
+-file("src\\gleam\\list.gleam", 2203).
 ?DOC(
     " Transpose rows and columns of the list of lists.\n"
     "\n"
@@ -2606,7 +2606,7 @@ transpose_loop(Rows, Columns) ->
 transpose(List_of_lists) ->
     transpose_loop(List_of_lists, []).
 
--file("src/gleam/list.gleam", 2185).
+-file("src\\gleam\\list.gleam", 2185).
 ?DOC(
     " Make a list alternating the elements from the given lists\n"
     "\n"
@@ -2622,7 +2622,7 @@ interleave(List) ->
     _pipe = transpose(List),
     lists:append(_pipe).
 
--file("src/gleam/list.gleam", 2253).
+-file("src\\gleam\\list.gleam", 2253).
 -spec shuffle_pair_unwrap_loop(list({float(), ASD}), list(ASD)) -> list(ASD).
 shuffle_pair_unwrap_loop(List, Acc) ->
     case List of
@@ -2636,7 +2636,7 @@ shuffle_pair_unwrap_loop(List, Acc) ->
             )
     end.
 
--file("src/gleam/list.gleam", 2261).
+-file("src\\gleam\\list.gleam", 2261).
 -spec do_shuffle_by_pair_indexes(list({float(), ASH})) -> list({float(), ASH}).
 do_shuffle_by_pair_indexes(List_of_pairs) ->
     sort(
@@ -2649,7 +2649,7 @@ do_shuffle_by_pair_indexes(List_of_pairs) ->
         end
     ).
 
--file("src/gleam/list.gleam", 2246).
+-file("src\\gleam\\list.gleam", 2246).
 ?DOC(
     " Takes a list, randomly sorts all items and returns the shuffled list.\n"
     "\n"
@@ -2669,7 +2669,7 @@ shuffle(List) ->
     _pipe@2 = do_shuffle_by_pair_indexes(_pipe@1),
     shuffle_pair_unwrap_loop(_pipe@2, []).
 
--file("src/gleam/list.gleam", 2293).
+-file("src\\gleam\\list.gleam", 2293).
 -spec max_loop(list(ASR), fun((ASR, ASR) -> gleam@order:order()), ASR) -> ASR.
 max_loop(List, Compare, Max) ->
     case List of
@@ -2689,7 +2689,7 @@ max_loop(List, Compare, Max) ->
             end
     end.
 
--file("src/gleam/list.gleam", 2283).
+-file("src\\gleam\\list.gleam", 2283).
 ?DOC(
     " Takes a list and a comparator, and returns the maximum element in the list\n"
     "\n"
@@ -2717,7 +2717,7 @@ max(List, Compare) ->
             {ok, max_loop(Rest, Compare, First)}
     end.
 
--file("src/gleam/list.gleam", 2374).
+-file("src\\gleam\\list.gleam", 2374).
 -spec build_reservoir_loop(
     list(ATG),
     integer(),
@@ -2744,7 +2744,7 @@ build_reservoir_loop(List, Size, Reservoir) ->
             end
     end.
 
--file("src/gleam/list.gleam", 2370).
+-file("src\\gleam\\list.gleam", 2370).
 ?DOC(
     " Builds the initial reservoir used by Algorithm L.\n"
     " This is a dictionary with keys ranging from `0` up to `n - 1` where each\n"
@@ -2758,7 +2758,7 @@ build_reservoir_loop(List, Size, Reservoir) ->
 build_reservoir(List, N) ->
     build_reservoir_loop(List, N, maps:new()).
 
--file("src/gleam/list.gleam", 2358).
+-file("src\\gleam\\list.gleam", 2358).
 -spec log_random() -> float().
 log_random() ->
     Random@1 = case gleam@float:logarithm(
@@ -2773,14 +2773,14 @@ log_random() ->
                         function => <<"log_random"/utf8>>,
                         line => 2359,
                         value => _assert_fail,
-                        start => 55490,
-                        'end' => 55561,
-                        pattern_start => 55501,
-                        pattern_end => 55511})
+                        start => 57848,
+                        'end' => 57919,
+                        pattern_start => 57859,
+                        pattern_end => 57869})
     end,
     Random@1.
 
--file("src/gleam/list.gleam", 2335).
+-file("src\\gleam\\list.gleam", 2335).
 -spec sample_loop(
     list(ASV),
     gleam@dict:dict(integer(), ASV),
@@ -2799,10 +2799,10 @@ sample_loop(List, Reservoir, N, W) ->
                             function => <<"sample_loop"/utf8>>,
                             line => 2342,
                             value => _assert_fail,
-                            start => 55051,
-                            'end' => 55097,
-                            pattern_start => 55062,
-                            pattern_end => 55069})
+                            start => 57392,
+                            'end' => 57438,
+                            pattern_start => 57403,
+                            pattern_end => 57410})
         end,
         erlang:round(math:floor(case Log@1 of
                     +0.0 -> +0.0;
@@ -2828,7 +2828,7 @@ sample_loop(List, Reservoir, N, W) ->
             sample_loop(Rest, Reservoir@1, N, W@1)
     end.
 
--file("src/gleam/list.gleam", 2317).
+-file("src\\gleam\\list.gleam", 2317).
 ?DOC(
     " Returns a random sample of up to n elements from a list using reservoir\n"
     " sampling via [Algorithm L](https://en.wikipedia.org/wiki/Reservoir_sampling#Optimal:_Algorithm_L).\n"
