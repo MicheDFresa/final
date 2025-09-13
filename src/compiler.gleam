@@ -45,9 +45,13 @@ pub type CompileError {
 /// - File reading happens once, then data flows through stages
 ///
 /// Stage progression logic:
-/// - Lex: source → tokens (stop)
-/// - Parse: source → tokens → AST (stop)
-/// - Codegen: source → tokens → AST → assembly (stop)
+/// - Lex: source → tokens printed to console (stop)
+///   - Lexical analysis is performed and tokens are immediately displayed
+///     for debugging or educational purposes
+/// - Parse: source → AST saved to file and printed (stop)
+///   - Parsing generates the AST, saves it to "ast_output.txt", and prints
+///     confirmation for user inspection
+/// - Codegen: source → AST → assembly (stop)
 /// - Assembly: source → tokens → AST → assembly → .s file (stop)
 /// - Object: source → tokens → AST → assembly → .s file → .o file (stop)
 /// - Executable: source → tokens → AST → assembly → .s file → executable
@@ -69,6 +73,15 @@ pub fn compile(
   case stage {
     settings.Lex -> {
       use tokens <- result.try(compile_to_tokens(source))
+
+      /// Print tokens to console for debugging purposes
+      ///
+      /// Lexical analysis strategy:
+      /// - Transform raw source text into structured token sequence
+      /// - Display tokens with line numbers for easy reference
+      /// - Allows immediate inspection of lexical output without writing files
+      /// - Useful for interactive debugging and educational purposes
+      /// - Maintains pipeline consistency by returning Result(Nil, CompileError)
       io.println("Tokens:")
       list.index_map(tokens, fn(token, index) {
         io.println(
@@ -80,17 +93,29 @@ pub fn compile(
       |> list.each(fn(_) { Nil })
       Ok(Nil)
     }
+
     settings.Parse -> {
       use ast <- result.try(compile_to_ast(source))
+
+      /// Save AST to a file and print confirmation
+      ///
+      /// Parsing stage strategy:
+      /// - Generate Abstract Syntax Tree (AST) from token list
+      /// - Persist AST to a human-readable file "ast_output.txt"
+      /// - Print a confirmation message in console for user feedback
+      /// - Enables inspection of program structure for debugging or learning
+      /// - Keeps compilation pipeline explicit by returning Result(Nil, CompileError)
       let filename = "ast_output.txt"
       ast_printer.write_program_to_file(ast, filename)
       io.println("AST written to " <> filename)
       Ok(Nil)
     }
+
     settings.Codegen -> {
       use _asm <- result.try(compile_to_asm(source))
       Ok(Nil)
     }
+
     settings.Assembly | settings.Object | settings.Executable -> {
       use asm <- result.try(compile_to_asm(source))
       let asm_filename = string.drop_end(src_file, 2) <> ".s"
