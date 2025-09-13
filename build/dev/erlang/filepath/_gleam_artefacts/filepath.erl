@@ -1,6 +1,6 @@
 -module(filepath).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/filepath.gleam").
+-define(FILEPATH, "src\\filepath.gleam").
 -export([join/2, split_unix/1, directory_name/1, is_absolute/1, split_windows/1, split/1, base_name/1, extension/1, strip_extension/1, expand/1]).
 
 -if(?OTP_RELEASE >= 27).
@@ -19,7 +19,7 @@
     " this library.\n"
 ).
 
--file("src/filepath.gleam", 49).
+-file("src\\filepath.gleam", 49).
 -spec relative(binary()) -> binary().
 relative(Path) ->
     case Path of
@@ -30,7 +30,7 @@ relative(Path) ->
             Path
     end.
 
--file("src/filepath.gleam", 56).
+-file("src\\filepath.gleam", 56).
 -spec remove_trailing_slash(binary()) -> binary().
 remove_trailing_slash(Path) ->
     case gleam_stdlib:string_ends_with(Path, <<"/"/utf8>>) of
@@ -41,7 +41,7 @@ remove_trailing_slash(Path) ->
             Path
     end.
 
--file("src/filepath.gleam", 35).
+-file("src\\filepath.gleam", 35).
 ?DOC(
     " Join two paths together.\n"
     "\n"
@@ -77,7 +77,7 @@ join(Left, Right) ->
     end,
     remove_trailing_slash(_pipe@2).
 
--file("src/filepath.gleam", 97).
+-file("src\\filepath.gleam", 97).
 ?DOC(
     " Split a path into its segments, using `/` as the path separator.\n"
     "\n"
@@ -106,7 +106,7 @@ split_unix(Path) ->
     end,
     gleam@list:filter(_pipe, fun(X) -> X /= <<""/utf8>> end).
 
--file("src/filepath.gleam", 267).
+-file("src\\filepath.gleam", 267).
 -spec get_directory_name(list(binary()), binary(), binary()) -> binary().
 get_directory_name(Path, Acc, Segment) ->
     case Path of
@@ -124,7 +124,7 @@ get_directory_name(Path, Acc, Segment) ->
             Acc
     end.
 
--file("src/filepath.gleam", 259).
+-file("src\\filepath.gleam", 259).
 ?DOC(
     " Get the directory name of a path, that is the path without the file name.\n"
     "\n"
@@ -154,7 +154,7 @@ directory_name(Path) ->
             )
     end.
 
--file("src/filepath.gleam", 294).
+-file("src\\filepath.gleam", 294).
 ?DOC(
     " Check if a path is absolute.\n"
     "\n"
@@ -174,7 +174,7 @@ directory_name(Path) ->
 is_absolute(Path) ->
     gleam_stdlib:string_starts_with(Path, <<"/"/utf8>>).
 
--file("src/filepath.gleam", 339).
+-file("src\\filepath.gleam", 339).
 -spec expand_segments(list(binary()), list(binary())) -> {ok, binary()} |
     {error, nil}.
 expand_segments(Path, Base) ->
@@ -198,7 +198,7 @@ expand_segments(Path, Base) ->
             {ok, gleam@string:join(lists:reverse(Base), <<"/"/utf8>>)}
     end.
 
--file("src/filepath.gleam", 364).
+-file("src\\filepath.gleam", 364).
 -spec root_slash_to_empty(list(binary())) -> list(binary()).
 root_slash_to_empty(Segments) ->
     case Segments of
@@ -209,7 +209,7 @@ root_slash_to_empty(Segments) ->
             Segments
     end.
 
--file("src/filepath.gleam", 153).
+-file("src\\filepath.gleam", 153).
 -spec pop_windows_drive_specifier(binary()) -> {gleam@option:option(binary()),
     binary()}.
 pop_windows_drive_specifier(Path) ->
@@ -226,7 +226,7 @@ pop_windows_drive_specifier(Path) ->
             {none, Path}
     end.
 
--file("src/filepath.gleam", 120).
+-file("src\\filepath.gleam", 120).
 ?DOC(
     " Split a path into its segments, using `/` and `\\` as the path separators. If\n"
     " there is a drive letter at the start of the path then it is lowercased.\n"
@@ -270,7 +270,7 @@ split_windows(Path) ->
             Rest@1
     end.
 
--file("src/filepath.gleam", 77).
+-file("src\\filepath.gleam", 77).
 ?DOC(
     " Split a path into its segments.\n"
     "\n"
@@ -295,7 +295,7 @@ split(Path) ->
             split_unix(Path)
     end.
 
--file("src/filepath.gleam", 240).
+-file("src\\filepath.gleam", 240).
 ?DOC(
     " Get the base name of a path, that is the name of the file without the\n"
     " containing directory.\n"
@@ -314,7 +314,7 @@ base_name(Path) ->
             _pipe@2 = gleam@list:last(_pipe@1),
             gleam@result:unwrap(_pipe@2, <<""/utf8>>) end).
 
--file("src/filepath.gleam", 190).
+-file("src\\filepath.gleam", 190).
 ?DOC(
     " Get the file extension of a path.\n"
     "\n"
@@ -347,7 +347,7 @@ extension(Path) ->
             {error, nil}
     end.
 
--file("src/filepath.gleam", 219).
+-file("src\\filepath.gleam", 219).
 ?DOC(
     " Remove the extension from a file, if it has any.\n"
     " \n"
@@ -378,7 +378,7 @@ strip_extension(Path) ->
             Path
     end.
 
--file("src/filepath.gleam", 324).
+-file("src\\filepath.gleam", 324).
 ?DOC(
     " Expand `..` and `.` segments in a path.\n"
     "\n"

@@ -1,6 +1,6 @@
 -module(cli).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/cli.gleam").
+-define(FILEPATH, "src\\cli.gleam").
 -export([run_app/1, parse_config/8, create_app/1]).
 -export_type([config/0]).
 
@@ -19,7 +19,7 @@
         boolean(),
         binary()}.
 
--file("src/cli.gleam", 80).
+-file("src\\cli.gleam", 80).
 ?DOC(
     " Execute the CLI application with command line arguments\n"
     "\n"
@@ -40,7 +40,7 @@
 run_app(App) ->
     glint:run(App, erlang:element(4, argv:load())).
 
--file("src/cli.gleam", 217).
+-file("src\\cli.gleam", 217).
 ?DOC(
     " Convert raw CLI flags into structured configuration with validation\n"
     "\n"
@@ -114,7 +114,7 @@ parse_config(Lex, Parse, Codegen, Assembly, Object, Clean, Target_str, Src_file)
             {ok, {config, Stage, Platform, Object, Clean, Src_file}}
         end).
 
--file("src/cli.gleam", 105).
+-file("src\\cli.gleam", 105).
 ?DOC(
     " Define the main compiler command with all flags and argument parsing\n"
     "\n"
@@ -263,10 +263,10 @@ nqcc_command(Command_handler) ->
                                                                                                         function => <<"nqcc_command"/utf8>>,
                                                                                                         line => 155,
                                                                                                         value => _assert_fail,
-                                                                                                        start => 5633,
-                                                                                                        'end' => 5669,
-                                                                                                        pattern_start => 5644,
-                                                                                                        pattern_end => 5651}
+                                                                                                        start => 5787,
+                                                                                                        'end' => 5823,
+                                                                                                        pattern_start => 5798,
+                                                                                                        pattern_end => 5805}
                                                                                                 )
                                                                                     end,
                                                                                     Parse@1 = case Parse_flag(
@@ -283,10 +283,10 @@ nqcc_command(Command_handler) ->
                                                                                                         function => <<"nqcc_command"/utf8>>,
                                                                                                         line => 156,
                                                                                                         value => _assert_fail@1,
-                                                                                                        start => 5672,
-                                                                                                        'end' => 5712,
-                                                                                                        pattern_start => 5683,
-                                                                                                        pattern_end => 5692}
+                                                                                                        start => 5827,
+                                                                                                        'end' => 5867,
+                                                                                                        pattern_start => 5838,
+                                                                                                        pattern_end => 5847}
                                                                                                 )
                                                                                     end,
                                                                                     Codegen@1 = case Codegen_flag(
@@ -303,10 +303,10 @@ nqcc_command(Command_handler) ->
                                                                                                         function => <<"nqcc_command"/utf8>>,
                                                                                                         line => 157,
                                                                                                         value => _assert_fail@2,
-                                                                                                        start => 5715,
-                                                                                                        'end' => 5759,
-                                                                                                        pattern_start => 5726,
-                                                                                                        pattern_end => 5737}
+                                                                                                        start => 5871,
+                                                                                                        'end' => 5915,
+                                                                                                        pattern_start => 5882,
+                                                                                                        pattern_end => 5893}
                                                                                                 )
                                                                                     end,
                                                                                     Assembly@1 = case Assembly_flag(
@@ -323,10 +323,10 @@ nqcc_command(Command_handler) ->
                                                                                                         function => <<"nqcc_command"/utf8>>,
                                                                                                         line => 158,
                                                                                                         value => _assert_fail@3,
-                                                                                                        start => 5762,
-                                                                                                        'end' => 5808,
-                                                                                                        pattern_start => 5773,
-                                                                                                        pattern_end => 5785}
+                                                                                                        start => 5919,
+                                                                                                        'end' => 5965,
+                                                                                                        pattern_start => 5930,
+                                                                                                        pattern_end => 5942}
                                                                                                 )
                                                                                     end,
                                                                                     Object@1 = case Object_flag(
@@ -343,10 +343,10 @@ nqcc_command(Command_handler) ->
                                                                                                         function => <<"nqcc_command"/utf8>>,
                                                                                                         line => 159,
                                                                                                         value => _assert_fail@4,
-                                                                                                        start => 5811,
-                                                                                                        'end' => 5853,
-                                                                                                        pattern_start => 5822,
-                                                                                                        pattern_end => 5832}
+                                                                                                        start => 5969,
+                                                                                                        'end' => 6011,
+                                                                                                        pattern_start => 5980,
+                                                                                                        pattern_end => 5990}
                                                                                                 )
                                                                                     end,
                                                                                     Clean@1 = case Clean_flag(
@@ -363,10 +363,10 @@ nqcc_command(Command_handler) ->
                                                                                                         function => <<"nqcc_command"/utf8>>,
                                                                                                         line => 160,
                                                                                                         value => _assert_fail@5,
-                                                                                                        start => 5856,
-                                                                                                        'end' => 5896,
-                                                                                                        pattern_start => 5867,
-                                                                                                        pattern_end => 5876}
+                                                                                                        start => 6015,
+                                                                                                        'end' => 6055,
+                                                                                                        pattern_start => 6026,
+                                                                                                        pattern_end => 6035}
                                                                                                 )
                                                                                     end,
                                                                                     Target_str@1 = case Target_opt(
@@ -383,10 +383,10 @@ nqcc_command(Command_handler) ->
                                                                                                         function => <<"nqcc_command"/utf8>>,
                                                                                                         line => 161,
                                                                                                         value => _assert_fail@6,
-                                                                                                        start => 5899,
-                                                                                                        'end' => 5944,
-                                                                                                        pattern_start => 5910,
-                                                                                                        pattern_end => 5924}
+                                                                                                        start => 6059,
+                                                                                                        'end' => 6104,
+                                                                                                        pattern_start => 6070,
+                                                                                                        pattern_end => 6084}
                                                                                                 )
                                                                                     end,
                                                                                     case Args of
@@ -442,7 +442,7 @@ nqcc_command(Command_handler) ->
         end
     ).
 
--file("src/cli.gleam", 59).
+-file("src\\cli.gleam", 59).
 ?DOC(
     " Create the CLI application with proper command structure and help\n"
     "\n"

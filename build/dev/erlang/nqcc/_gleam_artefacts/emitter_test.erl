@@ -1,9 +1,9 @@
 -module(emitter_test).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "test/emitter_test.gleam").
+-define(FILEPATH, "test\\emitter_test.gleam").
 -export([emit_simple_assembly_test/0, emit_creates_file_with_content_test/0, emit_different_function_names_test/0, emit_different_immediate_values_test/0, emit_negative_immediate_values_test/0, emit_macos_platform_test/0, emit_creates_proper_s_extension_test/0, emit_overwrites_existing_file_test/0]).
 
--file("test/emitter_test.gleam", 8).
+-file("test\\emitter_test.gleam", 8).
 -spec emit_simple_assembly_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 emit_simple_assembly_test() ->
@@ -17,7 +17,7 @@ emit_simple_assembly_test() ->
     gleeunit@should:be_ok(_pipe@1),
     _ = simplifile_erl:delete(Test_file).
 
--file("test/emitter_test.gleam", 33).
+-file("test\\emitter_test.gleam", 33).
 -spec emit_creates_file_with_content_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 emit_creates_file_with_content_test() ->
@@ -41,7 +41,7 @@ emit_creates_file_with_content_test() ->
     end,
     _ = simplifile_erl:delete(Test_file).
 
--file("test/emitter_test.gleam", 67).
+-file("test\\emitter_test.gleam", 67).
 -spec emit_different_function_names_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 emit_different_function_names_test() ->
@@ -61,7 +61,7 @@ emit_different_function_names_test() ->
     end,
     _ = simplifile_erl:delete(Test_file).
 
--file("test/emitter_test.gleam", 97).
+-file("test\\emitter_test.gleam", 97).
 -spec emit_different_immediate_values_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 emit_different_immediate_values_test() ->
@@ -81,7 +81,7 @@ emit_different_immediate_values_test() ->
     end,
     _ = simplifile_erl:delete(Test_file).
 
--file("test/emitter_test.gleam", 127).
+-file("test\\emitter_test.gleam", 127).
 -spec emit_negative_immediate_values_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 emit_negative_immediate_values_test() ->
@@ -101,7 +101,7 @@ emit_negative_immediate_values_test() ->
     end,
     _ = simplifile_erl:delete(Test_file).
 
--file("test/emitter_test.gleam", 157).
+-file("test\\emitter_test.gleam", 157).
 -spec emit_macos_platform_test() -> {ok, nil} | {error, simplifile:file_error()}.
 emit_macos_platform_test() ->
     Asm = {program,
@@ -114,7 +114,7 @@ emit_macos_platform_test() ->
     gleeunit@should:be_ok(_pipe@1),
     _ = simplifile_erl:delete(Test_file).
 
--file("test/emitter_test.gleam", 182).
+-file("test\\emitter_test.gleam", 182).
 -spec emit_creates_proper_s_extension_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 emit_creates_proper_s_extension_test() ->
@@ -128,7 +128,7 @@ emit_creates_proper_s_extension_test() ->
     gleeunit@should:be_ok(_pipe@1),
     _ = simplifile_erl:delete(Test_file).
 
--file("test/emitter_test.gleam", 207).
+-file("test\\emitter_test.gleam", 207).
 -spec emit_overwrites_existing_file_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 emit_overwrites_existing_file_test() ->

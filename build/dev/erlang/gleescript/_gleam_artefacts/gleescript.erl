@@ -1,6 +1,6 @@
 -module(gleescript).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleescript.gleam").
+-define(FILEPATH, "src\\gleescript.gleam").
 -export([run/0, main/0]).
 -export_type([config/0, erlang_option/0, never/0]).
 
@@ -15,7 +15,7 @@
 
 -type never() :: any().
 
--file("src/gleescript.gleam", 144).
+-file("src\\gleescript.gleam", 144).
 -spec snag_inspect_error({ok, HAF} | {error, any()}) -> {ok, HAF} |
     {error, snag:snag()}.
 snag_inspect_error(Result) ->
@@ -27,7 +27,7 @@ snag_inspect_error(Result) ->
             snag:error(gleam@string:inspect(Error))
     end.
 
--file("src/gleescript.gleam", 169).
+-file("src\\gleescript.gleam", 169).
 -spec get_out_dir(list(binary())) -> binary().
 get_out_dir(Args) ->
     Out = case Args of
@@ -48,7 +48,7 @@ get_out_dir(Args) ->
             <<Out/binary, "/"/utf8>>
     end.
 
--file("src/gleescript.gleam", 120).
+-file("src\\gleescript.gleam", 120).
 -spec load_config() -> {ok, config()} | {error, snag:snag()}.
 load_config() ->
     Out_dir = get_out_dir(erlang:element(4, argv:load())),
@@ -84,7 +84,7 @@ load_config() ->
         end
     ).
 
--file("src/gleescript.gleam", 104).
+-file("src\\gleescript.gleam", 104).
 -spec locate_beam_files() -> {ok, list(binary())} | {error, snag:snag()}.
 locate_beam_files() ->
     gleam@result:'try'(
@@ -107,7 +107,7 @@ locate_beam_files() ->
             {ok, _pipe@3} end
     ).
 
--file("src/gleescript.gleam", 33).
+-file("src\\gleescript.gleam", 33).
 -spec run() -> {ok, nil} | {error, snag:snag()}.
 run() ->
     gleam@result:'try'(
@@ -245,7 +245,7 @@ run() ->
         end
     ).
 
--file("src/gleescript.gleam", 18).
+-file("src\\gleescript.gleam", 18).
 -spec main() -> nil.
 main() ->
     case run() of

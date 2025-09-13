@@ -1,6 +1,6 @@
 -module(compiler).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/compiler.gleam").
+-define(FILEPATH, "src\\compiler.gleam").
 -export([compile/3]).
 -export_type([compile_error/0]).
 
@@ -17,7 +17,7 @@
     {emit_error, binary()} |
     {i_o_error, binary()}.
 
--file("src/compiler.gleam", 116).
+-file("src\\compiler.gleam", 116).
 ?DOC(
     " Convert source code to token list (lexical analysis stage)\n"
     "\n"
@@ -42,7 +42,7 @@ compile_to_tokens(Source) ->
         fun(Field@0) -> {lex_error, Field@0} end
     ).
 
--file("src/compiler.gleam", 134).
+-file("src\\compiler.gleam", 134).
 ?DOC(
     " Convert source code to Abstract Syntax Tree (syntax analysis stage)\n"
     "\n"
@@ -71,7 +71,7 @@ compile_to_ast(Source) ->
         end
     ).
 
--file("src/compiler.gleam", 153).
+-file("src\\compiler.gleam", 153).
 ?DOC(
     " Convert source code to assembly representation (code generation stage)\n"
     "\n"
@@ -96,7 +96,7 @@ compile_to_asm(Source) ->
         fun(Ast) -> {ok, codegen:generate(Ast)} end
     ).
 
--file("src/compiler.gleam", 165).
+-file("src\\compiler.gleam", 165).
 ?DOC(
     " Format a token for user-friendly display\n"
     "\n"
@@ -141,7 +141,7 @@ format_token(Token) ->
             <<"SEMICOLON"/utf8>>
     end.
 
--file("src/compiler.gleam", 195).
+-file("src\\compiler.gleam", 195).
 ?DOC(
     " Read source file content with proper error handling\n"
     "\n"
@@ -170,7 +170,7 @@ read_file(Filename) ->
                 {i_o_error, <<"Could not read file: "/utf8, Filename/binary>>}}
     end.
 
--file("src/compiler.gleam", 62).
+-file("src\\compiler.gleam", 62).
 ?DOC(
     " Main compilation entry point with stage-based compilation control\n"
     "\n"

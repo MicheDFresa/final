@@ -1,6 +1,6 @@
 -module(nqcc).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/nqcc.gleam").
+-define(FILEPATH, "src\\nqcc.gleam").
 -export([main/0]).
 
 -if(?OTP_RELEASE >= 27).
@@ -11,7 +11,7 @@
 -define(DOC(Str), -compile([])).
 -endif.
 
--file("src/nqcc.gleam", 126).
+-file("src\\nqcc.gleam", 126).
 ?DOC(
     " Convert assembly code to object file (.o) without linking\n"
     "\n"
@@ -41,7 +41,7 @@ assemble_to_object(Assembly_file) ->
             {error, <<"Object file generation failed"/utf8>>}
     end.
 
--file("src/nqcc.gleam", 154).
+-file("src\\nqcc.gleam", 154).
 ?DOC(
     " Convert assembly code to executable binary through assembling and linking\n"
     "\n"
@@ -84,7 +84,7 @@ assemble_and_link(Assembly_file) ->
         end
     ).
 
--file("src/nqcc.gleam", 79).
+-file("src\\nqcc.gleam", 79).
 ?DOC(
     " Main compilation driver that orchestrates the entire compilation pipeline\n"
     "\n"
@@ -155,7 +155,7 @@ run_driver(Config) ->
             end end
     ).
 
--file("src/nqcc.gleam", 47).
+-file("src\\nqcc.gleam", 47).
 ?DOC(
     " Handle parsed command configuration and execute compilation\n"
     "\n"
@@ -182,7 +182,7 @@ handle_command(Config) ->
             gleam_stdlib:println(<<"Error: "/utf8, E/binary>>)
     end.
 
--file("src/nqcc.gleam", 28).
+-file("src\\nqcc.gleam", 28).
 ?DOC(
     " Main entry point for the nqcc C compiler\n"
     "\n"

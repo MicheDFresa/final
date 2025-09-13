@@ -1,6 +1,6 @@
 -module(gleam@json).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/json.gleam").
+-define(FILEPATH, "src\\gleam\\json.gleam").
 -export([parse_bits/2, parse/2, to_string/1, to_string_tree/1, string/1, bool/1, int/1, float/1, null/0, nullable/2, object/1, preprocessed_array/1, array/2, dict/3]).
 -export_type([json/0, decode_error/0]).
 
@@ -19,7 +19,7 @@
     {unexpected_sequence, binary()} |
     {unable_to_decode, list(gleam@dynamic@decode:decode_error())}.
 
--file("src/gleam/json.gleam", 88).
+-file("src\\gleam\\json.gleam", 88).
 ?DOC(
     " Decode a JSON bit string into dynamically typed data which can be decoded\n"
     " into typed data with the `gleam/dynamic` module.\n"
@@ -55,14 +55,14 @@ parse_bits(Json, Decoder) ->
         end
     ).
 
--file("src/gleam/json.gleam", 47).
+-file("src\\gleam\\json.gleam", 47).
 -spec do_parse(binary(), gleam@dynamic@decode:decoder(DSC)) -> {ok, DSC} |
     {error, decode_error()}.
 do_parse(Json, Decoder) ->
     Bits = gleam_stdlib:identity(Json),
     parse_bits(Bits, Decoder).
 
--file("src/gleam/json.gleam", 39).
+-file("src\\gleam\\json.gleam", 39).
 ?DOC(
     " Decode a JSON string into dynamically typed data which can be decoded into\n"
     " typed data with the `gleam/dynamic` module.\n"
@@ -89,7 +89,7 @@ do_parse(Json, Decoder) ->
 parse(Json, Decoder) ->
     do_parse(Json, Decoder).
 
--file("src/gleam/json.gleam", 117).
+-file("src\\gleam\\json.gleam", 117).
 ?DOC(
     " Convert a JSON value into a string.\n"
     "\n"
@@ -107,7 +107,7 @@ parse(Json, Decoder) ->
 to_string(Json) ->
     gleam_json_ffi:json_to_string(Json).
 
--file("src/gleam/json.gleam", 140).
+-file("src\\gleam\\json.gleam", 140).
 ?DOC(
     " Convert a JSON value into a string tree.\n"
     "\n"
@@ -126,7 +126,7 @@ to_string(Json) ->
 to_string_tree(Json) ->
     gleam_json_ffi:json_to_iodata(Json).
 
--file("src/gleam/json.gleam", 151).
+-file("src\\gleam\\json.gleam", 151).
 ?DOC(
     " Encode a string into JSON, using normal JSON escaping.\n"
     "\n"
@@ -141,7 +141,7 @@ to_string_tree(Json) ->
 string(Input) ->
     gleam_json_ffi:string(Input).
 
--file("src/gleam/json.gleam", 168).
+-file("src\\gleam\\json.gleam", 168).
 ?DOC(
     " Encode a bool into JSON.\n"
     "\n"
@@ -156,7 +156,7 @@ string(Input) ->
 bool(Input) ->
     gleam_json_ffi:bool(Input).
 
--file("src/gleam/json.gleam", 185).
+-file("src\\gleam\\json.gleam", 185).
 ?DOC(
     " Encode an int into JSON.\n"
     "\n"
@@ -171,7 +171,7 @@ bool(Input) ->
 int(Input) ->
     gleam_json_ffi:int(Input).
 
--file("src/gleam/json.gleam", 202).
+-file("src\\gleam\\json.gleam", 202).
 ?DOC(
     " Encode a float into JSON.\n"
     "\n"
@@ -186,7 +186,7 @@ int(Input) ->
 float(Input) ->
     gleam_json_ffi:float(Input).
 
--file("src/gleam/json.gleam", 219).
+-file("src\\gleam\\json.gleam", 219).
 ?DOC(
     " The JSON value null.\n"
     "\n"
@@ -201,7 +201,7 @@ float(Input) ->
 null() ->
     gleam_json_ffi:null().
 
--file("src/gleam/json.gleam", 241).
+-file("src\\gleam\\json.gleam", 241).
 ?DOC(
     " Encode an optional value into JSON, using null if it is the `None` variant.\n"
     "\n"
@@ -227,7 +227,7 @@ nullable(Input, Inner_type) ->
             null()
     end.
 
--file("src/gleam/json.gleam", 260).
+-file("src\\gleam\\json.gleam", 260).
 ?DOC(
     " Encode a list of key-value pairs into a JSON object.\n"
     "\n"
@@ -245,7 +245,7 @@ nullable(Input, Inner_type) ->
 object(Entries) ->
     gleam_json_ffi:object(Entries).
 
--file("src/gleam/json.gleam", 292).
+-file("src\\gleam\\json.gleam", 292).
 ?DOC(
     " Encode a list of JSON values into a JSON array.\n"
     "\n"
@@ -260,7 +260,7 @@ object(Entries) ->
 preprocessed_array(From) ->
     gleam_json_ffi:array(From).
 
--file("src/gleam/json.gleam", 277).
+-file("src\\gleam\\json.gleam", 277).
 ?DOC(
     " Encode a list into a JSON array.\n"
     "\n"
@@ -277,7 +277,7 @@ array(Entries, Inner_type) ->
     _pipe@1 = gleam@list:map(_pipe, Inner_type),
     preprocessed_array(_pipe@1).
 
--file("src/gleam/json.gleam", 310).
+-file("src\\gleam\\json.gleam", 310).
 ?DOC(
     " Encode a Dict into a JSON object using the supplied functions to encode\n"
     " the keys and the values respectively.\n"

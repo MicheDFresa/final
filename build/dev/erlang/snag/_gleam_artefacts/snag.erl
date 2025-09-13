@@ -1,6 +1,6 @@
 -module(snag).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/snag.gleam").
+-define(FILEPATH, "src\\snag.gleam").
 -export([new/1, error/1, layer/2, context/2, map_error/2, pretty_print/1, line_print/1]).
 -export_type([snag/0]).
 
@@ -14,7 +14,7 @@
 
 -type snag() :: {snag, binary(), list(binary())}.
 
--file("src/snag.gleam", 39).
+-file("src\\snag.gleam", 39).
 ?DOC(
     " Create a new `Snag` with the given issue text.\n"
     "\n"
@@ -32,7 +32,7 @@
 new(Issue) ->
     {snag, Issue, []}.
 
--file("src/snag.gleam", 51).
+-file("src\\snag.gleam", 51).
 ?DOC(
     " Create a new `Snag` wrapped in a `Result` with the given issue text.\n"
     "\n"
@@ -47,7 +47,7 @@ new(Issue) ->
 error(Issue) ->
     {error, new(Issue)}.
 
--file("src/snag.gleam", 68).
+-file("src\\snag.gleam", 68).
 ?DOC(
     " Add additional contextual information to a `Snag`.\n"
     "\n"
@@ -67,7 +67,7 @@ error(Issue) ->
 layer(Snag, Issue) ->
     {snag, Issue, [erlang:element(2, Snag) | erlang:element(3, Snag)]}.
 
--file("src/snag.gleam", 82).
+-file("src\\snag.gleam", 82).
 ?DOC(
     " Add additional contextual information to a `Snag` wrapped in a `Result`.\n"
     "\n"
@@ -91,7 +91,7 @@ context(Result, Issue) ->
             {error, layer(Snag, Issue)}
     end.
 
--file("src/snag.gleam", 102).
+-file("src\\snag.gleam", 102).
 ?DOC(
     " Maps the error type in a `Result` to a `Snag` given a describing function.\n"
     " The describing function should produce a human friendly string\n"
@@ -119,7 +119,7 @@ map_error(Result, Describer) ->
             error(_pipe)
     end.
 
--file("src/snag.gleam", 137).
+-file("src\\snag.gleam", 137).
 -spec pretty_print_cause(list(binary())) -> binary().
 pretty_print_cause(Cause) ->
     _pipe = Cause,
@@ -137,7 +137,7 @@ pretty_print_cause(Cause) ->
     ),
     erlang:list_to_binary(_pipe@1).
 
--file("src/snag.gleam", 128).
+-file("src\\snag.gleam", 128).
 ?DOC(
     " Turn a snag into a multi-line string, optimised for readability.\n"
     "\n"
@@ -169,7 +169,7 @@ pretty_print(Snag) ->
                 (pretty_print_cause(Cause))/binary>>
     end.
 
--file("src/snag.gleam", 157).
+-file("src\\snag.gleam", 157).
 ?DOC(
     " Turn a snag into a single-line string, optimised for compactness. This may be\n"
     " useful for logging snags.\n"

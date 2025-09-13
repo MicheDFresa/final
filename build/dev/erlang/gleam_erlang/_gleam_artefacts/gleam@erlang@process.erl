@@ -1,6 +1,6 @@
 -module(gleam@erlang@process).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/erlang/process.gleam").
+-define(FILEPATH, "src\\gleam\\erlang\\process.gleam").
 -export([self/0, spawn/1, spawn_unlinked/1, unsafely_create_subject/2, new_name/1, named_subject/1, subject_name/1, 'receive'/2, receive_forever/1, new_selector/0, selector_receive/2, selector_receive_forever/1, map_selector/2, merge_selector/2, flush_messages/0, select_map/3, select/2, select_record/4, select_other/2, deselect/2, sleep/1, sleep_forever/0, is_alive/1, monitor/1, select_specific_monitor/3, select_monitors/2, select_trapped_exits/2, demonitor_process/1, deselect_specific_monitor/2, link/1, unlink/1, send_after/3, new_subject/0, cancel_timer/1, kill/1, send_exit/1, send_abnormal_exit/2, trap_exits/1, register/2, unregister/1, named/1, subject_owner/1, send/2, call/3, call_forever/2]).
 -export_type([pid_/0, subject/1, name/1, do_not_leak/0, selector/1, exit_message/0, exit_reason/0, anything_selector_tag/0, process_monitor_flag/0, monitor/0, down/0, timer/0, cancelled/0, kill_flag/0]).
 
@@ -42,13 +42,13 @@
 
 -type kill_flag() :: kill.
 
--file("src/gleam/erlang/process.gleam", 17).
+-file("src\\gleam\\erlang\\process.gleam", 17).
 ?DOC(" Get the `Pid` for the current process.\n").
 -spec self() -> pid_().
 self() ->
     erlang:self().
 
--file("src/gleam/erlang/process.gleam", 36).
+-file("src\\gleam\\erlang\\process.gleam", 36).
 ?DOC(
     " Create a new Erlang process that runs concurrently to the creator. In other\n"
     " languages this might be called a fibre, a green thread, or a coroutine.\n"
@@ -70,7 +70,7 @@ self() ->
 spawn(Running) ->
     proc_lib:spawn_link(Running).
 
--file("src/gleam/erlang/process.gleam", 53).
+-file("src\\gleam\\erlang\\process.gleam", 53).
 ?DOC(
     " Create a new Erlang process that runs concurrently to the creator. In other\n"
     " languages this might be called a fibre, a green thread, or a coroutine.\n"
@@ -90,13 +90,13 @@ spawn(Running) ->
 spawn_unlinked(A) ->
     proc_lib:spawn(A).
 
--file("src/gleam/erlang/process.gleam", 90).
+-file("src\\gleam\\erlang\\process.gleam", 90).
 ?DOC(false).
 -spec unsafely_create_subject(pid_(), gleam@dynamic:dynamic_()) -> subject(any()).
 unsafely_create_subject(Owner, Tag) ->
     {subject, Owner, Tag}.
 
--file("src/gleam/erlang/process.gleam", 136).
+-file("src\\gleam\\erlang\\process.gleam", 136).
 ?DOC(
     " Generate a new name that a process can register itself with using the\n"
     " `register` function, and other processes can send messages to using\n"
@@ -120,7 +120,7 @@ unsafely_create_subject(Owner, Tag) ->
 new_name(Prefix) ->
     gleam_erlang_ffi:new_name(Prefix).
 
--file("src/gleam/erlang/process.gleam", 143).
+-file("src\\gleam\\erlang\\process.gleam", 143).
 ?DOC(
     " Create a subject for a name, which can be used to send and receive messages.\n"
     "\n"
@@ -131,7 +131,7 @@ new_name(Prefix) ->
 named_subject(Name) ->
     {named_subject, Name}.
 
--file("src/gleam/erlang/process.gleam", 149).
+-file("src\\gleam\\erlang\\process.gleam", 149).
 ?DOC(" Get the name of a subject, returning an error if it doesn't have one.\n").
 -spec subject_name(subject(EJX)) -> {ok, name(EJX)} | {error, nil}.
 subject_name(Subject) ->
@@ -143,7 +143,7 @@ subject_name(Subject) ->
             {error, nil}
     end.
 
--file("src/gleam/erlang/process.gleam", 247).
+-file("src\\gleam\\erlang\\process.gleam", 247).
 ?DOC(
     " Receive a message that has been sent to current process using the `Subject`.\n"
     "\n"
@@ -186,7 +186,7 @@ subject_name(Subject) ->
             end
     end.
 
--file("src/gleam/erlang/process.gleam", 272).
+-file("src\\gleam\\erlang\\process.gleam", 272).
 ?DOC(
     " Receive a message that has been sent to current process using the `Subject`.\n"
     "\n"
@@ -196,7 +196,7 @@ subject_name(Subject) ->
 receive_forever(Subject) ->
     gleam_erlang_ffi:'receive'(Subject).
 
--file("src/gleam/erlang/process.gleam", 301).
+-file("src\\gleam\\erlang\\process.gleam", 301).
 ?DOC(
     " Create a new `Selector` which can be used to receive messages on multiple\n"
     " `Subject`s at once.\n"
@@ -205,7 +205,7 @@ receive_forever(Subject) ->
 new_selector() ->
     gleam_erlang_ffi:new_selector().
 
--file("src/gleam/erlang/process.gleam", 321).
+-file("src\\gleam\\erlang\\process.gleam", 321).
 ?DOC(
     " Receive a message that has been sent to current process using any of the\n"
     " `Subject`s that have been added to the `Selector` with the `select*`\n"
@@ -228,7 +228,7 @@ new_selector() ->
 selector_receive(From, Within) ->
     gleam_erlang_ffi:select(From, Within).
 
--file("src/gleam/erlang/process.gleam", 330).
+-file("src\\gleam\\erlang\\process.gleam", 330).
 ?DOC(
     " Similar to the `select` function but will wait forever for a message to\n"
     " arrive rather than timing out after a specified amount of time.\n"
@@ -237,7 +237,7 @@ selector_receive(From, Within) ->
 selector_receive_forever(From) ->
     gleam_erlang_ffi:select(From).
 
--file("src/gleam/erlang/process.gleam", 339).
+-file("src\\gleam\\erlang\\process.gleam", 339).
 ?DOC(
     " Add a transformation function to a selector. When a message is received\n"
     " using this selector the transformation function is applied to the message.\n"
@@ -249,7 +249,7 @@ selector_receive_forever(From) ->
 map_selector(A, B) ->
     gleam_erlang_ffi:map_selector(A, B).
 
--file("src/gleam/erlang/process.gleam", 348).
+-file("src\\gleam\\erlang\\process.gleam", 348).
 ?DOC(
     " Merge one selector into another, producing a selector that contains the\n"
     " message handlers of both.\n"
@@ -261,7 +261,7 @@ map_selector(A, B) ->
 merge_selector(A, B) ->
     gleam_erlang_ffi:merge_selector(A, B).
 
--file("src/gleam/erlang/process.gleam", 384).
+-file("src\\gleam\\erlang\\process.gleam", 384).
 ?DOC(
     " Discard all messages in the current process' mailbox.\n"
     "\n"
@@ -275,7 +275,7 @@ merge_selector(A, B) ->
 flush_messages() ->
     gleam_erlang_ffi:flush_messages().
 
--file("src/gleam/erlang/process.gleam", 411).
+-file("src\\gleam\\erlang\\process.gleam", 411).
 ?DOC(
     " Add a new `Subject` to the `Selector` so that its messages can be selected\n"
     " from the receiver process inbox.\n"
@@ -307,7 +307,7 @@ select_map(Selector, Subject, Transform) ->
             )
     end.
 
--file("src/gleam/erlang/process.gleam", 393).
+-file("src\\gleam\\erlang\\process.gleam", 393).
 ?DOC(
     " Add a new `Subject` to the `Selector` so that its messages can be selected\n"
     " from the receiver process inbox.\n"
@@ -320,7 +320,7 @@ select_map(Selector, Subject, Transform) ->
 select(Selector, Subject) ->
     select_map(Selector, Subject, fun(X) -> X end).
 
--file("src/gleam/erlang/process.gleam", 447).
+-file("src\\gleam\\erlang\\process.gleam", 447).
 ?DOC(
     " Add a handler to a selector for tuple messages with a given tag in the\n"
     " first position followed by a given number of fields.\n"
@@ -346,7 +346,7 @@ select_record(Selector, Tag, Arity, Transform) ->
         Transform
     ).
 
--file("src/gleam/erlang/process.gleam", 467).
+-file("src\\gleam\\erlang\\process.gleam", 467).
 ?DOC(
     " Add a catch-all handler to a selector that will be used when no other\n"
     " handler in a selector is suitable for a given message.\n"
@@ -359,7 +359,7 @@ select_record(Selector, Tag, Arity, Transform) ->
 select_other(Selector, Handler) ->
     gleam_erlang_ffi:insert_selector_handler(Selector, anything, Handler).
 
--file("src/gleam/erlang/process.gleam", 426).
+-file("src\\gleam\\erlang\\process.gleam", 426).
 ?DOC(
     " Remove a new `Subject` from the `Selector` so that its messages will not be\n"
     " selected from the receiver process inbox.\n"
@@ -374,7 +374,7 @@ deselect(Selector, Subject) ->
             gleam_erlang_ffi:remove_selector_handler(Selector, {Tag, 2})
     end.
 
--file("src/gleam/erlang/process.gleam", 491).
+-file("src\\gleam\\erlang\\process.gleam", 491).
 ?DOC(
     " Suspends the process calling this function for the specified number of\n"
     " milliseconds.\n"
@@ -383,7 +383,7 @@ deselect(Selector, Subject) ->
 sleep(A) ->
     gleam_erlang_ffi:sleep(A).
 
--file("src/gleam/erlang/process.gleam", 498).
+-file("src\\gleam\\erlang\\process.gleam", 498).
 ?DOC(
     " Suspends the process forever! This may be useful for suspending the main\n"
     " process in a Gleam program when it has no more work to do but we want other\n"
@@ -393,7 +393,7 @@ sleep(A) ->
 sleep_forever() ->
     gleam_erlang_ffi:sleep_forever().
 
--file("src/gleam/erlang/process.gleam", 507).
+-file("src\\gleam\\erlang\\process.gleam", 507).
 ?DOC(
     " Check to see whether the process for a given `Pid` is alive.\n"
     "\n"
@@ -405,7 +405,7 @@ sleep_forever() ->
 is_alive(A) ->
     erlang:is_process_alive(A).
 
--file("src/gleam/erlang/process.gleam", 537).
+-file("src\\gleam\\erlang\\process.gleam", 537).
 ?DOC(
     " Start monitoring a process so that when the monitored process exits a\n"
     " message is sent to the monitoring process.\n"
@@ -423,7 +423,7 @@ is_alive(A) ->
 monitor(Pid) ->
     erlang:monitor(process, Pid).
 
--file("src/gleam/erlang/process.gleam", 550).
+-file("src\\gleam\\erlang\\process.gleam", 550).
 ?DOC(
     " Select for a message sent for a given monitor.\n"
     "\n"
@@ -438,7 +438,7 @@ monitor(Pid) ->
 select_specific_monitor(Selector, Monitor, Mapping) ->
     gleam_erlang_ffi:insert_selector_handler(Selector, Monitor, Mapping).
 
--file("src/gleam/erlang/process.gleam", 564).
+-file("src\\gleam\\erlang\\process.gleam", 564).
 ?DOC(
     " Select for any messages sent for any monitors set up by the select process.\n"
     "\n"
@@ -454,7 +454,7 @@ select_monitors(Selector, Mapping) ->
         fun(Message) -> Mapping(gleam_erlang_ffi:cast_down_message(Message)) end
     ).
 
--file("src/gleam/erlang/process.gleam", 364).
+-file("src\\gleam\\erlang\\process.gleam", 364).
 ?DOC(
     " Add a handler for trapped exit messages. In order for these messages to be\n"
     " sent to the process when a linked process exits the process must call the\n"
@@ -472,7 +472,7 @@ select_trapped_exits(Selector, Handler) ->
     end,
     gleam_erlang_ffi:insert_selector_handler(Selector, {Tag, 3}, Handler@1).
 
--file("src/gleam/erlang/process.gleam", 585).
+-file("src\\gleam\\erlang\\process.gleam", 585).
 ?DOC(
     " Remove the monitor for a process so that when the monitor process exits a\n"
     " `Down` message is not sent to the monitoring process.\n"
@@ -485,7 +485,7 @@ demonitor_process(Monitor) ->
     gleam_erlang_ffi:demonitor(Monitor),
     nil.
 
--file("src/gleam/erlang/process.gleam", 598).
+-file("src\\gleam\\erlang\\process.gleam", 598).
 ?DOC(
     " Remove a `Monitor` from a `Selector` prevoiusly added by\n"
     " [`select_specific_monitor`](#select_specific_monitor). If\n"
@@ -496,7 +496,7 @@ demonitor_process(Monitor) ->
 deselect_specific_monitor(Selector, Monitor) ->
     gleam_erlang_ffi:remove_selector_handler(Selector, Monitor).
 
--file("src/gleam/erlang/process.gleam", 729).
+-file("src\\gleam\\erlang\\process.gleam", 729).
 ?DOC(
     " Creates a link between the calling process and another process.\n"
     "\n"
@@ -511,14 +511,14 @@ deselect_specific_monitor(Selector, Monitor) ->
 link(Pid) ->
     gleam_erlang_ffi:link(Pid).
 
--file("src/gleam/erlang/process.gleam", 736).
+-file("src\\gleam\\erlang\\process.gleam", 736).
 ?DOC(" Removes any existing link between the caller process and the target process.\n").
 -spec unlink(pid_()) -> nil.
 unlink(Pid) ->
     erlang:unlink(Pid),
     nil.
 
--file("src/gleam/erlang/process.gleam", 751).
+-file("src\\gleam\\erlang\\process.gleam", 751).
 ?DOC(" Send a message over a channel after a specified number of milliseconds.\n").
 -spec send_after(subject(ENU), integer(), ENU) -> timer().
 send_after(Subject, Delay, Message) ->
@@ -530,13 +530,13 @@ send_after(Subject, Delay, Message) ->
             erlang:send_after(Delay, Owner, {Tag, Message})
     end.
 
--file("src/gleam/erlang/process.gleam", 158).
+-file("src\\gleam\\erlang\\process.gleam", 158).
 ?DOC(" Create a new `Subject` owned by the current process.\n").
 -spec new_subject() -> subject(any()).
 new_subject() ->
     {subject, erlang:self(), gleam_erlang_ffi:identity(erlang:make_ref())}.
 
--file("src/gleam/erlang/process.gleam", 781).
+-file("src\\gleam\\erlang\\process.gleam", 781).
 ?DOC(" Cancel a given timer, causing it not to trigger if it has not done already.\n").
 -spec cancel_timer(timer()) -> cancelled().
 cancel_timer(Timer) ->
@@ -551,7 +551,7 @@ cancel_timer(Timer) ->
             timer_not_found
     end.
 
--file("src/gleam/erlang/process.gleam", 805).
+-file("src\\gleam\\erlang\\process.gleam", 805).
 ?DOC(
     " Send an untrappable `kill` exit signal to the target process.\n"
     "\n"
@@ -565,7 +565,7 @@ kill(Pid) ->
     erlang:exit(Pid, kill),
     nil.
 
--file("src/gleam/erlang/process.gleam", 821).
+-file("src\\gleam\\erlang\\process.gleam", 821).
 ?DOC(
     " Sends an exit signal to a process, indicating that the process is to shut\n"
     " down.\n"
@@ -579,7 +579,7 @@ send_exit(Pid) ->
     erlang:exit(Pid, normal),
     nil.
 
--file("src/gleam/erlang/process.gleam", 833).
+-file("src\\gleam\\erlang\\process.gleam", 833).
 ?DOC(
     " Sends an exit signal to a process, indicating that the process is to shut\n"
     " down due to an abnormal reason such as a failure.\n"
@@ -593,7 +593,7 @@ send_abnormal_exit(Pid, Reason) ->
     erlang:exit(Pid, Reason),
     nil.
 
--file("src/gleam/erlang/process.gleam", 849).
+-file("src\\gleam\\erlang\\process.gleam", 849).
 ?DOC(
     " Set whether the current process is to trap exit signals or not.\n"
     "\n"
@@ -609,7 +609,7 @@ send_abnormal_exit(Pid, Reason) ->
 trap_exits(A) ->
     gleam_erlang_ffi:trap_exits(A).
 
--file("src/gleam/erlang/process.gleam", 860).
+-file("src\\gleam\\erlang\\process.gleam", 860).
 ?DOC(
     " Register a process under a given name, allowing it to be looked up using\n"
     " the `named` function.\n"
@@ -623,7 +623,7 @@ trap_exits(A) ->
 register(Pid, Name) ->
     gleam_erlang_ffi:register_process(Pid, Name).
 
--file("src/gleam/erlang/process.gleam", 871).
+-file("src\\gleam\\erlang\\process.gleam", 871).
 ?DOC(
     " Un-register a process name, after which the process can no longer be looked\n"
     " up by that name, and both the name and the process can be re-used in other\n"
@@ -637,13 +637,13 @@ register(Pid, Name) ->
 unregister(Name) ->
     gleam_erlang_ffi:unregister_process(Name).
 
--file("src/gleam/erlang/process.gleam", 876).
+-file("src\\gleam\\erlang\\process.gleam", 876).
 ?DOC(" Look up a process by registered name, returning the pid if it exists.\n").
 -spec named(name(any())) -> {ok, pid_()} | {error, nil}.
 named(Name) ->
     gleam_erlang_ffi:process_named(Name).
 
--file("src/gleam/erlang/process.gleam", 168).
+-file("src\\gleam\\erlang\\process.gleam", 168).
 ?DOC(
     " Get the owner process for a subject, which is the process that will\n"
     " receive any messages sent using the subject.\n"
@@ -661,7 +661,7 @@ subject_owner(Subject) ->
             {ok, Pid}
     end.
 
--file("src/gleam/erlang/process.gleam", 214).
+-file("src\\gleam\\erlang\\process.gleam", 214).
 ?DOC(
     " Send a message to a process using a `Subject`. The message must be of the\n"
     " type that the `Subject` accepts.\n"
@@ -714,16 +714,16 @@ send(Subject, Message) ->
                                 function => <<"send"/utf8>>,
                                 line => 220,
                                 value => _assert_fail,
-                                start => 8194,
-                                'end' => 8226,
-                                pattern_start => 8205,
-                                pattern_end => 8212})
+                                start => 8413,
+                                'end' => 8445,
+                                pattern_start => 8424,
+                                pattern_end => 8431})
             end,
             erlang:send(Pid@2, {Name, Message})
     end,
     nil.
 
--file("src/gleam/erlang/process.gleam", 605).
+-file("src\\gleam\\erlang\\process.gleam", 605).
 -spec perform_call(
     subject(ENB),
     fun((subject(END)) -> ENB),
@@ -741,10 +741,10 @@ perform_call(Subject, Make_request, Run_selector) ->
                         function => <<"perform_call"/utf8>>,
                         line => 611,
                         value => _assert_fail,
-                        start => 21173,
-                        'end' => 21219,
-                        pattern_start => 21184,
-                        pattern_end => 21194})
+                        start => 21783,
+                        'end' => 21829,
+                        pattern_start => 21794,
+                        pattern_end => 21804})
     end,
     Monitor = monitor(Callee@1),
     send(Subject, Make_request(Reply_subject)),
@@ -774,15 +774,15 @@ perform_call(Subject, Make_request, Run_selector) ->
                         function => <<"perform_call"/utf8>>,
                         line => 630,
                         value => _assert_fail@1,
-                        start => 21766,
-                        'end' => 21794,
-                        pattern_start => 21777,
-                        pattern_end => 21786})
+                        start => 22395,
+                        'end' => 22423,
+                        pattern_start => 22406,
+                        pattern_end => 22415})
     end,
     demonitor_process(Monitor),
     Reply@2.
 
--file("src/gleam/erlang/process.gleam", 695).
+-file("src\\gleam\\erlang\\process.gleam", 695).
 ?DOC(
     " Send a message to a process and wait a given number of milliseconds for a\n"
     " reply.\n"
@@ -848,7 +848,7 @@ call(Subject, Timeout, Make_request) ->
         fun(_capture) -> gleam_erlang_ffi:select(_capture, Timeout) end
     ).
 
--file("src/gleam/erlang/process.gleam", 712).
+-file("src\\gleam\\erlang\\process.gleam", 712).
 ?DOC(
     " Send a message to a process and wait for a reply.\n"
     "\n"

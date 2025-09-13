@@ -1,6 +1,6 @@
 -module(codegen).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/codegen.gleam").
+-define(FILEPATH, "src\\codegen.gleam").
 -export([generate/1]).
 
 -if(?OTP_RELEASE >= 27).
@@ -11,7 +11,7 @@
 -define(DOC(Str), -compile([])).
 -endif.
 
--file("src/codegen.gleam", 116).
+-file("src\\codegen.gleam", 116).
 ?DOC(
     " Convert AST expression to assembly operand for use in instructions\n"
     "\n"
@@ -47,7 +47,7 @@ convert_expression(Expr) ->
             {imm, I}
     end.
 
--file("src/codegen.gleam", 81).
+-file("src\\codegen.gleam", 81).
 ?DOC(
     " Convert AST statement to sequence of assembly instructions\n"
     "\n"
@@ -78,7 +78,7 @@ convert_statement(Statement) ->
             [{mov, Operand, register}, ret]
     end.
 
--file("src/codegen.gleam", 50).
+-file("src\\codegen.gleam", 50).
 ?DOC(
     " Convert AST function definition to assembly function definition\n"
     "\n"
@@ -109,7 +109,7 @@ convert_function(Func_def) ->
             {function, Name, Instructions}
     end.
 
--file("src/codegen.gleam", 24).
+-file("src\\codegen.gleam", 24).
 ?DOC(
     " Main entry point for code generation - transforms AST to assembly representation\n"
     "\n"

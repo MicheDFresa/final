@@ -1,6 +1,6 @@
 -module(gleam@regexp).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src/gleam/regexp.gleam").
+-define(FILEPATH, "src\\gleam\\regexp.gleam").
 -export([compile/2, from_string/1, check/2, split/2, scan/2, replace/3, match_map/3]).
 -export_type([regexp/0, match/0, compile_error/0, options/0]).
 
@@ -28,7 +28,7 @@
 
 -type options() :: {options, boolean(), boolean()}.
 
--file("src/gleam/regexp.gleam", 56).
+-file("src\\gleam\\regexp.gleam", 56).
 ?DOC(
     " Creates a `Regexp` with some additional options.\n"
     "\n"
@@ -52,7 +52,7 @@
 compile(Pattern, Options) ->
     gleam_regexp_ffi:compile(Pattern, Options).
 
--file("src/gleam/regexp.gleam", 93).
+-file("src\\gleam\\regexp.gleam", 93).
 ?DOC(
     " Creates a new `Regexp`.\n"
     "\n"
@@ -81,7 +81,7 @@ compile(Pattern, Options) ->
 from_string(Pattern) ->
     compile(Pattern, {options, false, false}).
 
--file("src/gleam/regexp.gleam", 112).
+-file("src\\gleam\\regexp.gleam", 112).
 ?DOC(
     " Returns a boolean indicating whether there was a match or not.\n"
     "\n"
@@ -102,7 +102,7 @@ from_string(Pattern) ->
 check(Regexp, String) ->
     gleam_regexp_ffi:check(Regexp, String).
 
--file("src/gleam/regexp.gleam", 130).
+-file("src\\gleam\\regexp.gleam", 130).
 ?DOC(
     " Splits a string.\n"
     "\n"
@@ -118,7 +118,7 @@ check(Regexp, String) ->
 split(Regexp, String) ->
     gleam_regexp_ffi:split(Regexp, String).
 
--file("src/gleam/regexp.gleam", 190).
+-file("src\\gleam\\regexp.gleam", 190).
 ?DOC(
     " Collects all matches of the regular expression.\n"
     "\n"
@@ -176,7 +176,7 @@ split(Regexp, String) ->
 scan(Regexp, String) ->
     gleam_regexp_ffi:scan(Regexp, String).
 
--file("src/gleam/regexp.gleam", 216).
+-file("src\\gleam\\regexp.gleam", 216).
 ?DOC(
     " Creates a new `String` by replacing all substrings that match the regular\n"
     " expression.\n"
@@ -199,7 +199,7 @@ scan(Regexp, String) ->
 replace(Pattern, String, Substitute) ->
     gleam_regexp_ffi:replace(Pattern, String, Substitute).
 
--file("src/gleam/regexp.gleam", 234).
+-file("src\\gleam\\regexp.gleam", 234).
 ?DOC(
     " Creates a new `String` by replacing all substrings that match the regular\n"
     " expression with the result of applying the function to each match.\n"
