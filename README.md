@@ -284,7 +284,31 @@ See [`test/README.md`](test/README.md) for detailed test documentation.
      Return:
       Constant: 2
 ```
-
+4) **Function returning an expression**
+   - Builds an AST that represents a program with a function `expr` returning the expression `5 + 7`.
+   - Uses ast_printer to write that AST into a file named ast_output_expr.txt.
+   - Reads the file and compares its content with the expected string:
+```bash
+   Function: expr
+    Block:
+   Return:
+     BinaryOp: +
+       Constant: 5
+       Constant: 7
+```
+5) **Program with multiple functions**
+   - Builds an AST that represents a program with two functions: `first` returning 10 and `second` returning 20.
+   - Uses ast_printer to write that AST into a file named ast_output_funcs.txt.
+   - Reads the file and compares its content with the expected string:
+```bash
+   Function: first
+    Block:
+    Return:
+     Constant: 10
+   Function: second
+    Return:
+     Constant: 20
+```
 ## 🏗️ Architecture
 
 ### Core Components
