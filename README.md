@@ -259,25 +259,31 @@ See [`test/README.md`](test/README.md) for detailed test documentation.
    - Builds an AST that represents a program with a function foo returning the constant value 100.
    - Uses ast_printer to write that AST into a file named ast_output_constant.txt.
    - Reads the file and compares its content with the expected string:
+```bash
    Function: foo
     Return:
       Constant: 100
+```
 2) **Empty function (no return)**
    - Builds an AST that represents a program with a function empty that has no return value (NoOp).
    - Uses ast_printer to write that AST into a file named ast_output_empty.txt.
    - Reads the file and compares its content with the expected string:
+```bash
    Function: empty
      NoOp
+```
 3) **Function with multiple instructions**
    - Builds an AST that represents a program with a function multi containing a block of two return statements: one returning 1 and another returning 2.
    - Uses ast_printer to write that AST into a file named ast_output_multi.txt.
    - Reads the file and compares its content with the expected string:
+```bash
    Function: multi
     Block:
      Return:
       Constant: 1
      Return:
       Constant: 2
+```
 
 ## 🏗️ Architecture
 
