@@ -157,6 +157,11 @@ gleam run [OPTIONS] <source-file.c>
 #### Debug Flags
 - `-d` - Debug mode (preserve intermediate files)
 
+#### Cleanup Flags
+- `--clean` - Clean all intermediate files (.s, .o, executable)
+- `--clean-ast` - Clean AST output file (ast_output.txt)
+- `--clean-test-ast` - Clean test AST output file (ast_output_test.txt)
+
 #### Help
 - `--help` - Show usage information
 
@@ -202,6 +207,35 @@ gleam run --target osx -s hello.c
 # Keep all intermediate files
 gleam run -d hello.c
 ls hello.*  # Shows: hello.c, hello.i, hello.s, hello
+```
+
+#### 5. AST Generation and Cleanup
+
+**Generate AST files:**
+```bash
+# Create ast_output.txt (AST from parsing source file)
+gleam run -- --parse sample/test_program.c
+
+# Create ast_output_test.txt (AST from running tests)
+gleam test
+```
+
+**Clean AST files:**
+```bash
+# Clean only ast_output.txt
+gleam run -- --clean-ast sample/test_program.c
+
+# Clean only ast_output_test.txt  
+gleam run -- --clean-test-ast sample/test_program.c
+
+# Clean all intermediate files (.s, .o, executable) - does NOT clean AST files
+gleam run -- --clean sample/test_program.c
+```
+
+**Check AST files:**
+```bash
+# See what AST files exist
+ls -la ast_output*.txt
 ```
 
 ## 🔄 Compilation Pipeline
