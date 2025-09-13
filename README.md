@@ -255,23 +255,23 @@ The project includes comprehensive unit tests with 128 test cases covering:
 See [`test/README.md`](test/README.md) for detailed test documentation.
 
 ### Tests added for the AST
-1. Function returning another constant
-   a) Builds an AST that represents a program with a function foo returning the constant value 100.
-   b) Uses ast_printer to write that AST into a file named ast_output_constant.txt.
-   c) Reads the file and compares its content with the expected string:
+1. **Function returning another constant**
+   - Builds an AST that represents a program with a function foo returning the constant value 100.
+   - Uses ast_printer to write that AST into a file named ast_output_constant.txt.
+   - Reads the file and compares its content with the expected string:
    Function: foo
     Return:
       Constant: 100
-2) Empty function (no return)
-   a) Builds an AST that represents a program with a function empty that has no return value (NoOp).
-   b) Uses ast_printer to write that AST into a file named ast_output_empty.txt.
-   c) Reads the file and compares its content with the expected string:
+2) **Empty function (no return)**
+   - Builds an AST that represents a program with a function empty that has no return value (NoOp).
+   - Uses ast_printer to write that AST into a file named ast_output_empty.txt.
+   - Reads the file and compares its content with the expected string:
    Function: empty
      NoOp
-3) Function with multiple instructions
-   a) Builds an AST that represents a program with a function multi containing a block of two return statements: one returning 1 and another returning 2.
-   b) Uses ast_printer to write that AST into a file named ast_output_multi.txt.
-   c) Reads the file and compares its content with the expected string:
+3) **Function with multiple instructions**
+   - Builds an AST that represents a program with a function multi containing a block of two return statements: one returning 1 and another returning 2.
+   - Uses ast_printer to write that AST into a file named ast_output_multi.txt.
+   - Reads the file and compares its content with the expected string:
    Function: multi
     Block:
      Return:
