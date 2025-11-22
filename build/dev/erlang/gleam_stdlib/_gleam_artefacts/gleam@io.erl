@@ -1,6 +1,6 @@
 -module(gleam@io).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\io.gleam").
+-define(FILEPATH, "src/gleam/io.gleam").
 -export([print/1, print_error/1, println/1, println_error/1]).
 
 -if(?OTP_RELEASE >= 27).
@@ -11,7 +11,7 @@
 -define(DOC(Str), -compile([])).
 -endif.
 
--file("src\\gleam\\io.gleam", 15).
+-file("src/gleam/io.gleam", 15).
 ?DOC(
     " Writes a string to standard output (stdout).\n"
     "\n"
@@ -29,7 +29,7 @@
 print(String) ->
     gleam_stdlib:print(String).
 
--file("src\\gleam\\io.gleam", 31).
+-file("src/gleam/io.gleam", 31).
 ?DOC(
     " Writes a string to standard error (stderr).\n"
     "\n"
@@ -47,7 +47,7 @@ print(String) ->
 print_error(String) ->
     gleam_stdlib:print_error(String).
 
--file("src\\gleam\\io.gleam", 45).
+-file("src/gleam/io.gleam", 45).
 ?DOC(
     " Writes a string to standard output (stdout), appending a newline to the end.\n"
     "\n"
@@ -63,7 +63,7 @@ print_error(String) ->
 println(String) ->
     gleam_stdlib:println(String).
 
--file("src\\gleam\\io.gleam", 59).
+-file("src/gleam/io.gleam", 59).
 ?DOC(
     " Writes a string to standard error (stderr), appending a newline to the end.\n"
     "\n"

@@ -1,6 +1,6 @@
 -module(gleeunit).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleeunit.gleam").
+-define(FILEPATH, "src/gleeunit.gleam").
 -export([main/0]).
 -export_type([atom_/0, encoding/0, report_module_name/0, gleeunit_progress_option/0, eunit_option/0]).
 
@@ -24,7 +24,7 @@
     no_tty |
     {report, {report_module_name(), list(gleeunit_progress_option())}}.
 
--file("src\\gleeunit.gleam", 37).
+-file("src/gleeunit.gleam", 37).
 -spec gleam_to_erlang_module_name(binary()) -> binary().
 gleam_to_erlang_module_name(Path) ->
     case gleam_stdlib:string_ends_with(Path, <<".gleam"/utf8>>) of
@@ -45,7 +45,7 @@ gleam_to_erlang_module_name(Path) ->
             gleam@string:replace(_pipe@5, <<".erl"/utf8>>, <<""/utf8>>)
     end.
 
--file("src\\gleeunit.gleam", 18).
+-file("src/gleeunit.gleam", 18).
 -spec do_main() -> nil.
 do_main() ->
     Options = [verbose,
@@ -72,7 +72,7 @@ do_main() ->
     end,
     erlang:halt(Code).
 
--file("src\\gleeunit.gleam", 13).
+-file("src/gleeunit.gleam", 13).
 ?DOC(
     " Find and run all test functions for the current project using Erlang's EUnit\n"
     " test framework, or a custom JavaScript test runner.\n"

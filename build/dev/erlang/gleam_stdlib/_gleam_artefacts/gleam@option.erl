@@ -1,6 +1,6 @@
 -module(gleam@option).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\option.gleam").
+-define(FILEPATH, "src/gleam/option.gleam").
 -export([all/1, is_some/1, is_none/1, to_result/2, from_result/1, unwrap/2, lazy_unwrap/2, map/2, flatten/1, then/2, 'or'/2, lazy_or/2, values/1]).
 -export_type([option/1]).
 
@@ -14,7 +14,7 @@
 
 -type option(GL) :: {some, GL} | none.
 
--file("src\\gleam\\option.gleam", 59).
+-file("src/gleam/option.gleam", 59).
 -spec reverse_and_prepend(list(HA), list(HA)) -> list(HA).
 reverse_and_prepend(Prefix, Suffix) ->
     case Prefix of
@@ -25,7 +25,7 @@ reverse_and_prepend(Prefix, Suffix) ->
             reverse_and_prepend(Rest, [First | Suffix])
     end.
 
--file("src\\gleam\\option.gleam", 44).
+-file("src/gleam/option.gleam", 44).
 -spec all_loop(list(option(GR)), list(GR)) -> option(list(GR)).
 all_loop(List, Acc) ->
     case List of
@@ -39,7 +39,7 @@ all_loop(List, Acc) ->
             all_loop(Rest, [First | Acc])
     end.
 
--file("src\\gleam\\option.gleam", 40).
+-file("src/gleam/option.gleam", 40).
 ?DOC(
     " Combines a list of `Option`s into a single `Option`.\n"
     " If all elements in the list are `Some` then returns a `Some` holding the list of values.\n"
@@ -61,7 +61,7 @@ all_loop(List, Acc) ->
 all(List) ->
     all_loop(List, []).
 
--file("src\\gleam\\option.gleam", 80).
+-file("src/gleam/option.gleam", 80).
 ?DOC(
     " Checks whether the `Option` is a `Some` value.\n"
     "\n"
@@ -81,7 +81,7 @@ all(List) ->
 is_some(Option) ->
     Option /= none.
 
--file("src\\gleam\\option.gleam", 98).
+-file("src/gleam/option.gleam", 98).
 ?DOC(
     " Checks whether the `Option` is a `None` value.\n"
     "\n"
@@ -101,7 +101,7 @@ is_some(Option) ->
 is_none(Option) ->
     Option =:= none.
 
--file("src\\gleam\\option.gleam", 116).
+-file("src/gleam/option.gleam", 116).
 ?DOC(
     " Converts an `Option` type to a `Result` type.\n"
     "\n"
@@ -127,7 +127,7 @@ to_result(Option, E) ->
             {error, E}
     end.
 
--file("src\\gleam\\option.gleam", 137).
+-file("src/gleam/option.gleam", 137).
 ?DOC(
     " Converts a `Result` type to an `Option` type.\n"
     "\n"
@@ -153,7 +153,7 @@ from_result(Result) ->
             none
     end.
 
--file("src\\gleam\\option.gleam", 158).
+-file("src/gleam/option.gleam", 158).
 ?DOC(
     " Extracts the value from an `Option`, returning a default value if there is none.\n"
     "\n"
@@ -179,7 +179,7 @@ unwrap(Option, Default) ->
             Default
     end.
 
--file("src\\gleam\\option.gleam", 179).
+-file("src/gleam/option.gleam", 179).
 ?DOC(
     " Extracts the value from an `Option`, evaluating the default function if the option is `None`.\n"
     "\n"
@@ -205,7 +205,7 @@ lazy_unwrap(Option, Default) ->
             Default()
     end.
 
--file("src\\gleam\\option.gleam", 204).
+-file("src/gleam/option.gleam", 204).
 ?DOC(
     " Updates a value held within the `Some` of an `Option` by calling a given function\n"
     " on it.\n"
@@ -235,7 +235,7 @@ map(Option, Fun) ->
             none
     end.
 
--file("src\\gleam\\option.gleam", 230).
+-file("src/gleam/option.gleam", 230).
 ?DOC(
     " Merges a nested `Option` into a single layer.\n"
     "\n"
@@ -266,7 +266,7 @@ flatten(Option) ->
             none
     end.
 
--file("src\\gleam\\option.gleam", 269).
+-file("src/gleam/option.gleam", 269).
 ?DOC(
     " Updates a value held within the `Some` of an `Option` by calling a given function\n"
     " on it, where the given function also returns an `Option`. The two options are\n"
@@ -310,7 +310,7 @@ then(Option, Fun) ->
             none
     end.
 
--file("src\\gleam\\option.gleam", 300).
+-file("src/gleam/option.gleam", 300).
 ?DOC(
     " Returns the first value if it is `Some`, otherwise returns the second value.\n"
     "\n"
@@ -346,7 +346,7 @@ then(Option, Fun) ->
             Second
     end.
 
--file("src\\gleam\\option.gleam", 331).
+-file("src/gleam/option.gleam", 331).
 ?DOC(
     " Returns the first value if it is `Some`, otherwise evaluates the given function for a fallback value.\n"
     "\n"
@@ -382,7 +382,7 @@ lazy_or(First, Second) ->
             Second()
     end.
 
--file("src\\gleam\\option.gleam", 352).
+-file("src/gleam/option.gleam", 352).
 -spec values_loop(list(option(IW)), list(IW)) -> list(IW).
 values_loop(List, Acc) ->
     case List of
@@ -396,7 +396,7 @@ values_loop(List, Acc) ->
             values_loop(Rest@1, [First | Acc])
     end.
 
--file("src\\gleam\\option.gleam", 348).
+-file("src/gleam/option.gleam", 348).
 ?DOC(
     " Given a list of `Option`s,\n"
     " returns only the values inside `Some`.\n"

@@ -1,6 +1,6 @@
 -module(gleam@result).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\result.gleam").
+-define(FILEPATH, "src/gleam/result.gleam").
 -export([is_ok/1, is_error/1, map/2, map_error/2, flatten/1, 'try'/2, then/2, unwrap/2, lazy_unwrap/2, unwrap_error/2, unwrap_both/1, 'or'/2, lazy_or/2, all/1, partition/1, replace/2, replace_error/2, values/1, try_recover/2]).
 
 -if(?OTP_RELEASE >= 27).
@@ -16,7 +16,7 @@
     " `Ok` means it was successful, `Error` means it was not successful.\n"
 ).
 
--file("src\\gleam\\result.gleam", 20).
+-file("src/gleam/result.gleam", 20).
 ?DOC(
     " Checks whether the result is an `Ok` value.\n"
     "\n"
@@ -42,7 +42,7 @@ is_ok(Result) ->
             true
     end.
 
--file("src\\gleam\\result.gleam", 41).
+-file("src/gleam/result.gleam", 41).
 ?DOC(
     " Checks whether the result is an `Error` value.\n"
     "\n"
@@ -68,7 +68,7 @@ is_error(Result) ->
             true
     end.
 
--file("src\\gleam\\result.gleam", 66).
+-file("src/gleam/result.gleam", 66).
 ?DOC(
     " Updates a value held within the `Ok` of a result by calling a given function\n"
     " on it.\n"
@@ -99,7 +99,7 @@ map(Result, Fun) ->
             {error, E}
     end.
 
--file("src\\gleam\\result.gleam", 91).
+-file("src/gleam/result.gleam", 91).
 ?DOC(
     " Updates a value held within the `Error` of a result by calling a given function\n"
     " on it.\n"
@@ -130,7 +130,7 @@ map_error(Result, Fun) ->
             {error, Fun(Error)}
     end.
 
--file("src\\gleam\\result.gleam", 120).
+-file("src/gleam/result.gleam", 120).
 ?DOC(
     " Merges a nested `Result` into a single layer.\n"
     "\n"
@@ -162,7 +162,7 @@ flatten(Result) ->
             {error, Error}
     end.
 
--file("src\\gleam\\result.gleam", 158).
+-file("src/gleam/result.gleam", 158).
 ?DOC(
     " \"Updates\" an `Ok` result by passing its value to a function that yields a result,\n"
     " and returning the yielded result. (This may \"replace\" the `Ok` with an `Error`.)\n"
@@ -207,14 +207,14 @@ flatten(Result) ->
             {error, E}
     end.
 
--file("src\\gleam\\result.gleam", 169).
+-file("src/gleam/result.gleam", 169).
 -spec then({ok, CQU} | {error, CQV}, fun((CQU) -> {ok, CQY} | {error, CQV})) -> {ok,
         CQY} |
     {error, CQV}.
 then(Result, Fun) ->
     'try'(Result, Fun).
 
--file("src\\gleam\\result.gleam", 191).
+-file("src/gleam/result.gleam", 191).
 ?DOC(
     " Extracts the `Ok` value from a result, returning a default value if the result\n"
     " is an `Error`.\n"
@@ -241,7 +241,7 @@ unwrap(Result, Default) ->
             Default
     end.
 
--file("src\\gleam\\result.gleam", 213).
+-file("src/gleam/result.gleam", 213).
 ?DOC(
     " Extracts the `Ok` value from a result, evaluating the default function if the result\n"
     " is an `Error`.\n"
@@ -268,7 +268,7 @@ lazy_unwrap(Result, Default) ->
             Default()
     end.
 
--file("src\\gleam\\result.gleam", 235).
+-file("src/gleam/result.gleam", 235).
 ?DOC(
     " Extracts the `Error` value from a result, returning a default value if the result\n"
     " is an `Ok`.\n"
@@ -295,7 +295,7 @@ unwrap_error(Result, Default) ->
             E
     end.
 
--file("src\\gleam\\result.gleam", 257).
+-file("src/gleam/result.gleam", 257).
 ?DOC(
     " Extracts the inner value from a result. Both the value and error must be of\n"
     " the same type.\n"
@@ -322,7 +322,7 @@ unwrap_both(Result) ->
             A@1
     end.
 
--file("src\\gleam\\result.gleam", 288).
+-file("src/gleam/result.gleam", 288).
 ?DOC(
     " Returns the first value if it is `Ok`, otherwise returns the second value.\n"
     "\n"
@@ -359,7 +359,7 @@ unwrap_both(Result) ->
             Second
     end.
 
--file("src\\gleam\\result.gleam", 321).
+-file("src/gleam/result.gleam", 321).
 ?DOC(
     " Returns the first value if it is `Ok`, otherwise evaluates the given function for a fallback value.\n"
     "\n"
@@ -399,7 +399,7 @@ lazy_or(First, Second) ->
             Second()
     end.
 
--file("src\\gleam\\result.gleam", 347).
+-file("src/gleam/result.gleam", 347).
 ?DOC(
     " Combines a list of results into a single result.\n"
     " If all elements in the list are `Ok` then returns an `Ok` holding the list of values.\n"
@@ -421,7 +421,7 @@ lazy_or(First, Second) ->
 all(Results) ->
     gleam@list:try_map(Results, fun(Result) -> Result end).
 
--file("src\\gleam\\result.gleam", 367).
+-file("src/gleam/result.gleam", 367).
 -spec partition_loop(list({ok, CSX} | {error, CSY}), list(CSX), list(CSY)) -> {list(CSX),
     list(CSY)}.
 partition_loop(Results, Oks, Errors) ->
@@ -436,7 +436,7 @@ partition_loop(Results, Oks, Errors) ->
             partition_loop(Rest@1, Oks, [E | Errors])
     end.
 
--file("src\\gleam\\result.gleam", 363).
+-file("src/gleam/result.gleam", 363).
 ?DOC(
     " Given a list of results, returns a pair where the first element is a list\n"
     " of all the values inside `Ok` and the second element is a list with all the\n"
@@ -454,7 +454,7 @@ partition_loop(Results, Oks, Errors) ->
 partition(Results) ->
     partition_loop(Results, [], []).
 
--file("src\\gleam\\result.gleam", 389).
+-file("src/gleam/result.gleam", 389).
 ?DOC(
     " Replace the value within a result\n"
     "\n"
@@ -480,7 +480,7 @@ replace(Result, Value) ->
             {error, Error}
     end.
 
--file("src\\gleam\\result.gleam", 410).
+-file("src/gleam/result.gleam", 410).
 ?DOC(
     " Replace the error within a result\n"
     "\n"
@@ -506,7 +506,7 @@ replace_error(Result, Error) ->
             {error, Error}
     end.
 
--file("src\\gleam\\result.gleam", 426).
+-file("src/gleam/result.gleam", 426).
 ?DOC(
     " Given a list of results, returns only the values inside `Ok`.\n"
     "\n"
@@ -521,7 +521,7 @@ replace_error(Result, Error) ->
 values(Results) ->
     gleam@list:filter_map(Results, fun(Result) -> Result end).
 
--file("src\\gleam\\result.gleam", 459).
+-file("src/gleam/result.gleam", 459).
 ?DOC(
     " Updates a value held within the `Error` of a result by calling a given function\n"
     " on it, where the given function also returns a result. The two results are\n"

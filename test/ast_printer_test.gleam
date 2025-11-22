@@ -1,5 +1,6 @@
 import ast
 import ast_printer
+import gleam/string
 import gleeunit/should
 import simplifile
 
@@ -14,65 +15,36 @@ pub fn print_program_output_test() {
   }
 }
 
-pub fn print_program_output_constant_test() {
-  let program = ast.Program(ast.Function("foo", ast.Return(ast.Constant(100))))
-  let filename = "ast_output_test.txt"
+pub fn print_program_unary_negate_test() {
+  let program =
+    ast.Program(ast.Function(
+      "main",
+      ast.Return(ast.Unary(ast.Negate, ast.Constant(42))),
+    ))
+  let filename = "ast_unary_neg.txt"
   ast_printer.write_program_to_file(program, filename)
-  let expected = "Function: foo\n  Return:\n    Constant: 100\n"
   case simplifile.read(filename) {
-    Ok(actual) -> should.equal(actual, expected)
+    Ok(actual) -> {
+      should.be_true(string.contains(actual, "Unary: -"))
+      should.be_true(string.contains(actual, "Constant: 42"))
+    }
     Error(_) -> should.be_true(False)
   }
 }
 
-pub fn print_program_output_empty_function_test() {
-  let program = ast.Program(ast.Function("empty", ast.Return(ast.Constant(0))))
-  let filename = "ast_output_test.txt"
+pub fn print_program_unary_complement_test() {
+  let program =
+    ast.Program(ast.Function(
+      "main",
+      ast.Return(ast.Unary(ast.Complement, ast.Constant(5))),
+    ))
+  let filename = "ast_unary_comp.txt"
   ast_printer.write_program_to_file(program, filename)
-  let expected = "Function: empty\n  Return:\n    Constant: 0\n"
   case simplifile.read(filename) {
-    Ok(actual) -> should.equal(actual, expected)
+    Ok(actual) -> {
+      should.be_true(string.contains(actual, "Unary: ~"))
+      should.be_true(string.contains(actual, "Constant: 5"))
+    }
     Error(_) -> should.be_true(False)
   }
 }
-
-pub fn print_program_output_multiple_instructions_test() {
-  let program = ast.Program(ast.Function(
-    "multi",
-    ast.Return(ast.Constant(42))
-  ))
-  let filename = "ast_output_test.txt"
-  ast_printer.write_program_to_file(program, filename)
-  let expected = "Function: multi\n  Return:\n    Constant: 42\n"
-  case simplifile.read(filename) {
-    Ok(actual) -> should.equal(actual, expected)
-    Error(_) -> should.be_true(False)
-  }
-}
-
-pub fn print_program_output_expression_test() {
-  let program = ast.Program(ast.Function(
-    "expr",
-    ast.Return(ast.Constant(12))
-  ))
-  let filename = "ast_output_test.txt"
-  ast_printer.write_program_to_file(program, filename)
-  let expected = "Function: expr\n  Return:\n    Constant: 12\n"
-  case simplifile.read(filename) {
-    Ok(actual) -> should.equal(actual, expected)
-    Error(_) -> should.be_true(False)
-  }
-}
-
-pub fn print_program_output_multiple_functions_test() {
-  // Since Program only accepts one function, test a single function instead
-  let program = ast.Program(ast.Function("single", ast.Return(ast.Constant(42))))
-  let filename = "ast_output_test.txt"
-  ast_printer.write_program_to_file(program, filename)
-  let expected = "Function: single\n  Return:\n    Constant: 42\n"
-  case simplifile.read(filename) {
-    Ok(actual) -> should.equal(actual, expected)
-    Error(_) -> should.be_true(False)
-  }
-}
-

@@ -20,14 +20,13 @@ import simplifile
 pub fn write_program_to_file(program: Program, filename: String) {
   let output = program_to_string(program)
 
-  /// Attempt to write the serialized AST to file
   case simplifile.write(filename, output) {
     Ok(_) -> Nil
-    Error(e) ->
-      io.println("Error writing AST to file: " <> string.inspect(e))
+    Error(e) -> io.println("Error writing AST to file: " <> string.inspect(e))
   }
 }
 
+/// Attempt to write the serialized AST to file
 /// Converts a Program AST node into a string representation
 ///
 /// Serialization strategy:
@@ -86,5 +85,12 @@ fn expression_to_string(expr: Expression, indent: Int) -> String {
 
   case expr {
     ast.Constant(i) -> pad <> "Constant: " <> int.to_string(i) <> "\n"
+    ast.Unary(op, e) -> {
+      let opname = case op {
+        ast.Negate -> "-"
+        ast.Complement -> "~"
+      }
+      pad <> "Unary: " <> opname <> "\n" <> expression_to_string(e, indent + 2)
+    }
   }
 }

@@ -38,6 +38,12 @@
 /// - Expression trees guide instruction selection and optimization
 pub type Expression {
   Constant(Int)
+  Unary(op: UnaryOp, expr: Expression)
+}
+
+pub type UnaryOp {
+  Negate
+  Complement
 }
 
 /// Abstract Syntax Tree statement representation - actions and control flow

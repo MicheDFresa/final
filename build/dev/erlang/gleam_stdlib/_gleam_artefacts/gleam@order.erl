@@ -1,6 +1,6 @@
 -module(gleam@order).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\order.gleam").
+-define(FILEPATH, "src/gleam/order.gleam").
 -export([negate/1, to_int/1, compare/2, reverse/1, break_tie/2, lazy_break_tie/2]).
 -export_type([order/0]).
 
@@ -14,7 +14,7 @@
 
 -type order() :: lt | eq | gt.
 
--file("src\\gleam\\order.gleam", 35).
+-file("src/gleam/order.gleam", 35).
 ?DOC(
     " Inverts an order, so less-than becomes greater-than and greater-than\n"
     " becomes less-than.\n"
@@ -49,7 +49,7 @@ negate(Order) ->
             lt
     end.
 
--file("src\\gleam\\order.gleam", 62).
+-file("src/gleam/order.gleam", 62).
 ?DOC(
     " Produces a numeric representation of the order.\n"
     "\n"
@@ -83,7 +83,7 @@ to_int(Order) ->
             1
     end.
 
--file("src\\gleam\\order.gleam", 79).
+-file("src/gleam/order.gleam", 79).
 ?DOC(
     " Compares two `Order` values to one another, producing a new `Order`.\n"
     "\n"
@@ -110,7 +110,7 @@ compare(A, B) ->
             gt
     end.
 
--file("src\\gleam\\order.gleam", 100).
+-file("src/gleam/order.gleam", 100).
 ?DOC(
     " Inverts an ordering function, so less-than becomes greater-than and greater-than\n"
     " becomes less-than.\n"
@@ -129,7 +129,7 @@ compare(A, B) ->
 reverse(Orderer) ->
     fun(A, B) -> Orderer(B, A) end.
 
--file("src\\gleam\\order.gleam", 122).
+-file("src/gleam/order.gleam", 122).
 ?DOC(
     " Return a fallback `Order` in case the first argument is `Eq`.\n"
     "\n"
@@ -162,7 +162,7 @@ break_tie(Order, Other) ->
             Other
     end.
 
--file("src\\gleam\\order.gleam", 151).
+-file("src/gleam/order.gleam", 151).
 ?DOC(
     " Invokes a fallback function returning an `Order` in case the first argument\n"
     " is `Eq`.\n"

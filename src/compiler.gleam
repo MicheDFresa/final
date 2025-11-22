@@ -74,14 +74,6 @@ pub fn compile(
     settings.Lex -> {
       use tokens <- result.try(compile_to_tokens(source))
 
-      /// Print tokens to console for debugging purposes
-      ///
-      /// Lexical analysis strategy:
-      /// - Transform raw source text into structured token sequence
-      /// - Display tokens with line numbers for easy reference
-      /// - Allows immediate inspection of lexical output without writing files
-      /// - Useful for interactive debugging and educational purposes
-      /// - Maintains pipeline consistency by returning Result(Nil, CompileError)
       io.println("Tokens:")
       list.index_map(tokens, fn(token, index) {
         io.println(
@@ -97,14 +89,6 @@ pub fn compile(
     settings.Parse -> {
       use ast <- result.try(compile_to_ast(source))
 
-      /// Save AST to a file and print confirmation
-      ///
-      /// Parsing stage strategy:
-      /// - Generate Abstract Syntax Tree (AST) from token list
-      /// - Persist AST to a human-readable file "ast_output.txt"
-      /// - Print a confirmation message in console for user feedback
-      /// - Enables inspection of program structure for debugging or learning
-      /// - Keeps compilation pipeline explicit by returning Result(Nil, CompileError)
       let filename = "ast_output.txt"
       ast_printer.write_program_to_file(ast, filename)
       io.println("AST written to " <> filename)
@@ -124,6 +108,22 @@ pub fn compile(
   }
 }
 
+/// Print tokens to console for debugging purposes
+///
+/// Lexical analysis strategy:
+/// - Transform raw source text into structured token sequence
+/// - Display tokens with line numbers for easy reference
+/// - Allows immediate inspection of lexical output without writing files
+/// - Useful for interactive debugging and educational purposes
+/// - Maintains pipeline consistency by returning Result(Nil, CompileError)
+/// Save AST to a file and print confirmation
+///
+/// Parsing stage strategy:
+/// - Generate Abstract Syntax Tree (AST) from token list
+/// - Persist AST to a human-readable file "ast_output.txt"
+/// - Print a confirmation message in console for user feedback
+/// - Enables inspection of program structure for debugging or learning
+/// - Keeps compilation pipeline explicit by returning Result(Nil, CompileError)
 /// Convert source code to token list (lexical analysis stage)
 ///
 /// Lexical analysis purpose:
@@ -199,6 +199,8 @@ fn format_token(token: tokens.Token) -> String {
     tokens.OpenBrace -> "OPEN_BRACE"
     tokens.CloseBrace -> "CLOSE_BRACE"
     tokens.Semicolon -> "SEMICOLON"
+    tokens.Minus -> "MINUS"
+    tokens.Tilde -> "TILDE"
   }
 }
 

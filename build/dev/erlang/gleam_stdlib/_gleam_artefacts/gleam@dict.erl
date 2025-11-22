@@ -1,6 +1,6 @@
 -module(gleam@dict).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\dict.gleam").
+-define(FILEPATH, "src/gleam/dict.gleam").
 -export([size/1, is_empty/1, to_list/1, new/0, get/2, has_key/2, insert/3, from_list/1, keys/1, values/1, take/2, merge/2, delete/2, drop/2, upsert/3, fold/3, map_values/2, filter/2, each/2, combine/3]).
 -export_type([dict/2]).
 
@@ -14,7 +14,7 @@
 
 -type dict(LL, LM) :: any() | {gleam_phantom, LL, LM}.
 
--file("src\\gleam\\dict.gleam", 36).
+-file("src/gleam/dict.gleam", 36).
 ?DOC(
     " Determines the number of key-value pairs in the dict.\n"
     " This function runs in constant time and does not need to iterate the dict.\n"
@@ -35,7 +35,7 @@
 size(Dict) ->
     maps:size(Dict).
 
--file("src\\gleam\\dict.gleam", 52).
+-file("src/gleam/dict.gleam", 52).
 ?DOC(
     " Determines whether or not the dict is empty.\n"
     "\n"
@@ -55,7 +55,7 @@ size(Dict) ->
 is_empty(Dict) ->
     maps:size(Dict) =:= 0.
 
--file("src\\gleam\\dict.gleam", 80).
+-file("src/gleam/dict.gleam", 80).
 ?DOC(
     " Converts the dict to a list of 2-element tuples `#(key, value)`, one for\n"
     " each key-value pair in the dict.\n"
@@ -83,13 +83,13 @@ is_empty(Dict) ->
 to_list(Dict) ->
     maps:to_list(Dict).
 
--file("src\\gleam\\dict.gleam", 129).
+-file("src/gleam/dict.gleam", 129).
 ?DOC(" Creates a fresh dict that contains no values.\n").
 -spec new() -> dict(any(), any()).
 new() ->
     maps:new().
 
--file("src\\gleam\\dict.gleam", 150).
+-file("src/gleam/dict.gleam", 150).
 ?DOC(
     " Fetches a value from a dict for a given key.\n"
     "\n"
@@ -112,7 +112,7 @@ new() ->
 get(From, Get) ->
     gleam_stdlib:map_get(From, Get).
 
--file("src\\gleam\\dict.gleam", 116).
+-file("src/gleam/dict.gleam", 116).
 ?DOC(
     " Determines whether or not a value present in the dict for a given key.\n"
     "\n"
@@ -132,7 +132,7 @@ get(From, Get) ->
 has_key(Dict, Key) ->
     maps:is_key(Key, Dict).
 
--file("src\\gleam\\dict.gleam", 169).
+-file("src/gleam/dict.gleam", 169).
 ?DOC(
     " Inserts a value into the dict with the given key.\n"
     "\n"
@@ -155,7 +155,7 @@ has_key(Dict, Key) ->
 insert(Dict, Key, Value) ->
     maps:put(Key, Value, Dict).
 
--file("src\\gleam\\dict.gleam", 92).
+-file("src/gleam/dict.gleam", 92).
 -spec from_list_loop(list({MF, MG}), dict(MF, MG)) -> dict(MF, MG).
 from_list_loop(List, Initial) ->
     case List of
@@ -166,7 +166,7 @@ from_list_loop(List, Initial) ->
             from_list_loop(Rest, insert(Initial, Key, Value))
     end.
 
--file("src\\gleam\\dict.gleam", 88).
+-file("src/gleam/dict.gleam", 88).
 ?DOC(
     " Converts a list of 2-element tuples `#(key, value)` to a dict.\n"
     "\n"
@@ -177,7 +177,7 @@ from_list_loop(List, Initial) ->
 from_list(List) ->
     maps:from_list(List).
 
--file("src\\gleam\\dict.gleam", 223).
+-file("src/gleam/dict.gleam", 223).
 -spec reverse_and_concat(list(OO), list(OO)) -> list(OO).
 reverse_and_concat(Remaining, Accumulator) ->
     case Remaining of
@@ -188,7 +188,7 @@ reverse_and_concat(Remaining, Accumulator) ->
             reverse_and_concat(Rest, [First | Accumulator])
     end.
 
--file("src\\gleam\\dict.gleam", 216).
+-file("src/gleam/dict.gleam", 216).
 -spec do_keys_loop(list({OJ, any()}), list(OJ)) -> list(OJ).
 do_keys_loop(List, Acc) ->
     case List of
@@ -199,7 +199,7 @@ do_keys_loop(List, Acc) ->
             do_keys_loop(Rest, [Key | Acc])
     end.
 
--file("src\\gleam\\dict.gleam", 212).
+-file("src/gleam/dict.gleam", 212).
 ?DOC(
     " Gets a list of all keys in a given dict.\n"
     "\n"
@@ -218,7 +218,7 @@ do_keys_loop(List, Acc) ->
 keys(Dict) ->
     maps:keys(Dict).
 
--file("src\\gleam\\dict.gleam", 249).
+-file("src/gleam/dict.gleam", 249).
 -spec do_values_loop(list({any(), OY}), list(OY)) -> list(OY).
 do_values_loop(List, Acc) ->
     case List of
@@ -229,7 +229,7 @@ do_values_loop(List, Acc) ->
             do_values_loop(Rest, [Value | Acc])
     end.
 
--file("src\\gleam\\dict.gleam", 244).
+-file("src/gleam/dict.gleam", 244).
 ?DOC(
     " Gets a list of all values in a given dict.\n"
     "\n"
@@ -248,7 +248,7 @@ do_values_loop(List, Acc) ->
 values(Dict) ->
     maps:values(Dict).
 
--file("src\\gleam\\dict.gleam", 318).
+-file("src/gleam/dict.gleam", 318).
 -spec do_take_loop(dict(QC, QD), list(QC), dict(QC, QD)) -> dict(QC, QD).
 do_take_loop(Dict, Desired_keys, Acc) ->
     Insert = fun(Taken, Key) -> case gleam_stdlib:map_get(Dict, Key) of
@@ -266,7 +266,7 @@ do_take_loop(Dict, Desired_keys, Acc) ->
             do_take_loop(Dict, Rest, Insert(Acc, First))
     end.
 
--file("src\\gleam\\dict.gleam", 309).
+-file("src/gleam/dict.gleam", 309).
 ?DOC(
     " Creates a new dict from a given dict, only including any entries for which the\n"
     " keys are in a given list.\n"
@@ -289,12 +289,12 @@ do_take_loop(Dict, Desired_keys, Acc) ->
 take(Dict, Desired_keys) ->
     maps:with(Desired_keys, Dict).
 
--file("src\\gleam\\dict.gleam", 363).
+-file("src/gleam/dict.gleam", 363).
 -spec insert_pair(dict(RA, RB), {RA, RB}) -> dict(RA, RB).
 insert_pair(Dict, Pair) ->
     insert(Dict, erlang:element(1, Pair), erlang:element(2, Pair)).
 
--file("src\\gleam\\dict.gleam", 356).
+-file("src/gleam/dict.gleam", 356).
 -spec fold_inserts(list({QT, QU}), dict(QT, QU)) -> dict(QT, QU).
 fold_inserts(New_entries, Dict) ->
     case New_entries of
@@ -305,7 +305,7 @@ fold_inserts(New_entries, Dict) ->
             fold_inserts(Rest, insert_pair(Dict, First))
     end.
 
--file("src\\gleam\\dict.gleam", 350).
+-file("src/gleam/dict.gleam", 350).
 ?DOC(
     " Creates a new dict from a pair of given dicts by combining their entries.\n"
     "\n"
@@ -325,7 +325,7 @@ fold_inserts(New_entries, Dict) ->
 merge(Dict, New_entries) ->
     maps:merge(Dict, New_entries).
 
--file("src\\gleam\\dict.gleam", 382).
+-file("src/gleam/dict.gleam", 382).
 ?DOC(
     " Creates a new dict from a given dict with all the same entries except for the\n"
     " one with a given key, if it exists.\n"
@@ -346,7 +346,7 @@ merge(Dict, New_entries) ->
 delete(Dict, Key) ->
     maps:remove(Key, Dict).
 
--file("src\\gleam\\dict.gleam", 410).
+-file("src/gleam/dict.gleam", 410).
 ?DOC(
     " Creates a new dict from a given dict with all the same entries except any with\n"
     " keys found in a given list.\n"
@@ -378,7 +378,7 @@ drop(Dict, Disallowed_keys) ->
             drop(delete(Dict, First), Rest)
     end.
 
--file("src\\gleam\\dict.gleam", 440).
+-file("src/gleam/dict.gleam", 440).
 ?DOC(
     " Creates a new dict with one entry inserted or updated using a given function.\n"
     "\n"
@@ -413,7 +413,7 @@ upsert(Dict, Key, Fun) ->
             insert(Dict, Key, Fun(none))
     end.
 
--file("src\\gleam\\dict.gleam", 484).
+-file("src/gleam/dict.gleam", 484).
 -spec fold_loop(list({SL, SM}), SO, fun((SO, SL, SM) -> SO)) -> SO.
 fold_loop(List, Initial, Fun) ->
     case List of
@@ -424,7 +424,7 @@ fold_loop(List, Initial, Fun) ->
             fold_loop(Rest, Fun(Initial, K, V), Fun)
     end.
 
--file("src\\gleam\\dict.gleam", 476).
+-file("src/gleam/dict.gleam", 476).
 ?DOC(
     " Combines all entries into a single value by calling a given function on each\n"
     " one.\n"
@@ -455,7 +455,7 @@ fold_loop(List, Initial, Fun) ->
 fold(Dict, Initial, Fun) ->
     fold_loop(maps:to_list(Dict), Initial, Fun).
 
--file("src\\gleam\\dict.gleam", 188).
+-file("src/gleam/dict.gleam", 188).
 ?DOC(
     " Updates all values in a given dict by calling a given function on each key\n"
     " and value.\n"
@@ -472,7 +472,7 @@ fold(Dict, Initial, Fun) ->
 map_values(Dict, Fun) ->
     maps:map(Fun, Dict).
 
--file("src\\gleam\\dict.gleam", 273).
+-file("src/gleam/dict.gleam", 273).
 ?DOC(
     " Creates a new dict from a given dict, minus any entries that a given function\n"
     " returns `False` for.\n"
@@ -495,7 +495,7 @@ map_values(Dict, Fun) ->
 filter(Dict, Predicate) ->
     maps:filter(Predicate, Dict).
 
--file("src\\gleam\\dict.gleam", 517).
+-file("src/gleam/dict.gleam", 517).
 ?DOC(
     " Calls a function for each key and value in a dict, discarding the return\n"
     " value.\n"
@@ -530,7 +530,7 @@ each(Dict, Fun) ->
         end
     ).
 
--file("src\\gleam\\dict.gleam", 538).
+-file("src/gleam/dict.gleam", 538).
 ?DOC(
     " Creates a new dict from a pair of given dicts by combining their entries.\n"
     "\n"

@@ -1,6 +1,6 @@
 -module(glint@internal@help).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\glint\\internal\\help.gleam").
+-define(FILEPATH, "src/glint/internal/help.gleam").
 -export([command_help_to_string/2]).
 -export_type([args_count/0, config/0, metadata/0, flag/0, command/0]).
 
@@ -41,7 +41,7 @@
         gleam@option:option(args_count()),
         list(binary())}.
 
--file("src\\glint\\internal\\help.gleam", 13).
+-file("src/glint/internal/help.gleam", 13).
 ?DOC(false).
 -spec heading_style(binary(), gleam_community@colour:colour()) -> binary().
 heading_style(Heading, Colour) ->
@@ -51,7 +51,7 @@ heading_style(Heading, Colour) ->
     _pipe@3 = gleam_community@ansi:italic(_pipe@2),
     gleam_community@ansi:hex(_pipe@3, gleam_community@colour:to_rgb_hex(Colour)).
 
--file("src\\glint\\internal\\help.gleam", 131).
+-file("src/glint/internal/help.gleam", 131).
 ?DOC(false).
 -spec args_count_to_usage_string(args_count()) -> binary().
 args_count_to_usage_string(Count) ->
@@ -71,7 +71,7 @@ args_count_to_usage_string(Count) ->
                 " or more arguments ]"/utf8>>
     end.
 
--file("src\\glint\\internal\\help.gleam", 218).
+-file("src/glint/internal/help.gleam", 218).
 ?DOC(false).
 -spec flag_help_to_string(flag(), config()) -> binary().
 flag_help_to_string(Help, Config) ->
@@ -87,7 +87,7 @@ flag_help_to_string(Help, Config) ->
                     ">"/utf8>>
         end)/binary>>.
 
--file("src\\glint\\internal\\help.gleam", 111).
+-file("src/glint/internal/help.gleam", 111).
 ?DOC(false).
 -spec flags_help_to_usage_strings(list(flag()), config()) -> list(binary()).
 flags_help_to_usage_strings(Help, Config) ->
@@ -98,7 +98,7 @@ flags_help_to_usage_strings(Help, Config) ->
     ),
     gleam@list:sort(_pipe@1, fun gleam@string:compare/2).
 
--file("src\\glint\\internal\\help.gleam", 119).
+-file("src/glint/internal/help.gleam", 119).
 ?DOC(false).
 -spec flags_help_to_usage_string(config(), list(flag())) -> binary().
 flags_help_to_usage_string(Config, Help) ->
@@ -115,7 +115,7 @@ flags_help_to_usage_string(Config, Help) ->
         end
     ).
 
--file("src\\glint\\internal\\help.gleam", 285).
+-file("src/glint/internal/help.gleam", 285).
 ?DOC(false).
 -spec format_content(binary(), binary(), integer(), config()) -> {binary(),
     boolean()}.
@@ -157,7 +157,7 @@ format_content(Left, Right, Left_length, Config) ->
             Right_formatted/binary>>,
         Wrapped}.
 
--file("src\\glint\\internal\\help.gleam", 258).
+-file("src/glint/internal/help.gleam", 258).
 ?DOC(false).
 -spec to_spaced_indented_string(
     list(HOU),
@@ -188,7 +188,7 @@ to_spaced_indented_string(Data, F, Left_length, Config) ->
     _pipe@1 = gleam@list:sort(_pipe, fun gleam@string:compare/2),
     gleam@string:join(_pipe@1, Joiner).
 
--file("src\\glint\\internal\\help.gleam", 191).
+-file("src/glint/internal/help.gleam", 191).
 ?DOC(false).
 -spec flags_help_to_string(list(flag()), config()) -> binary().
 flags_help_to_string(Help, Config) ->
@@ -230,7 +230,7 @@ flags_help_to_string(Help, Config) ->
         end
     ).
 
--file("src\\glint\\internal\\help.gleam", 231).
+-file("src/glint/internal/help.gleam", 231).
 ?DOC(false).
 -spec subcommands_help_to_string(list(metadata()), config()) -> binary().
 subcommands_help_to_string(Help, Config) ->
@@ -266,7 +266,7 @@ subcommands_help_to_string(Help, Config) ->
         end
     ).
 
--file("src\\glint\\internal\\help.gleam", 142).
+-file("src/glint/internal/help.gleam", 142).
 ?DOC(false).
 -spec command_help_to_usage_string(command(), config()) -> binary().
 command_help_to_usage_string(Help, Config) ->
@@ -341,7 +341,7 @@ command_help_to_usage_string(Help, Config) ->
                 erlang:element(8, Config)
             ))/binary>>/binary, Content/binary>>.
 
--file("src\\glint\\internal\\help.gleam", 84).
+-file("src/glint/internal/help.gleam", 84).
 ?DOC(false).
 -spec command_help_to_string(command(), config()) -> binary().
 command_help_to_string(Help, Config) ->

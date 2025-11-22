@@ -270,7 +270,26 @@ fn parse_statement(
 fn parse_expression(
   stream: TokenStream,
 ) -> Result(#(Expression, TokenStream), ParseError) {
-  parse_integer(stream)
+  // Minimal change: allow unary prefix before integer constant
+  case stream.tokens {
+    [tokens.Minus, ..] -> {
+      use #(_, s2) <- result.try(take_token(stream))
+      use #(expr, s3) <- result.try(parse_integer(s2))
+      case expr {
+        ast.Constant(i) -> Ok(#(ast.Unary(ast.Negate, ast.Constant(i)), s3))
+        _ -> Ok(#(expr, s3))
+      }
+    }
+    [tokens.Tilde, ..] -> {
+      use #(_, s2) <- result.try(take_token(stream))
+      use #(expr, s3) <- result.try(parse_integer(s2))
+      case expr {
+        ast.Constant(i) -> Ok(#(ast.Unary(ast.Complement, ast.Constant(i)), s3))
+        _ -> Ok(#(expr, s3))
+      }
+    }
+    _ -> parse_integer(stream)
+  }
 }
 
 /// Parse integer constant expression - literal numeric values

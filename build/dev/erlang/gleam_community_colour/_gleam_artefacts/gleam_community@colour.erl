@@ -1,6 +1,6 @@
 -module(gleam_community@colour).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam_community\\colour.gleam").
+-define(FILEPATH, "src/gleam_community/colour.gleam").
 -export([from_rgb255/3, from_rgb/3, from_rgba/4, from_hsla/4, from_hsl/3, from_rgb_hex/1, from_rgb_hex_string/1, from_rgba_hex/1, from_rgba_hex_string/1, to_rgba/1, to_hsla/1, to_css_rgba_string/1, to_rgba_hex/1, to_rgba_hex_string/1, to_rgb_hex/1, to_rgb_hex_string/1, encode/1, decoder/0]).
 -export_type([colour/0]).
 
@@ -119,7 +119,7 @@
 -opaque colour() :: {rgba, float(), float(), float(), float()} |
     {hsla, float(), float(), float(), float()}.
 
--file("src\\gleam_community\\colour.gleam", 155).
+-file("src/gleam_community/colour.gleam", 155).
 -spec valid_colour_value(float()) -> {ok, float()} | {error, nil}.
 valid_colour_value(C) ->
     case (C > 1.0) orelse (C < +0.0) of
@@ -130,7 +130,7 @@ valid_colour_value(C) ->
             {ok, C}
     end.
 
--file("src\\gleam_community\\colour.gleam", 162).
+-file("src/gleam_community/colour.gleam", 162).
 -spec hue_to_rgb(float(), float(), float()) -> float().
 hue_to_rgb(Hue, M1, M2) ->
     H = case Hue of
@@ -160,7 +160,7 @@ hue_to_rgb(Hue, M1, M2) ->
             M1
     end.
 
--file("src\\gleam_community\\colour.gleam", 181).
+-file("src/gleam_community/colour.gleam", 181).
 -spec hex_string_to_int(binary()) -> {ok, integer()} | {error, nil}.
 hex_string_to_int(Hex_string) ->
     Hex = case Hex_string of
@@ -220,7 +220,7 @@ hex_string_to_int(Hex_string) ->
             end end
     ).
 
--file("src\\gleam_community\\colour.gleam", 212).
+-file("src/gleam_community/colour.gleam", 212).
 -spec hsla_to_rgba(float(), float(), float(), float()) -> {float(),
     float(),
     float(),
@@ -239,7 +239,7 @@ hsla_to_rgba(H, S, L, A) ->
     B = hue_to_rgb(H - (1.0 / 3.0), M1, M2),
     {R, G, B, A}.
 
--file("src\\gleam_community\\colour.gleam", 232).
+-file("src/gleam_community/colour.gleam", 232).
 -spec rgba_to_hsla(float(), float(), float(), float()) -> {float(),
     float(),
     float(),
@@ -297,7 +297,7 @@ rgba_to_hsla(R, G, B, A) ->
     end,
     {H3, S, L, A}.
 
--file("src\\gleam_community\\colour.gleam", 300).
+-file("src/gleam_community/colour.gleam", 300).
 ?DOC(
     " Returns a `Result(Colour)` created from the given 8 bit RGB values.\n"
     "\n"
@@ -358,7 +358,7 @@ from_rgb255(Red, Green, Blue) ->
         end
     ).
 
--file("src\\gleam_community\\colour.gleam", 348).
+-file("src/gleam_community/colour.gleam", 348).
 ?DOC(
     " Returns `Result(Colour)` created from the given RGB values.\n"
     "\n"
@@ -400,7 +400,7 @@ from_rgb(Red, Green, Blue) ->
         end
     ).
 
--file("src\\gleam_community\\colour.gleam", 383).
+-file("src/gleam_community/colour.gleam", 383).
 ?DOC(
     " Returns `Result(Colour)` created from the given RGBA values.\n"
     "\n"
@@ -448,7 +448,7 @@ from_rgba(Red, Green, Blue, Alpha) ->
         end
     ).
 
--file("src\\gleam_community\\colour.gleam", 420).
+-file("src/gleam_community/colour.gleam", 420).
 ?DOC(
     " Returns `Result(Colour)` created from the given HSLA values.\n"
     "\n"
@@ -496,7 +496,7 @@ from_hsla(Hue, Saturation, Lightness, Alpha) ->
         end
     ).
 
--file("src\\gleam_community\\colour.gleam", 457).
+-file("src/gleam_community/colour.gleam", 457).
 ?DOC(
     " Returns `Result(Colour)` created from the given HSL values.\n"
     "\n"
@@ -525,7 +525,7 @@ from_hsla(Hue, Saturation, Lightness, Alpha) ->
 from_hsl(Hue, Saturation, Lightness) ->
     from_hsla(Hue, Saturation, Lightness, 1.0).
 
--file("src\\gleam_community\\colour.gleam", 488).
+-file("src/gleam_community/colour.gleam", 488).
 ?DOC(
     " Returns a `Result(Colour)` created from the given hex `Int`.\n"
     "\n"
@@ -569,7 +569,7 @@ from_rgb_hex(Hex) ->
             from_rgb255(R, G, B)
     end.
 
--file("src\\gleam_community\\colour.gleam", 527).
+-file("src/gleam_community/colour.gleam", 527).
 ?DOC(
     " Returns a `Result(Colour)` created from the given RGB hex `String`.\n"
     "\n"
@@ -601,7 +601,7 @@ from_rgb_hex_string(Hex_string) ->
         fun(Hex_int) -> from_rgb_hex(Hex_int) end
     ).
 
--file("src\\gleam_community\\colour.gleam", 585).
+-file("src/gleam_community/colour.gleam", 585).
 ?DOC(
     " Returns a `Result(Colour)` created from the given hex `Int`.\n"
     "\n"
@@ -648,10 +648,10 @@ from_rgba_hex(Hex) ->
                                 function => <<"from_rgba_hex"/utf8>>,
                                 line => 590,
                                 value => _assert_fail,
-                                start => 17700,
-                                'end' => 17853,
-                                pattern_start => 17711,
-                                pattern_end => 17716})
+                                start => 17111,
+                                'end' => 17260,
+                                pattern_start => 17122,
+                                pattern_end => 17127})
             end,
             G@1 = case begin
                 _pipe@3 = erlang:'bsr'(Hex, 16),
@@ -668,10 +668,10 @@ from_rgba_hex(Hex) ->
                                 function => <<"from_rgba_hex"/utf8>>,
                                 line => 596,
                                 value => _assert_fail@1,
-                                start => 17927,
-                                'end' => 18080,
-                                pattern_start => 17938,
-                                pattern_end => 17943})
+                                start => 17332,
+                                'end' => 17481,
+                                pattern_start => 17343,
+                                pattern_end => 17348})
             end,
             B@1 = case begin
                 _pipe@6 = erlang:'bsr'(Hex, 8),
@@ -688,10 +688,10 @@ from_rgba_hex(Hex) ->
                                 function => <<"from_rgba_hex"/utf8>>,
                                 line => 602,
                                 value => _assert_fail@2,
-                                start => 18154,
-                                'end' => 18306,
-                                pattern_start => 18165,
-                                pattern_end => 18170})
+                                start => 17553,
+                                'end' => 17701,
+                                pattern_start => 17564,
+                                pattern_end => 17569})
             end,
             A@1 = case begin
                 _pipe@9 = erlang:'band'(Hex, 16#ff),
@@ -707,15 +707,15 @@ from_rgba_hex(Hex) ->
                                 function => <<"from_rgba_hex"/utf8>>,
                                 line => 608,
                                 value => _assert_fail@3,
-                                start => 18380,
-                                'end' => 18493,
-                                pattern_start => 18391,
-                                pattern_end => 18396})
+                                start => 17773,
+                                'end' => 17883,
+                                pattern_start => 17784,
+                                pattern_end => 17789})
             end,
             from_rgba(R@1, G@1, B@1, A@1)
     end.
 
--file("src\\gleam_community\\colour.gleam", 556).
+-file("src/gleam_community/colour.gleam", 556).
 ?DOC(
     " Returns a `Result(Colour)` created from the given RGBA hex `String`.\n"
     "\n"
@@ -747,7 +747,7 @@ from_rgba_hex_string(Hex_string) ->
         fun(Hex_int) -> from_rgba_hex(Hex_int) end
     ).
 
--file("src\\gleam_community\\colour.gleam", 642).
+-file("src/gleam_community/colour.gleam", 642).
 ?DOC(
     " Returns `#(Float, Float, Float, Float)` representing the given `Colour`'s\n"
     " R, G, B, and A values respectively.\n"
@@ -782,7 +782,7 @@ to_rgba(Colour) ->
             hsla_to_rgba(H, S, L, A@1)
     end.
 
--file("src\\gleam_community\\colour.gleam", 672).
+-file("src/gleam_community/colour.gleam", 672).
 ?DOC(
     " Returns `#(Float, Float, Float, Float)` representing the given `Colour`'s\n"
     " H, S, L, and A values respectively.\n"
@@ -817,7 +817,7 @@ to_hsla(Colour) ->
             rgba_to_hsla(R, G, B, A@1)
     end.
 
--file("src\\gleam_community\\colour.gleam", 701).
+-file("src/gleam_community/colour.gleam", 701).
 ?DOC(
     " Returns an rgba formatted CSS `String` created from the given `Colour`.\n"
     "\n"
@@ -861,10 +861,10 @@ to_css_rgba_string(Colour) ->
                             function => <<"to_css_rgba_string"/utf8>>,
                             line => 706,
                             value => _assert_fail,
-                            start => 21215,
-                            'end' => 21356,
-                            pattern_start => 21226,
-                            pattern_end => 21231})
+                            start => 20510,
+                            'end' => 20646,
+                            pattern_start => 20521,
+                            pattern_end => 20526})
         end,
         P@1
     end,
@@ -885,10 +885,10 @@ to_css_rgba_string(Colour) ->
                             function => <<"to_css_rgba_string"/utf8>>,
                             line => 718,
                             value => _assert_fail@1,
-                            start => 21485,
-                            'end' => 21625,
-                            pattern_start => 21496,
-                            pattern_end => 21501})
+                            start => 20768,
+                            'end' => 20903,
+                            pattern_start => 20779,
+                            pattern_end => 20784})
         end,
         R@2
     end,
@@ -902,7 +902,7 @@ to_css_rgba_string(Colour) ->
         <<""/utf8>>
     ).
 
--file("src\\gleam_community\\colour.gleam", 829).
+-file("src/gleam_community/colour.gleam", 829).
 ?DOC(
     " Returns an hex `Int` created from the given `Colour`.\n"
     "\n"
@@ -950,7 +950,7 @@ to_rgba_hex(Colour) ->
     end,
     ((Red + Green) + Blue) + Alpha.
 
--file("src\\gleam_community\\colour.gleam", 763).
+-file("src/gleam_community/colour.gleam", 763).
 ?DOC(
     " Returns an rgba hex formatted `String` created from the given `Colour`.\n"
     "\n"
@@ -989,7 +989,7 @@ to_rgba_hex_string(Colour) ->
                 Hex_string/binary>>
     end.
 
--file("src\\gleam_community\\colour.gleam", 876).
+-file("src/gleam_community/colour.gleam", 876).
 ?DOC(
     " Returns a rgb hex `Int` created from the given `Colour`.\n"
     "\n"
@@ -1032,7 +1032,7 @@ to_rgb_hex(Colour) ->
     end,
     (Red + Green) + Blue.
 
--file("src\\gleam_community\\colour.gleam", 796).
+-file("src/gleam_community/colour.gleam", 796).
 ?DOC(
     " Returns an rgb hex formatted `String` created from the given `Colour`.\n"
     "\n"
@@ -1071,7 +1071,7 @@ to_rgb_hex_string(Colour) ->
                 Hex_string/binary>>
     end.
 
--file("src\\gleam_community\\colour.gleam", 918).
+-file("src/gleam_community/colour.gleam", 918).
 -spec encode_rgba(float(), float(), float(), float()) -> gleam@json:json().
 encode_rgba(R, G, B, A) ->
     gleam@json:object(
@@ -1081,7 +1081,7 @@ encode_rgba(R, G, B, A) ->
             {<<"a"/utf8>>, gleam@json:float(A)}]
     ).
 
--file("src\\gleam_community\\colour.gleam", 927).
+-file("src/gleam_community/colour.gleam", 927).
 -spec encode_hsla(float(), float(), float(), float()) -> gleam@json:json().
 encode_hsla(H, S, L, A) ->
     gleam@json:object(
@@ -1091,7 +1091,7 @@ encode_hsla(H, S, L, A) ->
             {<<"a"/utf8>>, gleam@json:float(A)}]
     ).
 
--file("src\\gleam_community\\colour.gleam", 911).
+-file("src/gleam_community/colour.gleam", 911).
 ?DOC(
     " Encodes a `Colour` value as a Gleam [`Json`](https://hexdocs.pm/gleam_json/gleam/json.html#Json)\n"
     " value. You'll need this if you want to send a `Colour` value over the network\n"
@@ -1116,7 +1116,7 @@ encode(Colour) ->
             encode_hsla(H, S, L, A@1)
     end.
 
--file("src\\gleam_community\\colour.gleam", 952).
+-file("src/gleam_community/colour.gleam", 952).
 -spec rgba_decoder() -> gleam@dynamic@decode:decoder(colour()).
 rgba_decoder() ->
     gleam@dynamic@decode:field(
@@ -1148,7 +1148,7 @@ rgba_decoder() ->
         end
     ).
 
--file("src\\gleam_community\\colour.gleam", 961).
+-file("src/gleam_community/colour.gleam", 961).
 -spec hsla_decoder() -> gleam@dynamic@decode:decoder(colour()).
 hsla_decoder() ->
     gleam@dynamic@decode:field(
@@ -1180,7 +1180,7 @@ hsla_decoder() ->
         end
     ).
 
--file("src\\gleam_community\\colour.gleam", 948).
+-file("src/gleam_community/colour.gleam", 948).
 ?DOC(
     " Attempt to decode some [`Dynamic`](https://hexdocs.pm/gleam_stdlib/gleam/dynamic.html#Dynamic)\n"
     " value into a `Colour`. Most often you'll use this to decode some JSON.\n"

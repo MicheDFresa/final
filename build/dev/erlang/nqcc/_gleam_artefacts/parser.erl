@@ -1,6 +1,6 @@
 -module(parser).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\parser.gleam").
+-define(FILEPATH, "src/parser.gleam").
 -export([parse/1]).
 -export_type([parse_error/0, token_stream/0]).
 
@@ -16,7 +16,7 @@
 
 -type token_stream() :: {token_stream, list(tokens:token()), integer()}.
 
--file("src\\parser.gleam", 468).
+-file("src/parser.gleam", 487).
 ?DOC(
     " Consume single token from stream and advance position\n"
     "\n"
@@ -67,7 +67,7 @@ take_token(Stream) ->
             {ok, {Head, {token_stream, Tail, erlang:element(3, Stream) + 1}}}
     end.
 
--file("src\\parser.gleam", 308).
+-file("src/parser.gleam", 327).
 ?DOC(
     " Parse integer constant expression - literal numeric values\n"
     "\n"
@@ -119,7 +119,7 @@ parse_integer(Stream) ->
             {error, E}
     end.
 
--file("src\\parser.gleam", 270).
+-file("src/parser.gleam", 270).
 ?DOC(
     " Parse expression - value-producing language constructs\n"
     "\n"
@@ -157,9 +157,56 @@ parse_integer(Stream) ->
         {ast:expression(), token_stream()}} |
     {error, parse_error()}.
 parse_expression(Stream) ->
-    parse_integer(Stream).
+    case erlang:element(2, Stream) of
+        [minus | _] ->
+            gleam@result:'try'(
+                take_token(Stream),
+                fun(_use0) ->
+                    {_, S2} = _use0,
+                    gleam@result:'try'(
+                        parse_integer(S2),
+                        fun(_use0@1) ->
+                            {Expr, S3} = _use0@1,
+                            case Expr of
+                                {constant, I} ->
+                                    {ok, {{unary, negate, {constant, I}}, S3}};
 
--file("src\\parser.gleam", 359).
+                                _ ->
+                                    {ok, {Expr, S3}}
+                            end
+                        end
+                    )
+                end
+            );
+
+        [tilde | _] ->
+            gleam@result:'try'(
+                take_token(Stream),
+                fun(_use0@2) ->
+                    {_, S2@1} = _use0@2,
+                    gleam@result:'try'(
+                        parse_integer(S2@1),
+                        fun(_use0@3) ->
+                            {Expr@1, S3@1} = _use0@3,
+                            case Expr@1 of
+                                {constant, I@1} ->
+                                    {ok,
+                                        {{unary, complement, {constant, I@1}},
+                                            S3@1}};
+
+                                _ ->
+                                    {ok, {Expr@1, S3@1}}
+                            end
+                        end
+                    )
+                end
+            );
+
+        _ ->
+            parse_integer(Stream)
+    end.
+
+-file("src/parser.gleam", 378).
 ?DOC(
     " Parse identifier token - variable and function names\n"
     "\n"
@@ -217,7 +264,7 @@ parse_identifier(Stream) ->
             {error, E}
     end.
 
--file("src\\parser.gleam", 410).
+-file("src/parser.gleam", 429).
 ?DOC(
     " Consume specific expected token from stream with validation\n"
     "\n"
@@ -281,7 +328,7 @@ expect_token(Stream, Expected) ->
             {error, E}
     end.
 
--file("src\\parser.gleam", 229).
+-file("src/parser.gleam", 229).
 ?DOC(
     " Parse statement - action-performing language constructs\n"
     "\n"
@@ -344,7 +391,7 @@ parse_statement(Stream) ->
         end
     ).
 
--file("src\\parser.gleam", 177).
+-file("src/parser.gleam", 177).
 ?DOC(
     " Parse function definition - complete function declaration and body\n"
     "\n"
@@ -449,7 +496,7 @@ parse_function_definition(Stream) ->
         end
     ).
 
--file("src\\parser.gleam", 131).
+-file("src/parser.gleam", 131).
 ?DOC(
     " Parse complete program structure - top-level grammar rule\n"
     "\n"
@@ -500,7 +547,7 @@ parse_program(Stream) ->
             {error, E}
     end.
 
--file("src\\parser.gleam", 97).
+-file("src/parser.gleam", 97).
 ?DOC(
     " Main parser entry point - converts token sequence to Abstract Syntax Tree\n"
     "\n"

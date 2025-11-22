@@ -1,6 +1,6 @@
 -module(gleam@bool).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\bool.gleam").
+-define(FILEPATH, "src/gleam/bool.gleam").
 -export(['and'/2, 'or'/2, negate/1, nor/2, nand/2, exclusive_or/2, exclusive_nor/2, to_string/1, guard/3, lazy_guard/3]).
 
 -if(?OTP_RELEASE >= 27).
@@ -21,7 +21,7 @@
     " type that can be either `Student` or `Teacher`.\n"
 ).
 
--file("src\\gleam\\bool.gleam", 31).
+-file("src/gleam/bool.gleam", 31).
 ?DOC(
     " Returns the and of two bools, but it evaluates both arguments.\n"
     "\n"
@@ -49,7 +49,7 @@
 'and'(A, B) ->
     A andalso B.
 
--file("src\\gleam\\bool.gleam", 57).
+-file("src/gleam/bool.gleam", 57).
 ?DOC(
     " Returns the or of two bools, but it evaluates both arguments.\n"
     "\n"
@@ -77,7 +77,7 @@
 'or'(A, B) ->
     A orelse B.
 
--file("src\\gleam\\bool.gleam", 77).
+-file("src/gleam/bool.gleam", 77).
 ?DOC(
     " Returns the opposite bool value.\n"
     "\n"
@@ -99,7 +99,7 @@
 negate(Bool) ->
     not Bool.
 
--file("src\\gleam\\bool.gleam", 105).
+-file("src/gleam/bool.gleam", 105).
 ?DOC(
     " Returns the nor of two bools.\n"
     "\n"
@@ -129,7 +129,7 @@ negate(Bool) ->
 nor(A, B) ->
     not (A orelse B).
 
--file("src\\gleam\\bool.gleam", 133).
+-file("src/gleam/bool.gleam", 133).
 ?DOC(
     " Returns the nand of two bools.\n"
     "\n"
@@ -159,7 +159,7 @@ nor(A, B) ->
 nand(A, B) ->
     not (A andalso B).
 
--file("src\\gleam\\bool.gleam", 161).
+-file("src/gleam/bool.gleam", 161).
 ?DOC(
     " Returns the exclusive or of two bools.\n"
     "\n"
@@ -189,7 +189,7 @@ nand(A, B) ->
 exclusive_or(A, B) ->
     A /= B.
 
--file("src\\gleam\\bool.gleam", 189).
+-file("src/gleam/bool.gleam", 189).
 ?DOC(
     " Returns the exclusive nor of two bools.\n"
     "\n"
@@ -219,7 +219,7 @@ exclusive_or(A, B) ->
 exclusive_nor(A, B) ->
     A =:= B.
 
--file("src\\gleam\\bool.gleam", 207).
+-file("src/gleam/bool.gleam", 207).
 ?DOC(
     " Returns a string representation of the given bool.\n"
     "\n"
@@ -245,7 +245,7 @@ to_string(Bool) ->
             <<"True"/utf8>>
     end.
 
--file("src\\gleam\\bool.gleam", 266).
+-file("src/gleam/bool.gleam", 266).
 ?DOC(
     " Run a callback function if the given bool is `False`, otherwise return a\n"
     " default value.\n"
@@ -309,7 +309,7 @@ guard(Requirement, Consequence, Alternative) ->
             Alternative()
     end.
 
--file("src\\gleam\\bool.gleam", 307).
+-file("src/gleam/bool.gleam", 307).
 ?DOC(
     " Runs a callback function if the given bool is `True`, otherwise runs an\n"
     " alternative callback function.\n"

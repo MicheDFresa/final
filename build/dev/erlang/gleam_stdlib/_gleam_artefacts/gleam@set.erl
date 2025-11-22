@@ -1,6 +1,6 @@
 -module(gleam@set).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\set.gleam").
+-define(FILEPATH, "src/gleam/set.gleam").
 -export([new/0, size/1, is_empty/1, contains/2, delete/2, to_list/1, fold/3, filter/2, drop/2, take/2, intersection/2, difference/2, is_subset/2, is_disjoint/2, each/2, insert/2, from_list/1, map/2, union/2, symmetric_difference/2]).
 -export_type([set/1]).
 
@@ -14,13 +14,13 @@
 
 -opaque set(CYY) :: {set, gleam@dict:dict(CYY, list(nil))}.
 
--file("src\\gleam\\set.gleam", 32).
+-file("src/gleam/set.gleam", 32).
 ?DOC(" Creates a new empty set.\n").
 -spec new() -> set(any()).
 new() ->
     {set, maps:new()}.
 
--file("src\\gleam\\set.gleam", 50).
+-file("src/gleam/set.gleam", 50).
 ?DOC(
     " Gets the number of members in a set.\n"
     "\n"
@@ -40,7 +40,7 @@ new() ->
 size(Set) ->
     maps:size(erlang:element(2, Set)).
 
--file("src\\gleam\\set.gleam", 68).
+-file("src/gleam/set.gleam", 68).
 ?DOC(
     " Determines whether or not the set is empty.\n"
     "\n"
@@ -60,7 +60,7 @@ size(Set) ->
 is_empty(Set) ->
     Set =:= new().
 
--file("src\\gleam\\set.gleam", 110).
+-file("src/gleam/set.gleam", 110).
 ?DOC(
     " Checks whether a set contains a given member.\n"
     "\n"
@@ -88,7 +88,7 @@ contains(Set, Member) ->
     _pipe@1 = gleam_stdlib:map_get(_pipe, Member),
     gleam@result:is_ok(_pipe@1).
 
--file("src\\gleam\\set.gleam", 131).
+-file("src/gleam/set.gleam", 131).
 ?DOC(
     " Removes a member from a set. If the set does not contain the member then\n"
     " the set is returned unchanged.\n"
@@ -109,7 +109,7 @@ contains(Set, Member) ->
 delete(Set, Member) ->
     {set, gleam@dict:delete(erlang:element(2, Set), Member)}.
 
--file("src\\gleam\\set.gleam", 149).
+-file("src/gleam/set.gleam", 149).
 ?DOC(
     " Converts the set into a list of the contained members.\n"
     "\n"
@@ -129,7 +129,7 @@ delete(Set, Member) ->
 to_list(Set) ->
     maps:keys(erlang:element(2, Set)).
 
--file("src\\gleam\\set.gleam", 190).
+-file("src/gleam/set.gleam", 190).
 ?DOC(
     " Combines all entries into a single value by calling a given function on each\n"
     " one.\n"
@@ -154,7 +154,7 @@ fold(Set, Initial, Reducer) ->
         fun(A, K, _) -> Reducer(A, K) end
     ).
 
--file("src\\gleam\\set.gleam", 214).
+-file("src/gleam/set.gleam", 214).
 ?DOC(
     " Creates a new set from an existing set, minus any members that a given\n"
     " function returns `False` for.\n"
@@ -177,7 +177,7 @@ filter(Set, Predicate) ->
     {set,
         gleam@dict:filter(erlang:element(2, Set), fun(M, _) -> Predicate(M) end)}.
 
--file("src\\gleam\\set.gleam", 249).
+-file("src/gleam/set.gleam", 249).
 ?DOC(
     " Creates a new set from a given set with all the same entries except any\n"
     " entry found on the given list.\n"
@@ -195,7 +195,7 @@ filter(Set, Predicate) ->
 drop(Set, Disallowed) ->
     gleam@list:fold(Disallowed, Set, fun delete/2).
 
--file("src\\gleam\\set.gleam", 267).
+-file("src/gleam/set.gleam", 267).
 ?DOC(
     " Creates a new set from a given set, only including any members which are in\n"
     " a given list.\n"
@@ -215,7 +215,7 @@ drop(Set, Disallowed) ->
 take(Set, Desired) ->
     {set, gleam@dict:take(erlang:element(2, Set), Desired)}.
 
--file("src\\gleam\\set.gleam", 287).
+-file("src/gleam/set.gleam", 287).
 -spec order(set(DAQ), set(DAQ)) -> {set(DAQ), set(DAQ)}.
 order(First, Second) ->
     case maps:size(erlang:element(2, First)) > maps:size(
@@ -228,7 +228,7 @@ order(First, Second) ->
             {Second, First}
     end.
 
--file("src\\gleam\\set.gleam", 305).
+-file("src/gleam/set.gleam", 305).
 ?DOC(
     " Creates a new set that contains members that are present in both given sets.\n"
     "\n"
@@ -246,7 +246,7 @@ intersection(First, Second) ->
     {Larger, Smaller} = order(First, Second),
     take(Larger, to_list(Smaller)).
 
--file("src\\gleam\\set.gleam", 323).
+-file("src/gleam/set.gleam", 323).
 ?DOC(
     " Creates a new set that contains members that are present in the first set\n"
     " but not the second.\n"
@@ -262,7 +262,7 @@ intersection(First, Second) ->
 difference(First, Second) ->
     drop(First, to_list(Second)).
 
--file("src\\gleam\\set.gleam", 344).
+-file("src/gleam/set.gleam", 344).
 ?DOC(
     " Determines if a set is fully contained by another.\n"
     "\n"
@@ -282,7 +282,7 @@ difference(First, Second) ->
 is_subset(First, Second) ->
     intersection(First, Second) =:= First.
 
--file("src\\gleam\\set.gleam", 362).
+-file("src/gleam/set.gleam", 362).
 ?DOC(
     " Determines if two sets contain no common members\n"
     "\n"
@@ -302,7 +302,7 @@ is_subset(First, Second) ->
 is_disjoint(First, Second) ->
     intersection(First, Second) =:= new().
 
--file("src\\gleam\\set.gleam", 402).
+-file("src/gleam/set.gleam", 402).
 ?DOC(
     " Calls a function for each member in a set, discarding the return\n"
     " value.\n"
@@ -333,7 +333,7 @@ each(Set, Fun) ->
         end
     ).
 
--file("src\\gleam\\set.gleam", 86).
+-file("src/gleam/set.gleam", 86).
 ?DOC(
     " Inserts an member into the set.\n"
     "\n"
@@ -353,7 +353,7 @@ each(Set, Fun) ->
 insert(Set, Member) ->
     {set, gleam@dict:insert(erlang:element(2, Set), Member, [])}.
 
--file("src\\gleam\\set.gleam", 167).
+-file("src/gleam/set.gleam", 167).
 ?DOC(
     " Creates a new set of the members in a given list.\n"
     "\n"
@@ -378,7 +378,7 @@ from_list(Members) ->
     ),
     {set, Dict}.
 
--file("src\\gleam\\set.gleam", 232).
+-file("src/gleam/set.gleam", 232).
 ?DOC(
     " Creates a new set from a given set with the result of applying the given\n"
     " function to each member.\n"
@@ -396,7 +396,7 @@ from_list(Members) ->
 map(Set, Fun) ->
     fold(Set, new(), fun(Acc, Member) -> insert(Acc, Fun(Member)) end).
 
--file("src\\gleam\\set.gleam", 282).
+-file("src/gleam/set.gleam", 282).
 ?DOC(
     " Creates a new set that contains all members of both given sets.\n"
     "\n"
@@ -414,7 +414,7 @@ union(First, Second) ->
     {Larger, Smaller} = order(First, Second),
     fold(Smaller, Larger, fun insert/2).
 
--file("src\\gleam\\set.gleam", 374).
+-file("src/gleam/set.gleam", 374).
 ?DOC(
     " Creates a new set that contains members that are present in either set, but\n"
     " not both.\n"

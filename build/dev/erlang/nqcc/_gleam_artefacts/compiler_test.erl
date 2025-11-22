@@ -1,9 +1,9 @@
 -module(compiler_test).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "test\\compiler_test.gleam").
+-define(FILEPATH, "test/compiler_test.gleam").
 -export([compile_lex_stage_valid_source_test/0, compile_parse_stage_valid_source_test/0, compile_codegen_stage_valid_source_test/0, compile_assembly_stage_valid_source_test/0, compile_executable_stage_valid_source_test/0, compile_macos_platform_test/0, compile_file_not_found_error_test/0, compile_lex_error_invalid_character_test/0, compile_parse_error_invalid_syntax_test/0, compile_parse_error_missing_semicolon_test/0, compile_empty_file_test/0, compile_whitespace_only_test/0, compile_different_function_names_test/0, compile_multiple_stages_same_file_test/0]).
 
--file("test\\compiler_test.gleam", 7).
+-file("test/compiler_test.gleam", 7).
 -spec compile_lex_stage_valid_source_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_lex_stage_valid_source_test() ->
@@ -14,7 +14,7 @@ compile_lex_stage_valid_source_test() ->
     gleeunit@should:be_ok(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 21).
+-file("test/compiler_test.gleam", 21).
 -spec compile_parse_stage_valid_source_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_parse_stage_valid_source_test() ->
@@ -25,7 +25,7 @@ compile_parse_stage_valid_source_test() ->
     gleeunit@should:be_ok(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 35).
+-file("test/compiler_test.gleam", 35).
 -spec compile_codegen_stage_valid_source_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_codegen_stage_valid_source_test() ->
@@ -36,7 +36,7 @@ compile_codegen_stage_valid_source_test() ->
     gleeunit@should:be_ok(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 49).
+-file("test/compiler_test.gleam", 49).
 -spec compile_assembly_stage_valid_source_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_assembly_stage_valid_source_test() ->
@@ -51,7 +51,7 @@ compile_assembly_stage_valid_source_test() ->
     _ = simplifile_erl:delete(Test_file),
     _ = simplifile_erl:delete(Asm_file).
 
--file("test\\compiler_test.gleam", 69).
+-file("test/compiler_test.gleam", 69).
 -spec compile_executable_stage_valid_source_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_executable_stage_valid_source_test() ->
@@ -66,7 +66,7 @@ compile_executable_stage_valid_source_test() ->
     _ = simplifile_erl:delete(Test_file),
     _ = simplifile_erl:delete(Asm_file).
 
--file("test\\compiler_test.gleam", 89).
+-file("test/compiler_test.gleam", 89).
 -spec compile_macos_platform_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_macos_platform_test() ->
@@ -81,14 +81,14 @@ compile_macos_platform_test() ->
     _ = simplifile_erl:delete(Test_file),
     _ = simplifile_erl:delete(Asm_file).
 
--file("test\\compiler_test.gleam", 109).
+-file("test/compiler_test.gleam", 109).
 -spec compile_file_not_found_error_test() -> compiler:compile_error().
 compile_file_not_found_error_test() ->
     Nonexistent_file = <<"does_not_exist.c"/utf8>>,
     _pipe = compiler:compile(lex, Nonexistent_file, linux),
     gleeunit@should:be_error(_pipe).
 
--file("test\\compiler_test.gleam", 116).
+-file("test/compiler_test.gleam", 116).
 -spec compile_lex_error_invalid_character_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_lex_error_invalid_character_test() ->
@@ -99,7 +99,7 @@ compile_lex_error_invalid_character_test() ->
     gleeunit@should:be_error(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 130).
+-file("test/compiler_test.gleam", 130).
 -spec compile_parse_error_invalid_syntax_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_parse_error_invalid_syntax_test() ->
@@ -110,7 +110,7 @@ compile_parse_error_invalid_syntax_test() ->
     gleeunit@should:be_error(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 144).
+-file("test/compiler_test.gleam", 144).
 -spec compile_parse_error_missing_semicolon_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_parse_error_missing_semicolon_test() ->
@@ -121,7 +121,7 @@ compile_parse_error_missing_semicolon_test() ->
     gleeunit@should:be_error(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 158).
+-file("test/compiler_test.gleam", 158).
 -spec compile_empty_file_test() -> {ok, nil} | {error, simplifile:file_error()}.
 compile_empty_file_test() ->
     Test_file = <<"test_empty.c"/utf8>>,
@@ -131,7 +131,7 @@ compile_empty_file_test() ->
     gleeunit@should:be_ok(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 172).
+-file("test/compiler_test.gleam", 172).
 -spec compile_whitespace_only_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_whitespace_only_test() ->
@@ -142,7 +142,7 @@ compile_whitespace_only_test() ->
     gleeunit@should:be_ok(_pipe),
     _ = simplifile_erl:delete(Test_file).
 
--file("test\\compiler_test.gleam", 186).
+-file("test/compiler_test.gleam", 186).
 -spec compile_different_function_names_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_different_function_names_test() ->
@@ -166,7 +166,7 @@ compile_different_function_names_test() ->
     _ = simplifile_erl:delete(Test_file),
     _ = simplifile_erl:delete(Asm_file).
 
--file("test\\compiler_test.gleam", 211).
+-file("test/compiler_test.gleam", 211).
 -spec compile_multiple_stages_same_file_test() -> {ok, nil} |
     {error, simplifile:file_error()}.
 compile_multiple_stages_same_file_test() ->

@@ -1,6 +1,6 @@
 -module(gleam@string).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\string.gleam").
+-define(FILEPATH, "src/gleam/string.gleam").
 -export([is_empty/1, length/1, reverse/1, replace/3, lowercase/1, uppercase/1, compare/2, slice/3, crop/2, drop_end/2, contains/2, starts_with/2, ends_with/2, split_once/2, append/2, concat/1, repeat/2, join/2, pad_start/3, pad_end/3, trim_start/1, trim_end/1, trim/1, pop_grapheme/1, drop_start/2, to_graphemes/1, split/2, to_utf_codepoints/1, from_utf_codepoints/1, utf_codepoint/1, utf_codepoint_to_int/1, to_option/1, first/1, last/1, capitalise/1, inspect/1, byte_size/1]).
 -export_type([direction/0]).
 
@@ -19,7 +19,7 @@
 
 -type direction() :: leading | trailing.
 
--file("src\\gleam\\string.gleam", 23).
+-file("src/gleam/string.gleam", 23).
 ?DOC(
     " Determines if a `String` is empty.\n"
     "\n"
@@ -39,7 +39,7 @@
 is_empty(Str) ->
     Str =:= <<""/utf8>>.
 
--file("src\\gleam\\string.gleam", 51).
+-file("src/gleam/string.gleam", 51).
 ?DOC(
     " Gets the number of grapheme clusters in a given `String`.\n"
     "\n"
@@ -67,7 +67,7 @@ is_empty(Str) ->
 length(String) ->
     string:length(String).
 
--file("src\\gleam\\string.gleam", 65).
+-file("src/gleam/string.gleam", 65).
 ?DOC(
     " Reverses a `String`.\n"
     "\n"
@@ -88,7 +88,7 @@ reverse(String) ->
     _pipe@2 = string:reverse(_pipe@1),
     unicode:characters_to_binary(_pipe@2).
 
--file("src\\gleam\\string.gleam", 86).
+-file("src/gleam/string.gleam", 86).
 ?DOC(
     " Creates a new `String` by replacing all occurrences of a given substring.\n"
     "\n"
@@ -111,7 +111,7 @@ replace(String, Pattern, Substitute) ->
     _pipe@2 = gleam_stdlib:string_replace(_pipe@1, Pattern, Substitute),
     unicode:characters_to_binary(_pipe@2).
 
--file("src\\gleam\\string.gleam", 111).
+-file("src/gleam/string.gleam", 111).
 ?DOC(
     " Creates a new `String` with all the graphemes in the input `String` converted to\n"
     " lowercase.\n"
@@ -129,7 +129,7 @@ replace(String, Pattern, Substitute) ->
 lowercase(String) ->
     string:lowercase(String).
 
--file("src\\gleam\\string.gleam", 127).
+-file("src/gleam/string.gleam", 127).
 ?DOC(
     " Creates a new `String` with all the graphemes in the input `String` converted to\n"
     " uppercase.\n"
@@ -147,7 +147,7 @@ lowercase(String) ->
 uppercase(String) ->
     string:uppercase(String).
 
--file("src\\gleam\\string.gleam", 145).
+-file("src/gleam/string.gleam", 145).
 ?DOC(
     " Compares two `String`s to see which is \"larger\" by comparing their graphemes.\n"
     "\n"
@@ -181,7 +181,7 @@ compare(A, B) ->
             end
     end.
 
--file("src\\gleam\\string.gleam", 190).
+-file("src/gleam/string.gleam", 190).
 ?DOC(
     " Takes a substring given a start grapheme index and a length. Negative indexes\n"
     " are taken starting from the *end* of the list.\n"
@@ -236,7 +236,7 @@ slice(String, Idx, Len) ->
             end
     end.
 
--file("src\\gleam\\string.gleam", 223).
+-file("src/gleam/string.gleam", 223).
 ?DOC(
     " Drops contents of the first `String` that occur before the second `String`.\n"
     " If the `from` string does not contain the `before` string, `from` is returned unchanged.\n"
@@ -252,7 +252,7 @@ slice(String, Idx, Len) ->
 crop(String, Substring) ->
     gleam_stdlib:crop_string(String, Substring).
 
--file("src\\gleam\\string.gleam", 254).
+-file("src/gleam/string.gleam", 254).
 ?DOC(
     " Drops *n* graphemes from the end of a `String`.\n"
     "\n"
@@ -273,7 +273,7 @@ drop_end(String, Num_graphemes) ->
             slice(String, 0, string:length(String) - Num_graphemes)
     end.
 
--file("src\\gleam\\string.gleam", 282).
+-file("src/gleam/string.gleam", 282).
 ?DOC(
     " Checks if the first `String` contains the second.\n"
     "\n"
@@ -298,7 +298,7 @@ drop_end(String, Num_graphemes) ->
 contains(Haystack, Needle) ->
     gleam_stdlib:contains_string(Haystack, Needle).
 
--file("src\\gleam\\string.gleam", 295).
+-file("src/gleam/string.gleam", 295).
 ?DOC(
     " Checks whether the first `String` starts with the second one.\n"
     "\n"
@@ -313,7 +313,7 @@ contains(Haystack, Needle) ->
 starts_with(String, Prefix) ->
     gleam_stdlib:string_starts_with(String, Prefix).
 
--file("src\\gleam\\string.gleam", 308).
+-file("src/gleam/string.gleam", 308).
 ?DOC(
     " Checks whether the first `String` ends with the second one.\n"
     "\n"
@@ -328,7 +328,7 @@ starts_with(String, Prefix) ->
 ends_with(String, Suffix) ->
     gleam_stdlib:string_ends_with(String, Suffix).
 
--file("src\\gleam\\string.gleam", 347).
+-file("src/gleam/string.gleam", 347).
 ?DOC(
     " Splits a `String` a single time on the given substring.\n"
     "\n"
@@ -357,7 +357,7 @@ split_once(String, Substring) ->
             {error, nil}
     end.
 
--file("src\\gleam\\string.gleam", 378).
+-file("src/gleam/string.gleam", 378).
 ?DOC(
     " Creates a new `String` by joining two `String`s together.\n"
     "\n"
@@ -381,7 +381,7 @@ split_once(String, Substring) ->
 append(First, Second) ->
     <<First/binary, Second/binary>>.
 
--file("src\\gleam\\string.gleam", 400).
+-file("src/gleam/string.gleam", 400).
 -spec concat_loop(list(binary()), binary()) -> binary().
 concat_loop(Strings, Accumulator) ->
     case Strings of
@@ -392,7 +392,7 @@ concat_loop(Strings, Accumulator) ->
             Accumulator
     end.
 
--file("src\\gleam\\string.gleam", 396).
+-file("src/gleam/string.gleam", 396).
 ?DOC(
     " Creates a new `String` by joining many `String`s together.\n"
     "\n"
@@ -411,7 +411,7 @@ concat_loop(Strings, Accumulator) ->
 concat(Strings) ->
     erlang:list_to_binary(Strings).
 
--file("src\\gleam\\string.gleam", 422).
+-file("src/gleam/string.gleam", 422).
 -spec repeat_loop(binary(), integer(), binary()) -> binary().
 repeat_loop(String, Times, Acc) ->
     case Times =< 0 of
@@ -422,7 +422,7 @@ repeat_loop(String, Times, Acc) ->
             repeat_loop(String, Times - 1, <<Acc/binary, String/binary>>)
     end.
 
--file("src\\gleam\\string.gleam", 418).
+-file("src/gleam/string.gleam", 418).
 ?DOC(
     " Creates a new `String` by repeating a `String` a given number of times.\n"
     "\n"
@@ -439,7 +439,7 @@ repeat_loop(String, Times, Acc) ->
 repeat(String, Times) ->
     repeat_loop(String, Times, <<""/utf8>>).
 
--file("src\\gleam\\string.gleam", 447).
+-file("src/gleam/string.gleam", 447).
 -spec join_loop(list(binary()), binary(), binary()) -> binary().
 join_loop(Strings, Separator, Accumulator) ->
     case Strings of
@@ -455,7 +455,7 @@ join_loop(Strings, Separator, Accumulator) ->
             )
     end.
 
--file("src\\gleam\\string.gleam", 440).
+-file("src/gleam/string.gleam", 440).
 ?DOC(
     " Joins many `String`s together with a given separator.\n"
     "\n"
@@ -478,7 +478,7 @@ join(Strings, Separator) ->
             join_loop(Rest, Separator, First)
     end.
 
--file("src\\gleam\\string.gleam", 525).
+-file("src/gleam/string.gleam", 525).
 -spec padding(integer(), binary()) -> binary().
 padding(Size, Pad_string) ->
     Pad_string_length = string:length(Pad_string),
@@ -493,7 +493,7 @@ padding(Size, Pad_string) ->
     <<(repeat(Pad_string, Num_pads))/binary,
         (slice(Pad_string, 0, Extra))/binary>>.
 
--file("src\\gleam\\string.gleam", 478).
+-file("src/gleam/string.gleam", 478).
 ?DOC(
     " Pads the start of a `String` until it has a given length.\n"
     "\n"
@@ -526,7 +526,7 @@ pad_start(String, Desired_length, Pad_string) ->
             <<(padding(To_pad_length, Pad_string))/binary, String/binary>>
     end.
 
--file("src\\gleam\\string.gleam", 511).
+-file("src/gleam/string.gleam", 511).
 ?DOC(
     " Pads the end of a `String` until it has a given length.\n"
     "\n"
@@ -559,7 +559,7 @@ pad_end(String, Desired_length, Pad_string) ->
             <<String/binary, (padding(To_pad_length, Pad_string))/binary>>
     end.
 
--file("src\\gleam\\string.gleam", 569).
+-file("src/gleam/string.gleam", 569).
 ?DOC(
     " Removes whitespace at the start of a `String`.\n"
     "\n"
@@ -574,7 +574,7 @@ pad_end(String, Desired_length, Pad_string) ->
 trim_start(String) ->
     string:trim(String, leading).
 
--file("src\\gleam\\string.gleam", 583).
+-file("src/gleam/string.gleam", 583).
 ?DOC(
     " Removes whitespace at the end of a `String`.\n"
     "\n"
@@ -589,7 +589,7 @@ trim_start(String) ->
 trim_end(String) ->
     string:trim(String, trailing).
 
--file("src\\gleam\\string.gleam", 547).
+-file("src/gleam/string.gleam", 547).
 ?DOC(
     " Removes whitespace on both sides of a `String`.\n"
     "\n"
@@ -611,7 +611,7 @@ trim(String) ->
     _pipe@1 = trim_start(_pipe),
     trim_end(_pipe@1).
 
--file("src\\gleam\\string.gleam", 610).
+-file("src/gleam/string.gleam", 610).
 ?DOC(
     " Splits a non-empty `String` into its first element (head) and rest (tail).\n"
     " This lets you pattern match on `String`s exactly as you would with lists.\n"
@@ -638,7 +638,7 @@ trim(String) ->
 pop_grapheme(String) ->
     gleam_stdlib:string_pop_grapheme(String).
 
--file("src\\gleam\\string.gleam", 234).
+-file("src/gleam/string.gleam", 234).
 ?DOC(
     " Drops *n* graphemes from the start of a `String`.\n"
     "\n"
@@ -665,7 +665,7 @@ drop_start(String, Num_graphemes) ->
             end
     end.
 
--file("src\\gleam\\string.gleam", 626).
+-file("src/gleam/string.gleam", 626).
 -spec to_graphemes_loop(binary(), list(binary())) -> list(binary()).
 to_graphemes_loop(String, Acc) ->
     case gleam_stdlib:string_pop_grapheme(String) of
@@ -676,7 +676,7 @@ to_graphemes_loop(String, Acc) ->
             Acc
     end.
 
--file("src\\gleam\\string.gleam", 621).
+-file("src/gleam/string.gleam", 621).
 ?DOC(
     " Converts a `String` to a list of\n"
     " [graphemes](https://en.wikipedia.org/wiki/Grapheme).\n"
@@ -691,7 +691,7 @@ to_graphemes(String) ->
     _pipe = to_graphemes_loop(String, []),
     lists:reverse(_pipe).
 
--file("src\\gleam\\string.gleam", 319).
+-file("src/gleam/string.gleam", 319).
 ?DOC(
     " Creates a list of `String`s by splitting a given string on a given substring.\n"
     "\n"
@@ -715,7 +715,7 @@ split(X, Substring) ->
             gleam@list:map(_pipe@2, fun unicode:characters_to_binary/1)
     end.
 
--file("src\\gleam\\string.gleam", 673).
+-file("src/gleam/string.gleam", 673).
 -spec to_utf_codepoints_loop(bitstring(), list(integer())) -> list(integer()).
 to_utf_codepoints_loop(Bit_array, Acc) ->
     case Bit_array of
@@ -726,12 +726,12 @@ to_utf_codepoints_loop(Bit_array, Acc) ->
             lists:reverse(Acc)
     end.
 
--file("src\\gleam\\string.gleam", 668).
+-file("src/gleam/string.gleam", 668).
 -spec do_to_utf_codepoints(binary()) -> list(integer()).
 do_to_utf_codepoints(String) ->
     to_utf_codepoints_loop(<<String/binary>>, []).
 
--file("src\\gleam\\string.gleam", 663).
+-file("src/gleam/string.gleam", 663).
 ?DOC(
     " Converts a `String` to a `List` of `UtfCodepoint`.\n"
     "\n"
@@ -763,7 +763,7 @@ do_to_utf_codepoints(String) ->
 to_utf_codepoints(String) ->
     do_to_utf_codepoints(String).
 
--file("src\\gleam\\string.gleam", 713).
+-file("src/gleam/string.gleam", 713).
 ?DOC(
     " Converts a `List` of `UtfCodepoint`s to a `String`.\n"
     "\n"
@@ -785,7 +785,7 @@ to_utf_codepoints(String) ->
 from_utf_codepoints(Utf_codepoints) ->
     gleam_stdlib:utf_codepoint_list_to_string(Utf_codepoints).
 
--file("src\\gleam\\string.gleam", 719).
+-file("src/gleam/string.gleam", 719).
 ?DOC(
     " Converts an integer to a `UtfCodepoint`.\n"
     "\n"
@@ -807,7 +807,7 @@ utf_codepoint(Value) ->
             {ok, gleam_stdlib:identity(I@3)}
     end.
 
--file("src\\gleam\\string.gleam", 740).
+-file("src/gleam/string.gleam", 740).
 ?DOC(
     " Converts an UtfCodepoint to its ordinal code point value.\n"
     "\n"
@@ -823,7 +823,7 @@ utf_codepoint(Value) ->
 utf_codepoint_to_int(Cp) ->
     gleam_stdlib:identity(Cp).
 
--file("src\\gleam\\string.gleam", 757).
+-file("src/gleam/string.gleam", 757).
 ?DOC(
     " Converts a `String` into `Option(String)` where an empty `String` becomes\n"
     " `None`.\n"
@@ -850,7 +850,7 @@ to_option(String) ->
             {some, String}
     end.
 
--file("src\\gleam\\string.gleam", 780).
+-file("src/gleam/string.gleam", 780).
 ?DOC(
     " Returns the first grapheme cluster in a given `String` and wraps it in a\n"
     " `Result(String, Nil)`. If the `String` is empty, it returns `Error(Nil)`.\n"
@@ -878,7 +878,7 @@ first(String) ->
             {error, E}
     end.
 
--file("src\\gleam\\string.gleam", 803).
+-file("src/gleam/string.gleam", 803).
 ?DOC(
     " Returns the last grapheme cluster in a given `String` and wraps it in a\n"
     " `Result(String, Nil)`. If the `String` is empty, it returns `Error(Nil)`.\n"
@@ -909,7 +909,7 @@ last(String) ->
             {error, E}
     end.
 
--file("src\\gleam\\string.gleam", 821).
+-file("src/gleam/string.gleam", 821).
 ?DOC(
     " Creates a new `String` with the first grapheme in the input `String`\n"
     " converted to uppercase and the remaining graphemes to lowercase.\n"
@@ -931,14 +931,14 @@ capitalise(String) ->
             <<""/utf8>>
     end.
 
--file("src\\gleam\\string.gleam", 830).
+-file("src/gleam/string.gleam", 830).
 ?DOC(" Returns a `String` representation of a term in Gleam syntax.\n").
 -spec inspect(any()) -> binary().
 inspect(Term) ->
     _pipe = gleam_stdlib:inspect(Term),
     unicode:characters_to_binary(_pipe).
 
--file("src\\gleam\\string.gleam", 853).
+-file("src/gleam/string.gleam", 853).
 ?DOC(
     " Returns the number of bytes in a `String`.\n"
     "\n"

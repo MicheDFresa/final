@@ -1,6 +1,6 @@
 -module(compiler).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\compiler.gleam").
+-define(FILEPATH, "src/compiler.gleam").
 -export([compile/3]).
 -export_type([compile_error/0]).
 
@@ -17,8 +17,24 @@
     {emit_error, binary()} |
     {i_o_error, binary()}.
 
--file("src\\compiler.gleam", 116).
+-file("src/compiler.gleam", 141).
 ?DOC(
+    " Print tokens to console for debugging purposes\n"
+    "\n"
+    " Lexical analysis strategy:\n"
+    " - Transform raw source text into structured token sequence\n"
+    " - Display tokens with line numbers for easy reference\n"
+    " - Allows immediate inspection of lexical output without writing files\n"
+    " - Useful for interactive debugging and educational purposes\n"
+    " - Maintains pipeline consistency by returning Result(Nil, CompileError)\n"
+    " Save AST to a file and print confirmation\n"
+    "\n"
+    " Parsing stage strategy:\n"
+    " - Generate Abstract Syntax Tree (AST) from token list\n"
+    " - Persist AST to a human-readable file \"ast_output.txt\"\n"
+    " - Print a confirmation message in console for user feedback\n"
+    " - Enables inspection of program structure for debugging or learning\n"
+    " - Keeps compilation pipeline explicit by returning Result(Nil, CompileError)\n"
     " Convert source code to token list (lexical analysis stage)\n"
     "\n"
     " Lexical analysis purpose:\n"
@@ -42,7 +58,7 @@ compile_to_tokens(Source) ->
         fun(Field@0) -> {lex_error, Field@0} end
     ).
 
--file("src\\compiler.gleam", 134).
+-file("src/compiler.gleam", 159).
 ?DOC(
     " Convert source code to Abstract Syntax Tree (syntax analysis stage)\n"
     "\n"
@@ -71,7 +87,7 @@ compile_to_ast(Source) ->
         end
     ).
 
--file("src\\compiler.gleam", 153).
+-file("src/compiler.gleam", 178).
 ?DOC(
     " Convert source code to assembly representation (code generation stage)\n"
     "\n"
@@ -96,7 +112,7 @@ compile_to_asm(Source) ->
         fun(Ast) -> {ok, codegen:generate(Ast)} end
     ).
 
--file("src\\compiler.gleam", 165).
+-file("src/compiler.gleam", 190).
 ?DOC(
     " Format a token for user-friendly display\n"
     "\n"
@@ -138,10 +154,16 @@ format_token(Token) ->
             <<"CLOSE_BRACE"/utf8>>;
 
         semicolon ->
-            <<"SEMICOLON"/utf8>>
+            <<"SEMICOLON"/utf8>>;
+
+        minus ->
+            <<"MINUS"/utf8>>;
+
+        tilde ->
+            <<"TILDE"/utf8>>
     end.
 
--file("src\\compiler.gleam", 195).
+-file("src/compiler.gleam", 222).
 ?DOC(
     " Read source file content with proper error handling\n"
     "\n"
@@ -170,7 +192,7 @@ read_file(Filename) ->
                 {i_o_error, <<"Could not read file: "/utf8, Filename/binary>>}}
     end.
 
--file("src\\compiler.gleam", 62).
+-file("src/compiler.gleam", 66).
 ?DOC(
     " Main compilation entry point with stage-based compilation control\n"
     "\n"
@@ -181,9 +203,13 @@ read_file(Filename) ->
     " - File reading happens once, then data flows through stages\n"
     "\n"
     " Stage progression logic:\n"
-    " - Lex: source → tokens (stop)\n"
-    " - Parse: source → tokens → AST (stop)\n"
-    " - Codegen: source → tokens → AST → assembly (stop)\n"
+    " - Lex: source → tokens printed to console (stop)\n"
+    "   - Lexical analysis is performed and tokens are immediately displayed\n"
+    "     for debugging or educational purposes\n"
+    " - Parse: source → AST saved to file and printed (stop)\n"
+    "   - Parsing generates the AST, saves it to \"ast_output.txt\", and prints\n"
+    "     confirmation for user inspection\n"
+    " - Codegen: source → AST → assembly (stop)\n"
     " - Assembly: source → tokens → AST → assembly → .s file (stop)\n"
     " - Object: source → tokens → AST → assembly → .s file → .o file (stop)\n"
     " - Executable: source → tokens → AST → assembly → .s file → executable\n"

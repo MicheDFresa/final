@@ -1,6 +1,6 @@
 -module(gleam@dynamic@decode).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\dynamic\\decode.gleam").
+-define(FILEPATH, "src/gleam/dynamic/decode.gleam").
 -export([run/2, success/1, decode_dynamic/1, map/2, map_errors/2, then/2, one_of/2, recursive/1, optional/1, decode_error/2, decode_bool/1, decode_int/1, decode_float/1, decode_bit_array/1, collapse_errors/2, failure/2, new_primitive_decoder/2, decode_string/1, dict/2, list/1, subfield/3, at/2, field/3, optional_field/4, optionally_at/3]).
 -export_type([decode_error/0, decoder/1]).
 
@@ -285,7 +285,7 @@
 -opaque decoder(BXY) :: {decoder,
         fun((gleam@dynamic:dynamic_()) -> {BXY, list(decode_error())})}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 356).
+-file("src/gleam/dynamic/decode.gleam", 356).
 ?DOC(
     " Run a decoder on a `Dynamic` value, decoding the value if it is of the\n"
     " desired type, or returning errors.\n"
@@ -314,7 +314,7 @@ run(Data, Decoder) ->
             {error, Errors}
     end.
 
--file("src\\gleam\\dynamic\\decode.gleam", 478).
+-file("src/gleam/dynamic/decode.gleam", 478).
 ?DOC(
     " Finalise a decoder having successfully extracted a value.\n"
     "\n"
@@ -340,13 +340,13 @@ run(Data, Decoder) ->
 success(Data) ->
     {decoder, fun(_) -> {Data, []} end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 717).
+-file("src/gleam/dynamic/decode.gleam", 717).
 -spec decode_dynamic(gleam@dynamic:dynamic_()) -> {gleam@dynamic:dynamic_(),
     list(decode_error())}.
 decode_dynamic(Data) ->
     {Data, []}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 874).
+-file("src/gleam/dynamic/decode.gleam", 874).
 ?DOC(
     " Apply a transformation function to any value decoded by the decoder.\n"
     "\n"
@@ -366,7 +366,7 @@ map(Decoder, Transformer) ->
             {Transformer(Data), Errors}
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 883).
+-file("src/gleam/dynamic/decode.gleam", 883).
 ?DOC(" Apply a transformation function to any errors returned by the decoder.\n").
 -spec map_errors(
     decoder(CCI),
@@ -379,7 +379,7 @@ map_errors(Decoder, Transformer) ->
             {Data, Transformer(Errors)}
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 921).
+-file("src/gleam/dynamic/decode.gleam", 921).
 ?DOC(
     " Create a new decoder based upon the value of a previous decoder.\n"
     "\n"
@@ -401,7 +401,7 @@ then(Decoder, Next) ->
             end
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 964).
+-file("src/gleam/dynamic/decode.gleam", 964).
 -spec run_decoders(
     gleam@dynamic:dynamic_(),
     {CDA, list(decode_error())},
@@ -423,7 +423,7 @@ run_decoders(Data, Failure, Decoders) ->
             end
     end.
 
--file("src\\gleam\\dynamic\\decode.gleam", 951).
+-file("src/gleam/dynamic/decode.gleam", 951).
 ?DOC(
     " Create a new decoder from several other decoders. Each of the inner\n"
     " decoders is run in turn, and the value from the first to succeed is used.\n"
@@ -457,7 +457,7 @@ one_of(First, Alternatives) ->
             end
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 1047).
+-file("src/gleam/dynamic/decode.gleam", 1047).
 ?DOC(
     " Create a decoder that can refer to itself, useful for decoding deeply\n"
     " nested data.\n"
@@ -488,7 +488,7 @@ recursive(Inner) ->
             (erlang:element(2, Decoder))(Data)
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 852).
+-file("src/gleam/dynamic/decode.gleam", 852).
 ?DOC(
     " A decoder that decodes nullable values of a type decoded by with a given\n"
     " decoder.\n"
@@ -520,13 +520,13 @@ optional(Inner) ->
                     {{some, Data@1}, Errors}
             end end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 484).
+-file("src/gleam/dynamic/decode.gleam", 484).
 ?DOC(" Construct a decode error for some unexpected dynamic data.\n").
 -spec decode_error(binary(), gleam@dynamic:dynamic_()) -> list(decode_error()).
 decode_error(Expected, Found) ->
     [{decode_error, Expected, gleam_stdlib:classify_dynamic(Found), []}].
 
--file("src\\gleam\\dynamic\\decode.gleam", 608).
+-file("src/gleam/dynamic/decode.gleam", 608).
 -spec run_dynamic_function(
     gleam@dynamic:dynamic_(),
     binary(),
@@ -542,7 +542,7 @@ run_dynamic_function(Data, Name, F) ->
                 [{decode_error, Name, gleam_stdlib:classify_dynamic(Data), []}]}
     end.
 
--file("src\\gleam\\dynamic\\decode.gleam", 657).
+-file("src/gleam/dynamic/decode.gleam", 657).
 -spec decode_bool(gleam@dynamic:dynamic_()) -> {boolean(), list(decode_error())}.
 decode_bool(Data) ->
     case gleam_stdlib:identity(true) =:= Data of
@@ -559,17 +559,17 @@ decode_bool(Data) ->
             end
     end.
 
--file("src\\gleam\\dynamic\\decode.gleam", 679).
+-file("src/gleam/dynamic/decode.gleam", 679).
 -spec decode_int(gleam@dynamic:dynamic_()) -> {integer(), list(decode_error())}.
 decode_int(Data) ->
     run_dynamic_function(Data, <<"Int"/utf8>>, fun gleam_stdlib:int/1).
 
--file("src\\gleam\\dynamic\\decode.gleam", 698).
+-file("src/gleam/dynamic/decode.gleam", 698).
 -spec decode_float(gleam@dynamic:dynamic_()) -> {float(), list(decode_error())}.
 decode_float(Data) ->
     run_dynamic_function(Data, <<"Float"/utf8>>, fun gleam_stdlib:float/1).
 
--file("src\\gleam\\dynamic\\decode.gleam", 732).
+-file("src/gleam/dynamic/decode.gleam", 732).
 -spec decode_bit_array(gleam@dynamic:dynamic_()) -> {bitstring(),
     list(decode_error())}.
 decode_bit_array(Data) ->
@@ -579,7 +579,7 @@ decode_bit_array(Data) ->
         fun gleam_stdlib:bit_array/1
     ).
 
--file("src\\gleam\\dynamic\\decode.gleam", 907).
+-file("src/gleam/dynamic/decode.gleam", 907).
 ?DOC(
     " Replace all errors produced by a decoder with one single error for a named\n"
     " expected type.\n"
@@ -609,7 +609,7 @@ collapse_errors(Decoder, Name) ->
             end
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 985).
+-file("src/gleam/dynamic/decode.gleam", 985).
 ?DOC(
     " Define a decoder that always fails. The parameter for this function is the\n"
     " name of the type that has failed to decode.\n"
@@ -618,7 +618,7 @@ collapse_errors(Decoder, Name) ->
 failure(Zero, Expected) ->
     {decoder, fun(D) -> {Zero, decode_error(Expected, D)} end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 1014).
+-file("src/gleam/dynamic/decode.gleam", 1014).
 ?DOC(
     " Create a decoder for a new data type from a decoding function.\n"
     "\n"
@@ -662,7 +662,7 @@ new_primitive_decoder(Name, Decoding_function) ->
                                 []}]}
             end end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 635).
+-file("src/gleam/dynamic/decode.gleam", 635).
 -spec dynamic_string(gleam@dynamic:dynamic_()) -> {ok, binary()} |
     {error, binary()}.
 dynamic_string(Data) ->
@@ -680,13 +680,13 @@ dynamic_string(Data) ->
             {error, <<""/utf8>>}
     end.
 
--file("src\\gleam\\dynamic\\decode.gleam", 630).
+-file("src/gleam/dynamic/decode.gleam", 630).
 -spec decode_string(gleam@dynamic:dynamic_()) -> {binary(),
     list(decode_error())}.
 decode_string(Data) ->
     run_dynamic_function(Data, <<"String"/utf8>>, fun dynamic_string/1).
 
--file("src\\gleam\\dynamic\\decode.gleam", 806).
+-file("src/gleam/dynamic/decode.gleam", 806).
 -spec fold_dict(
     {gleam@dict:dict(CBM, CBN), list(decode_error())},
     gleam@dynamic:dynamic_(),
@@ -714,7 +714,7 @@ fold_dict(Acc, Key, Value, Key_decoder, Value_decoder) ->
             push_path({maps:new(), Errors@1}, [<<"keys"/utf8>>])
     end.
 
--file("src\\gleam\\dynamic\\decode.gleam", 786).
+-file("src/gleam/dynamic/decode.gleam", 786).
 ?DOC(
     " A decoder that decodes dicts where all keys and vales are decoded with\n"
     " given decoders.\n"
@@ -758,7 +758,7 @@ dict(Key, Value) ->
                     )
             end end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 754).
+-file("src/gleam/dynamic/decode.gleam", 754).
 ?DOC(
     " A decoder that decodes lists where all elements are decoded with a given\n"
     " decoder.\n"
@@ -787,7 +787,7 @@ list(Inner) ->
             )
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 438).
+-file("src/gleam/dynamic/decode.gleam", 438).
 -spec push_path({BZC, list(decode_error())}, list(any())) -> {BZC,
     list(decode_error())}.
 push_path(Layer, Path) ->
@@ -824,7 +824,7 @@ push_path(Layer, Path) ->
     ),
     {erlang:element(1, Layer), Errors}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 403).
+-file("src/gleam/dynamic/decode.gleam", 403).
 -spec index(
     list(BYQ),
     list(BYQ),
@@ -857,7 +857,7 @@ index(Path, Position, Inner, Data, Handle_miss) ->
             end
     end.
 
--file("src\\gleam\\dynamic\\decode.gleam", 324).
+-file("src/gleam/dynamic/decode.gleam", 324).
 ?DOC(
     " The same as [`field`](#field), except taking a path to the value rather\n"
     " than a field name.\n"
@@ -908,7 +908,7 @@ subfield(Field_path, Field_decoder, Next) ->
             {Out@1, lists:append(Errors1, Errors2)}
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 393).
+-file("src/gleam/dynamic/decode.gleam", 393).
 ?DOC(
     " A decoder that decodes a value that is nested within other values. For\n"
     " example, decoding a value that is within some deeply nested JSON objects.\n"
@@ -960,7 +960,7 @@ at(Path, Inner) ->
             )
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 523).
+-file("src/gleam/dynamic/decode.gleam", 523).
 ?DOC(
     " Run a decoder on a field of a `Dynamic` value, decoding the value if it is\n"
     " of the desired type, or returning errors. An error is returned if there is\n"
@@ -998,7 +998,7 @@ at(Path, Inner) ->
 field(Field_name, Field_decoder, Next) ->
     subfield([Field_name], Field_decoder, Next).
 
--file("src\\gleam\\dynamic\\decode.gleam", 556).
+-file("src/gleam/dynamic/decode.gleam", 556).
 ?DOC(
     " Run a decoder on a field of a `Dynamic` value, decoding the value if it is\n"
     " of the desired type, or returning errors. The given default value is\n"
@@ -1050,7 +1050,7 @@ optional_field(Key, Default, Field_decoder, Next) ->
             {Out@1, lists:append(Errors1, Errors2)}
         end}.
 
--file("src\\gleam\\dynamic\\decode.gleam", 598).
+-file("src/gleam/dynamic/decode.gleam", 598).
 ?DOC(
     " A decoder that decodes a value that is nested within other values. For\n"
     " example, decoding a value that is within some deeply nested JSON objects.\n"

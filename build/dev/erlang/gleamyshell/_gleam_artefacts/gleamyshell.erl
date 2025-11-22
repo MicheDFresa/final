@@ -1,6 +1,6 @@
 -module(gleamyshell).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleamyshell.gleam").
+-define(FILEPATH, "src/gleamyshell.gleam").
 -export([execute/3, cwd/0, os/0, home_directory/0, env/1, which/1]).
 -export_type([command_output/0, os_family/0, os/0]).
 
@@ -23,7 +23,7 @@
     sun_os |
     {other_os, binary()}.
 
--file("src\\gleamyshell.gleam", 58).
+-file("src/gleamyshell.gleam", 58).
 ?DOC(
     " Executes the given command with arguments.\n"
     "\n"
@@ -49,7 +49,7 @@
 execute(Executable, Working_directory, Args) ->
     gleamyshell_ffi:execute(Executable, Working_directory, Args).
 
--file("src\\gleamyshell.gleam", 77).
+-file("src/gleamyshell.gleam", 77).
 ?DOC(
     " Returns the current working directory.\n"
     " \n"
@@ -67,7 +67,7 @@ execute(Executable, Working_directory, Args) ->
 cwd() ->
     gleamyshell_ffi:cwd().
 
--file("src\\gleamyshell.gleam", 91).
+-file("src/gleamyshell.gleam", 91).
 ?DOC(
     " Returns information about the host's operating system.\n"
     " \n"
@@ -84,7 +84,7 @@ cwd() ->
 os() ->
     gleamyshell_ffi:os().
 
--file("src\\gleamyshell.gleam", 106).
+-file("src/gleamyshell.gleam", 106).
 ?DOC(
     " Returns the home directory of the current user.\n"
     " \n"
@@ -102,7 +102,7 @@ os() ->
 home_directory() ->
     gleamyshell_ffi:home_directory().
 
--file("src\\gleamyshell.gleam", 121).
+-file("src/gleamyshell.gleam", 121).
 ?DOC(
     " Returns the value of the given environment variable if it is set.\n"
     " \n"
@@ -120,7 +120,7 @@ home_directory() ->
 env(Identifier) ->
     gleamyshell_ffi:env(Identifier).
 
--file("src\\gleamyshell.gleam", 135).
+-file("src/gleamyshell.gleam", 135).
 ?DOC(
     " Returns the location of the given executable if it could be found.\n"
     " \n"

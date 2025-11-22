@@ -1,6 +1,6 @@
 -module(tokens).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\tokens.gleam").
+-define(FILEPATH, "src/tokens.gleam").
 -export([token_defs/0]).
 -export_type([token/0, token_def/0]).
 
@@ -21,13 +21,15 @@
     close_paren |
     open_brace |
     close_brace |
-    semicolon.
+    semicolon |
+    minus |
+    tilde.
 
 -type token_def() :: {token_def,
         gleam@regexp:regexp(),
         fun((binary()) -> token())}.
 
--file("src\\tokens.gleam", 176).
+-file("src/tokens.gleam", 178).
 ?DOC(
     " Creates a converter function for tokens that match fixed strings\n"
     "\n"
@@ -45,7 +47,7 @@
 literal(Token) ->
     fun(_) -> Token end.
 
--file("src\\tokens.gleam", 192).
+-file("src/tokens.gleam", 194).
 ?DOC(
     " Convert matched identifier/keyword strings to appropriate tokens\n"
     "\n"
@@ -76,7 +78,7 @@ convert_identifier(S) ->
             {identifier, Other}
     end.
 
--file("src\\tokens.gleam", 213).
+-file("src/tokens.gleam", 215).
 ?DOC(
     " Convert numeric string literals to integer constant tokens\n"
     "\n"
@@ -103,10 +105,10 @@ convert_int(S) ->
                     file => <<?FILEPATH/utf8>>,
                     module => <<"tokens"/utf8>>,
                     function => <<"convert_int"/utf8>>,
-                    line => 216})
+                    line => 218})
     end.
 
--file("src\\tokens.gleam", 240).
+-file("src/tokens.gleam", 242).
 ?DOC(
     " Define all token patterns and their converters for the C language lexer\n"
     "\n"
@@ -167,14 +169,38 @@ token_defs() ->
                                                             literal(semicolon)
                                                         ),
                                                         fun(Semicolon_def) ->
-                                                            {ok,
-                                                                [Identifier_def,
-                                                                    Constant_def,
-                                                                    Open_paren_def,
-                                                                    Close_paren_def,
-                                                                    Open_brace_def,
-                                                                    Close_brace_def,
-                                                                    Semicolon_def]}
+                                                            gleam@result:'try'(
+                                                                Def(
+                                                                    <<"-"/utf8>>,
+                                                                    literal(
+                                                                        minus
+                                                                    )
+                                                                ),
+                                                                fun(Minus_def) ->
+                                                                    gleam@result:'try'(
+                                                                        Def(
+                                                                            <<"~"/utf8>>,
+                                                                            literal(
+                                                                                tilde
+                                                                            )
+                                                                        ),
+                                                                        fun(
+                                                                            Tilde_def
+                                                                        ) ->
+                                                                            {ok,
+                                                                                [Identifier_def,
+                                                                                    Constant_def,
+                                                                                    Open_paren_def,
+                                                                                    Close_paren_def,
+                                                                                    Open_brace_def,
+                                                                                    Close_brace_def,
+                                                                                    Semicolon_def,
+                                                                                    Minus_def,
+                                                                                    Tilde_def]}
+                                                                        end
+                                                                    )
+                                                                end
+                                                            )
                                                         end
                                                     )
                                                 end

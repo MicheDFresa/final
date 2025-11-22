@@ -1,6 +1,6 @@
 -module(gleam_community@colour@accessibility).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam_community\\colour\\accessibility.gleam").
+-define(FILEPATH, "src/gleam_community/colour/accessibility.gleam").
 -export([luminance/1, contrast_ratio/2, maximum_contrast/2]).
 
 -if(?OTP_RELEASE >= 27).
@@ -54,7 +54,7 @@
     "\n"
 ).
 
--file("src\\gleam_community\\colour\\accessibility.gleam", 56).
+-file("src/gleam_community/colour/accessibility.gleam", 56).
 -spec intensity(float()) -> float().
 intensity(Colour_value) ->
     case true of
@@ -72,15 +72,15 @@ intensity(Colour_value) ->
                                 function => <<"intensity"/utf8>>,
                                 line => 62,
                                 value => _assert_fail,
-                                start => 2460,
-                                'end' => 2531,
-                                pattern_start => 2471,
-                                pattern_end => 2476})
+                                start => 2399,
+                                'end' => 2470,
+                                pattern_start => 2410,
+                                pattern_end => 2415})
             end,
             I@1
     end.
 
--file("src\\gleam_community\\colour\\accessibility.gleam", 92).
+-file("src/gleam_community/colour/accessibility.gleam", 92).
 ?DOC(
     " Returns the relative brightness of the given `Colour` as a `Float` between\n"
     " 0.0, and 1.0 with 0.0 being the darkest possible colour and 1.0 being the lightest.\n"
@@ -112,7 +112,7 @@ luminance(Colour) ->
     B_intensity = intensity(B),
     ((0.2126 * R_intensity) + (0.7152 * G_intensity)) + (0.0722 * B_intensity).
 
--file("src\\gleam_community\\colour\\accessibility.gleam", 125).
+-file("src/gleam_community/colour/accessibility.gleam", 125).
 ?DOC(
     " Returns the contrast between two `Colour` values as a `Float` between 1.0,\n"
     " and 21.0 with 1.0 being no contrast and, 21.0 being the highest possible contrast.\n"
@@ -159,7 +159,7 @@ contrast_ratio(Colour_a, Colour_b) ->
             end
     end.
 
--file("src\\gleam_community\\colour\\accessibility.gleam", 161).
+-file("src/gleam_community/colour/accessibility.gleam", 161).
 ?DOC(
     " Returns the `Colour` with the highest contrast between the base `Colour`,\n"
     " and and the other provided `Colour` values.\n"

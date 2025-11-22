@@ -1,6 +1,6 @@
 -module(cli).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\cli.gleam").
+-define(FILEPATH, "src/cli.gleam").
 -export([run_app/1, parse_config/8, create_app/1]).
 -export_type([config/0]).
 
@@ -19,7 +19,7 @@
         boolean(),
         binary()}.
 
--file("src\\cli.gleam", 80).
+-file("src/cli.gleam", 81).
 ?DOC(
     " Execute the CLI application with command line arguments\n"
     "\n"
@@ -40,7 +40,7 @@
 run_app(App) ->
     glint:run(App, erlang:element(4, argv:load())).
 
--file("src\\cli.gleam", 217).
+-file("src/cli.gleam", 249).
 ?DOC(
     " Convert raw CLI flags into structured configuration with validation\n"
     "\n"
@@ -114,7 +114,7 @@ parse_config(Lex, Parse, Codegen, Assembly, Object, Clean, Target_str, Src_file)
             {ok, {config, Stage, Platform, Object, Clean, Src_file}}
         end).
 
--file("src\\cli.gleam", 105).
+-file("src/cli.gleam", 106).
 ?DOC(
     " Define the main compiler command with all flags and argument parsing\n"
     "\n"
@@ -228,199 +228,299 @@ nqcc_command(Command_handler) ->
                                                                 fun(Clean_flag) ->
                                                                     glint:flag(
                                                                         begin
-                                                                            _pipe@12 = glint:string_flag(
-                                                                                <<"target"/utf8>>
+                                                                            _pipe@12 = glint:bool_flag(
+                                                                                <<"clean-ast"/utf8>>
                                                                             ),
                                                                             _pipe@13 = glint:flag_default(
                                                                                 _pipe@12,
-                                                                                <<"osx"/utf8>>
+                                                                                false
                                                                             ),
                                                                             glint:flag_help(
                                                                                 _pipe@13,
-                                                                                <<"Choose target platform (linux, osx)"/utf8>>
+                                                                                <<"Clean AST output file (ast_output.txt)"/utf8>>
                                                                             )
                                                                         end,
                                                                         fun(
-                                                                            Target_opt
+                                                                            Clean_ast_flag
                                                                         ) ->
-                                                                            glint:command(
+                                                                            glint:flag(
+                                                                                begin
+                                                                                    _pipe@14 = glint:bool_flag(
+                                                                                        <<"clean-test-ast"/utf8>>
+                                                                                    ),
+                                                                                    _pipe@15 = glint:flag_default(
+                                                                                        _pipe@14,
+                                                                                        false
+                                                                                    ),
+                                                                                    glint:flag_help(
+                                                                                        _pipe@15,
+                                                                                        <<"Clean test AST output file (ast_output_test.txt)"/utf8>>
+                                                                                    )
+                                                                                end,
                                                                                 fun(
-                                                                                    _,
-                                                                                    Args,
-                                                                                    Flags
+                                                                                    Clean_test_ast_flag
                                                                                 ) ->
-                                                                                    Lex@1 = case Lex_flag(
-                                                                                        Flags
-                                                                                    ) of
-                                                                                        {ok,
-                                                                                            Lex} -> Lex;
-                                                                                        _assert_fail ->
-                                                                                            erlang:error(
-                                                                                                    #{gleam_error => let_assert,
-                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
-                                                                                                        file => <<?FILEPATH/utf8>>,
-                                                                                                        module => <<"cli"/utf8>>,
-                                                                                                        function => <<"nqcc_command"/utf8>>,
-                                                                                                        line => 155,
-                                                                                                        value => _assert_fail,
-                                                                                                        start => 5787,
-                                                                                                        'end' => 5823,
-                                                                                                        pattern_start => 5798,
-                                                                                                        pattern_end => 5805}
-                                                                                                )
-                                                                                    end,
-                                                                                    Parse@1 = case Parse_flag(
-                                                                                        Flags
-                                                                                    ) of
-                                                                                        {ok,
-                                                                                            Parse} -> Parse;
-                                                                                        _assert_fail@1 ->
-                                                                                            erlang:error(
-                                                                                                    #{gleam_error => let_assert,
-                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
-                                                                                                        file => <<?FILEPATH/utf8>>,
-                                                                                                        module => <<"cli"/utf8>>,
-                                                                                                        function => <<"nqcc_command"/utf8>>,
-                                                                                                        line => 156,
-                                                                                                        value => _assert_fail@1,
-                                                                                                        start => 5827,
-                                                                                                        'end' => 5867,
-                                                                                                        pattern_start => 5838,
-                                                                                                        pattern_end => 5847}
-                                                                                                )
-                                                                                    end,
-                                                                                    Codegen@1 = case Codegen_flag(
-                                                                                        Flags
-                                                                                    ) of
-                                                                                        {ok,
-                                                                                            Codegen} -> Codegen;
-                                                                                        _assert_fail@2 ->
-                                                                                            erlang:error(
-                                                                                                    #{gleam_error => let_assert,
-                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
-                                                                                                        file => <<?FILEPATH/utf8>>,
-                                                                                                        module => <<"cli"/utf8>>,
-                                                                                                        function => <<"nqcc_command"/utf8>>,
-                                                                                                        line => 157,
-                                                                                                        value => _assert_fail@2,
-                                                                                                        start => 5871,
-                                                                                                        'end' => 5915,
-                                                                                                        pattern_start => 5882,
-                                                                                                        pattern_end => 5893}
-                                                                                                )
-                                                                                    end,
-                                                                                    Assembly@1 = case Assembly_flag(
-                                                                                        Flags
-                                                                                    ) of
-                                                                                        {ok,
-                                                                                            Assembly} -> Assembly;
-                                                                                        _assert_fail@3 ->
-                                                                                            erlang:error(
-                                                                                                    #{gleam_error => let_assert,
-                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
-                                                                                                        file => <<?FILEPATH/utf8>>,
-                                                                                                        module => <<"cli"/utf8>>,
-                                                                                                        function => <<"nqcc_command"/utf8>>,
-                                                                                                        line => 158,
-                                                                                                        value => _assert_fail@3,
-                                                                                                        start => 5919,
-                                                                                                        'end' => 5965,
-                                                                                                        pattern_start => 5930,
-                                                                                                        pattern_end => 5942}
-                                                                                                )
-                                                                                    end,
-                                                                                    Object@1 = case Object_flag(
-                                                                                        Flags
-                                                                                    ) of
-                                                                                        {ok,
-                                                                                            Object} -> Object;
-                                                                                        _assert_fail@4 ->
-                                                                                            erlang:error(
-                                                                                                    #{gleam_error => let_assert,
-                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
-                                                                                                        file => <<?FILEPATH/utf8>>,
-                                                                                                        module => <<"cli"/utf8>>,
-                                                                                                        function => <<"nqcc_command"/utf8>>,
-                                                                                                        line => 159,
-                                                                                                        value => _assert_fail@4,
-                                                                                                        start => 5969,
-                                                                                                        'end' => 6011,
-                                                                                                        pattern_start => 5980,
-                                                                                                        pattern_end => 5990}
-                                                                                                )
-                                                                                    end,
-                                                                                    Clean@1 = case Clean_flag(
-                                                                                        Flags
-                                                                                    ) of
-                                                                                        {ok,
-                                                                                            Clean} -> Clean;
-                                                                                        _assert_fail@5 ->
-                                                                                            erlang:error(
-                                                                                                    #{gleam_error => let_assert,
-                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
-                                                                                                        file => <<?FILEPATH/utf8>>,
-                                                                                                        module => <<"cli"/utf8>>,
-                                                                                                        function => <<"nqcc_command"/utf8>>,
-                                                                                                        line => 160,
-                                                                                                        value => _assert_fail@5,
-                                                                                                        start => 6015,
-                                                                                                        'end' => 6055,
-                                                                                                        pattern_start => 6026,
-                                                                                                        pattern_end => 6035}
-                                                                                                )
-                                                                                    end,
-                                                                                    Target_str@1 = case Target_opt(
-                                                                                        Flags
-                                                                                    ) of
-                                                                                        {ok,
-                                                                                            Target_str} -> Target_str;
-                                                                                        _assert_fail@6 ->
-                                                                                            erlang:error(
-                                                                                                    #{gleam_error => let_assert,
-                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
-                                                                                                        file => <<?FILEPATH/utf8>>,
-                                                                                                        module => <<"cli"/utf8>>,
-                                                                                                        function => <<"nqcc_command"/utf8>>,
-                                                                                                        line => 161,
-                                                                                                        value => _assert_fail@6,
-                                                                                                        start => 6059,
-                                                                                                        'end' => 6104,
-                                                                                                        pattern_start => 6070,
-                                                                                                        pattern_end => 6084}
-                                                                                                )
-                                                                                    end,
-                                                                                    case Args of
-                                                                                        [] ->
-                                                                                            gleam_stdlib:println(
-                                                                                                <<"Error: No source file provided"/utf8>>
-                                                                                            );
+                                                                                    glint:flag(
+                                                                                        begin
+                                                                                            _pipe@16 = glint:string_flag(
+                                                                                                <<"target"/utf8>>
+                                                                                            ),
+                                                                                            _pipe@17 = glint:flag_default(
+                                                                                                _pipe@16,
+                                                                                                <<"osx"/utf8>>
+                                                                                            ),
+                                                                                            glint:flag_help(
+                                                                                                _pipe@17,
+                                                                                                <<"Choose target platform (linux, osx)"/utf8>>
+                                                                                            )
+                                                                                        end,
+                                                                                        fun(
+                                                                                            Target_opt
+                                                                                        ) ->
+                                                                                            glint:command(
+                                                                                                fun(
+                                                                                                    _,
+                                                                                                    Args,
+                                                                                                    Flags
+                                                                                                ) ->
+                                                                                                    Lex@1 = case Lex_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Lex} -> Lex;
+                                                                                                        _assert_fail ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 168,
+                                                                                                                        value => _assert_fail,
+                                                                                                                        start => 6017,
+                                                                                                                        'end' => 6053,
+                                                                                                                        pattern_start => 6028,
+                                                                                                                        pattern_end => 6035}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Parse@1 = case Parse_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Parse} -> Parse;
+                                                                                                        _assert_fail@1 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 169,
+                                                                                                                        value => _assert_fail@1,
+                                                                                                                        start => 6056,
+                                                                                                                        'end' => 6096,
+                                                                                                                        pattern_start => 6067,
+                                                                                                                        pattern_end => 6076}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Codegen@1 = case Codegen_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Codegen} -> Codegen;
+                                                                                                        _assert_fail@2 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 170,
+                                                                                                                        value => _assert_fail@2,
+                                                                                                                        start => 6099,
+                                                                                                                        'end' => 6143,
+                                                                                                                        pattern_start => 6110,
+                                                                                                                        pattern_end => 6121}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Assembly@1 = case Assembly_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Assembly} -> Assembly;
+                                                                                                        _assert_fail@3 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 171,
+                                                                                                                        value => _assert_fail@3,
+                                                                                                                        start => 6146,
+                                                                                                                        'end' => 6192,
+                                                                                                                        pattern_start => 6157,
+                                                                                                                        pattern_end => 6169}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Object@1 = case Object_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Object} -> Object;
+                                                                                                        _assert_fail@4 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 172,
+                                                                                                                        value => _assert_fail@4,
+                                                                                                                        start => 6195,
+                                                                                                                        'end' => 6237,
+                                                                                                                        pattern_start => 6206,
+                                                                                                                        pattern_end => 6216}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Clean@1 = case Clean_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Clean} -> Clean;
+                                                                                                        _assert_fail@5 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 173,
+                                                                                                                        value => _assert_fail@5,
+                                                                                                                        start => 6240,
+                                                                                                                        'end' => 6280,
+                                                                                                                        pattern_start => 6251,
+                                                                                                                        pattern_end => 6260}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Clean_ast@1 = case Clean_ast_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Clean_ast} -> Clean_ast;
+                                                                                                        _assert_fail@6 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 174,
+                                                                                                                        value => _assert_fail@6,
+                                                                                                                        start => 6283,
+                                                                                                                        'end' => 6331,
+                                                                                                                        pattern_start => 6294,
+                                                                                                                        pattern_end => 6307}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Clean_test_ast@1 = case Clean_test_ast_flag(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Clean_test_ast} -> Clean_test_ast;
+                                                                                                        _assert_fail@7 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 175,
+                                                                                                                        value => _assert_fail@7,
+                                                                                                                        start => 6334,
+                                                                                                                        'end' => 6392,
+                                                                                                                        pattern_start => 6345,
+                                                                                                                        pattern_end => 6363}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    Target_str@1 = case Target_opt(
+                                                                                                        Flags
+                                                                                                    ) of
+                                                                                                        {ok,
+                                                                                                            Target_str} -> Target_str;
+                                                                                                        _assert_fail@8 ->
+                                                                                                            erlang:error(
+                                                                                                                    #{gleam_error => let_assert,
+                                                                                                                        message => <<"Pattern match failed, no pattern matched the value."/utf8>>,
+                                                                                                                        file => <<?FILEPATH/utf8>>,
+                                                                                                                        module => <<"cli"/utf8>>,
+                                                                                                                        function => <<"nqcc_command"/utf8>>,
+                                                                                                                        line => 176,
+                                                                                                                        value => _assert_fail@8,
+                                                                                                                        start => 6395,
+                                                                                                                        'end' => 6440,
+                                                                                                                        pattern_start => 6406,
+                                                                                                                        pattern_end => 6420}
+                                                                                                                )
+                                                                                                    end,
+                                                                                                    case Args of
+                                                                                                        [] ->
+                                                                                                            gleam_stdlib:println(
+                                                                                                                <<"Error: No source file provided"/utf8>>
+                                                                                                            );
 
-                                                                                        [Src_file |
-                                                                                            _] ->
-                                                                                            case parse_config(
-                                                                                                Lex@1,
-                                                                                                Parse@1,
-                                                                                                Codegen@1,
-                                                                                                Assembly@1,
-                                                                                                Object@1,
-                                                                                                Clean@1,
-                                                                                                Target_str@1,
-                                                                                                Src_file
-                                                                                            ) of
-                                                                                                {ok,
-                                                                                                    Config} ->
-                                                                                                    Command_handler(
-                                                                                                        Config
-                                                                                                    );
+                                                                                                        [Src_file |
+                                                                                                            _] ->
+                                                                                                            case Clean_ast@1 of
+                                                                                                                true ->
+                                                                                                                    _ = simplifile_erl:delete(
+                                                                                                                        <<"ast_output.txt"/utf8>>
+                                                                                                                    ),
+                                                                                                                    gleam_stdlib:println(
+                                                                                                                        <<"Cleaned: ast_output.txt"/utf8>>
+                                                                                                                    );
 
-                                                                                                {error,
-                                                                                                    E} ->
-                                                                                                    gleam_stdlib:println(
-                                                                                                        <<"Error: "/utf8,
-                                                                                                            E/binary>>
-                                                                                                    )
-                                                                                            end
-                                                                                    end
+                                                                                                                false ->
+                                                                                                                    case Clean_test_ast@1 of
+                                                                                                                        true ->
+                                                                                                                            _ = simplifile_erl:delete(
+                                                                                                                                <<"ast_output_test.txt"/utf8>>
+                                                                                                                            ),
+                                                                                                                            gleam_stdlib:println(
+                                                                                                                                <<"Cleaned: ast_output_test.txt"/utf8>>
+                                                                                                                            );
+
+                                                                                                                        false ->
+                                                                                                                            case parse_config(
+                                                                                                                                Lex@1,
+                                                                                                                                Parse@1,
+                                                                                                                                Codegen@1,
+                                                                                                                                Assembly@1,
+                                                                                                                                Object@1,
+                                                                                                                                Clean@1,
+                                                                                                                                Target_str@1,
+                                                                                                                                Src_file
+                                                                                                                            ) of
+                                                                                                                                {ok,
+                                                                                                                                    Config} ->
+                                                                                                                                    Command_handler(
+                                                                                                                                        Config
+                                                                                                                                    );
+
+                                                                                                                                {error,
+                                                                                                                                    E} ->
+                                                                                                                                    gleam_stdlib:println(
+                                                                                                                                        <<"Error: "/utf8,
+                                                                                                                                            E/binary>>
+                                                                                                                                    )
+                                                                                                                            end
+                                                                                                                    end
+                                                                                                            end
+                                                                                                    end
+                                                                                                end
+                                                                                            )
+                                                                                        end
+                                                                                    )
                                                                                 end
                                                                             )
                                                                         end
@@ -442,7 +542,7 @@ nqcc_command(Command_handler) ->
         end
     ).
 
--file("src\\cli.gleam", 59).
+-file("src/cli.gleam", 60).
 ?DOC(
     " Create the CLI application with proper command structure and help\n"
     "\n"

@@ -96,6 +96,8 @@ pub type Token {
   OpenBrace
   CloseBrace
   Semicolon
+  Minus
+  Tilde
 }
 
 /// Token definition - specifies how to recognize and convert lexical patterns
@@ -266,6 +268,8 @@ pub fn token_defs() -> Result(List(TokenDef), Nil) {
   use open_brace_def <- result.try(def("\\{", literal(OpenBrace)))
   use close_brace_def <- result.try(def("\\}", literal(CloseBrace)))
   use semicolon_def <- result.try(def(";", literal(Semicolon)))
+  use minus_def <- result.try(def("-", literal(Minus)))
+  use tilde_def <- result.try(def("~", literal(Tilde)))
 
   // Return compiled token definitions in a list
   // Lexer will try all patterns and use longest-match disambiguation
@@ -277,5 +281,7 @@ pub fn token_defs() -> Result(List(TokenDef), Nil) {
     open_brace_def,
     close_brace_def,
     semicolon_def,
+    minus_def,
+    tilde_def,
   ])
 }

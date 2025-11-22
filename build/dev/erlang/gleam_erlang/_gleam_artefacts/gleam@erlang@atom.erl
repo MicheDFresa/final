@@ -1,6 +1,6 @@
 -module(gleam@erlang@atom).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\erlang\\atom.gleam").
+-define(FILEPATH, "src/gleam/erlang/atom.gleam").
 -export([get/1, create/1, to_string/1, to_dynamic/1, cast_from_dynamic/1, decoder/0]).
 -export_type([atom_/0]).
 
@@ -14,7 +14,7 @@
 
 -type atom_() :: any().
 
--file("src\\gleam\\erlang\\atom.gleam", 27).
+-file("src/gleam/erlang/atom.gleam", 27).
 ?DOC(
     " Finds an existing atom for the given string.\n"
     "\n"
@@ -25,7 +25,7 @@
 get(A) ->
     gleam_erlang_ffi:atom_from_string(A).
 
--file("src\\gleam\\erlang\\atom.gleam", 39).
+-file("src/gleam/erlang/atom.gleam", 39).
 ?DOC(
     " Creates an atom from a string, inserting a new value into the virtual\n"
     " machine's atom table if an atom does not already exist for the given\n"
@@ -40,7 +40,7 @@ get(A) ->
 create(A) ->
     erlang:binary_to_atom(A).
 
--file("src\\gleam\\erlang\\atom.gleam", 52).
+-file("src/gleam/erlang/atom.gleam", 52).
 ?DOC(
     " Returns a `String` corresponding to the text representation of the given\n"
     " `Atom`.\n"
@@ -56,7 +56,7 @@ create(A) ->
 to_string(A) ->
     erlang:atom_to_binary(A).
 
--file("src\\gleam\\erlang\\atom.gleam", 59).
+-file("src/gleam/erlang/atom.gleam", 59).
 ?DOC(
     " Convert an atom to a dynamic value, throwing away the type information. \n"
     "\n"
@@ -66,12 +66,12 @@ to_string(A) ->
 to_dynamic(A) ->
     gleam_erlang_ffi:identity(A).
 
--file("src\\gleam\\erlang\\atom.gleam", 62).
+-file("src/gleam/erlang/atom.gleam", 62).
 -spec cast_from_dynamic(gleam@dynamic:dynamic_()) -> atom_().
 cast_from_dynamic(A) ->
     gleam_erlang_ffi:identity(A).
 
--file("src\\gleam\\erlang\\atom.gleam", 71).
+-file("src/gleam/erlang/atom.gleam", 71).
 ?DOC(
     " A dynamic decoder for atoms.\n"
     "\n"

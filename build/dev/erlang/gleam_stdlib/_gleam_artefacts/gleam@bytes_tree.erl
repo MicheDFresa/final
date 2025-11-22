@@ -1,6 +1,6 @@
 -module(gleam@bytes_tree).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\bytes_tree.gleam").
+-define(FILEPATH, "src/gleam/bytes_tree.gleam").
 -export([append_tree/2, prepend_tree/2, concat/1, new/0, from_string/1, prepend_string/2, append_string/2, from_string_tree/1, from_bit_array/1, prepend/2, append/2, concat_bit_arrays/1, to_bit_array/1, byte_size/1]).
 -export_type([bytes_tree/0]).
 
@@ -39,7 +39,7 @@
     {text, gleam@string_tree:string_tree()} |
     {many, list(bytes_tree())}.
 
--file("src\\gleam\\bytes_tree.gleam", 68).
+-file("src/gleam/bytes_tree.gleam", 68).
 ?DOC(
     " Appends a bytes tree onto the end of another.\n"
     "\n"
@@ -49,7 +49,7 @@
 append_tree(First, Second) ->
     gleam_stdlib:iodata_append(First, Second).
 
--file("src\\gleam\\bytes_tree.gleam", 59).
+-file("src/gleam/bytes_tree.gleam", 59).
 ?DOC(
     " Prepends a bytes tree onto the start of another.\n"
     "\n"
@@ -59,7 +59,7 @@ append_tree(First, Second) ->
 prepend_tree(Second, First) ->
     gleam_stdlib:iodata_append(First, Second).
 
--file("src\\gleam\\bytes_tree.gleam", 98).
+-file("src/gleam/bytes_tree.gleam", 98).
 ?DOC(
     " Joins a list of bytes trees into a single one.\n"
     "\n"
@@ -69,7 +69,7 @@ prepend_tree(Second, First) ->
 concat(Trees) ->
     gleam_stdlib:identity(Trees).
 
--file("src\\gleam\\bytes_tree.gleam", 35).
+-file("src/gleam/bytes_tree.gleam", 35).
 ?DOC(
     " Create an empty `BytesTree`. Useful as the start of a pipe chaining many\n"
     " trees together.\n"
@@ -78,7 +78,7 @@ concat(Trees) ->
 new() ->
     gleam_stdlib:identity([]).
 
--file("src\\gleam\\bytes_tree.gleam", 118).
+-file("src/gleam/bytes_tree.gleam", 118).
 ?DOC(
     " Creates a new bytes tree from a string.\n"
     "\n"
@@ -89,7 +89,7 @@ new() ->
 from_string(String) ->
     gleam_stdlib:wrap_list(String).
 
--file("src\\gleam\\bytes_tree.gleam", 80).
+-file("src/gleam/bytes_tree.gleam", 80).
 ?DOC(
     " Prepends a string onto the start of a bytes tree.\n"
     "\n"
@@ -100,7 +100,7 @@ from_string(String) ->
 prepend_string(Second, First) ->
     gleam_stdlib:iodata_append(gleam_stdlib:wrap_list(First), Second).
 
--file("src\\gleam\\bytes_tree.gleam", 89).
+-file("src/gleam/bytes_tree.gleam", 89).
 ?DOC(
     " Appends a string onto the end of a bytes tree.\n"
     "\n"
@@ -111,7 +111,7 @@ prepend_string(Second, First) ->
 append_string(First, Second) ->
     gleam_stdlib:iodata_append(First, gleam_stdlib:wrap_list(Second)).
 
--file("src\\gleam\\bytes_tree.gleam", 128).
+-file("src/gleam/bytes_tree.gleam", 128).
 ?DOC(
     " Creates a new bytes tree from a string tree.\n"
     "\n"
@@ -122,7 +122,7 @@ append_string(First, Second) ->
 from_string_tree(Tree) ->
     gleam_stdlib:wrap_list(Tree).
 
--file("src\\gleam\\bytes_tree.gleam", 136).
+-file("src/gleam/bytes_tree.gleam", 136).
 ?DOC(
     " Creates a new bytes tree from a bit array.\n"
     "\n"
@@ -134,7 +134,7 @@ from_bit_array(Bits) ->
     _pipe@1 = gleam_stdlib:bit_array_pad_to_bytes(_pipe),
     gleam_stdlib:wrap_list(_pipe@1).
 
--file("src\\gleam\\bytes_tree.gleam", 43).
+-file("src/gleam/bytes_tree.gleam", 43).
 ?DOC(
     " Prepends a bit array to the start of a bytes tree.\n"
     "\n"
@@ -144,7 +144,7 @@ from_bit_array(Bits) ->
 prepend(Second, First) ->
     gleam_stdlib:iodata_append(from_bit_array(First), Second).
 
--file("src\\gleam\\bytes_tree.gleam", 51).
+-file("src/gleam/bytes_tree.gleam", 51).
 ?DOC(
     " Appends a bit array to the end of a bytes tree.\n"
     "\n"
@@ -154,7 +154,7 @@ prepend(Second, First) ->
 append(First, Second) ->
     gleam_stdlib:iodata_append(First, from_bit_array(Second)).
 
--file("src\\gleam\\bytes_tree.gleam", 106).
+-file("src/gleam/bytes_tree.gleam", 106).
 ?DOC(
     " Joins a list of bit arrays into a single bytes tree.\n"
     "\n"
@@ -166,7 +166,7 @@ concat_bit_arrays(Bits) ->
     _pipe@1 = gleam@list:map(_pipe, fun(B) -> from_bit_array(B) end),
     gleam_stdlib:identity(_pipe@1).
 
--file("src\\gleam\\bytes_tree.gleam", 162).
+-file("src/gleam/bytes_tree.gleam", 162).
 -spec to_list(list(list(bytes_tree())), list(bitstring())) -> list(bitstring()).
 to_list(Stack, Acc) ->
     case Stack of
@@ -187,7 +187,7 @@ to_list(Stack, Acc) ->
             to_list([Trees, Rest@2 | Remaining_stack@3], Acc)
     end.
 
--file("src\\gleam\\bytes_tree.gleam", 155).
+-file("src/gleam/bytes_tree.gleam", 155).
 ?DOC(
     " Turns a bytes tree into a bit array.\n"
     "\n"
@@ -200,7 +200,7 @@ to_list(Stack, Acc) ->
 to_bit_array(Tree) ->
     erlang:list_to_bitstring(Tree).
 
--file("src\\gleam\\bytes_tree.gleam", 186).
+-file("src/gleam/bytes_tree.gleam", 186).
 ?DOC(
     " Returns the size of the bytes tree's content in bytes.\n"
     "\n"

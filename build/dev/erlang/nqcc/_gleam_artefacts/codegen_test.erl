@@ -1,9 +1,9 @@
 -module(codegen_test).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "test\\codegen_test.gleam").
+-define(FILEPATH, "test/codegen_test.gleam").
 -export([generate_simple_function_test/0, generate_function_with_zero_return_test/0, generate_function_with_different_name_test/0, generate_function_with_large_number_test/0, generate_function_with_negative_number_test/0, generate_preserves_function_name_test/0, generate_creates_correct_instruction_count_test/0, generate_first_instruction_is_mov_test/0, generate_second_instruction_is_ret_test/0, generate_mov_uses_immediate_operand_test/0, generate_mov_targets_register_test/0]).
 
--file("test\\codegen_test.gleam", 7).
+-file("test/codegen_test.gleam", 7).
 -spec generate_simple_function_test() -> nil.
 generate_simple_function_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 42}}}},
@@ -14,7 +14,7 @@ generate_simple_function_test() ->
             {function, <<"main"/utf8>>, [{mov, {imm, 42}, register}, ret]}}
     ).
 
--file("test\\codegen_test.gleam", 22).
+-file("test/codegen_test.gleam", 22).
 -spec generate_function_with_zero_return_test() -> nil.
 generate_function_with_zero_return_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 0}}}},
@@ -24,7 +24,7 @@ generate_function_with_zero_return_test() ->
         {program, {function, <<"main"/utf8>>, [{mov, {imm, 0}, register}, ret]}}
     ).
 
--file("test\\codegen_test.gleam", 37).
+-file("test/codegen_test.gleam", 37).
 -spec generate_function_with_different_name_test() -> nil.
 generate_function_with_different_name_test() ->
     Program = {program, {function, <<"foo"/utf8>>, {return, {constant, 100}}}},
@@ -35,7 +35,7 @@ generate_function_with_different_name_test() ->
             {function, <<"foo"/utf8>>, [{mov, {imm, 100}, register}, ret]}}
     ).
 
--file("test\\codegen_test.gleam", 52).
+-file("test/codegen_test.gleam", 52).
 -spec generate_function_with_large_number_test() -> nil.
 generate_function_with_large_number_test() ->
     Program = {program, {function, <<"test"/utf8>>, {return, {constant, 999}}}},
@@ -46,7 +46,7 @@ generate_function_with_large_number_test() ->
             {function, <<"test"/utf8>>, [{mov, {imm, 999}, register}, ret]}}
     ).
 
--file("test\\codegen_test.gleam", 67).
+-file("test/codegen_test.gleam", 67).
 -spec generate_function_with_negative_number_test() -> nil.
 generate_function_with_negative_number_test() ->
     Program = {program,
@@ -58,7 +58,7 @@ generate_function_with_negative_number_test() ->
             {function, <<"negative"/utf8>>, [{mov, {imm, -1}, register}, ret]}}
     ).
 
--file("test\\codegen_test.gleam", 85).
+-file("test/codegen_test.gleam", 85).
 -spec generate_preserves_function_name_test() -> nil.
 generate_preserves_function_name_test() ->
     Program = {program,
@@ -70,7 +70,7 @@ generate_preserves_function_name_test() ->
             gleeunit@should:equal(_pipe, <<"my_function_name"/utf8>>)
     end.
 
--file("test\\codegen_test.gleam", 99).
+-file("test/codegen_test.gleam", 99).
 -spec generate_creates_correct_instruction_count_test() -> nil.
 generate_creates_correct_instruction_count_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 42}}}},
@@ -85,7 +85,7 @@ generate_creates_correct_instruction_count_test() ->
             gleeunit@should:equal(_pipe@1, 2)
     end.
 
--file("test\\codegen_test.gleam", 112).
+-file("test/codegen_test.gleam", 112).
 -spec generate_first_instruction_is_mov_test() -> nil.
 generate_first_instruction_is_mov_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 42}}}},
@@ -104,7 +104,7 @@ generate_first_instruction_is_mov_test() ->
             gleeunit@should:be_true(false)
     end.
 
--file("test\\codegen_test.gleam", 127).
+-file("test/codegen_test.gleam", 127).
 -spec generate_second_instruction_is_ret_test() -> nil.
 generate_second_instruction_is_ret_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 42}}}},
@@ -123,7 +123,7 @@ generate_second_instruction_is_ret_test() ->
             gleeunit@should:be_true(false)
     end.
 
--file("test\\codegen_test.gleam", 142).
+-file("test/codegen_test.gleam", 142).
 -spec generate_mov_uses_immediate_operand_test() -> nil.
 generate_mov_uses_immediate_operand_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 123}}}},
@@ -143,7 +143,7 @@ generate_mov_uses_immediate_operand_test() ->
             gleeunit@should:be_true(false)
     end.
 
--file("test\\codegen_test.gleam", 158).
+-file("test/codegen_test.gleam", 158).
 -spec generate_mov_targets_register_test() -> nil.
 generate_mov_targets_register_test() ->
     Program = {program, {function, <<"main"/utf8>>, {return, {constant, 42}}}},

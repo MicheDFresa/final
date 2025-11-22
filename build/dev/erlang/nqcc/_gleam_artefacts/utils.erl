@@ -1,7 +1,7 @@
 -module(utils).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\utils.gleam").
--export([get_extension/1, validate_extension/1, replace_extension/2, chop_extension/1, run_command/2, cleanup_file/2, with_cleanup/3, clean_project_files/1]).
+-define(FILEPATH, "src/utils.gleam").
+-export([get_extension/1, validate_extension/1, replace_extension/2, chop_extension/1, run_command/2, cleanup_file/2, with_cleanup/3, clean_project_files/1, clean_ast_output/0, clean_test_ast_output/0]).
 
 -if(?OTP_RELEASE >= 27).
 -define(MODULEDOC(Str), -moduledoc(Str)).
@@ -11,7 +11,7 @@
 -define(DOC(Str), -compile([])).
 -endif.
 
--file("src\\utils.gleam", 43).
+-file("src/utils.gleam", 43).
 ?DOC(
     " Extract the file extension from a filename including the dot\n"
     "\n"
@@ -44,7 +44,7 @@ get_extension(Filename) ->
                 end)/binary>>
     end.
 
--file("src\\utils.gleam", 22).
+-file("src/utils.gleam", 22).
 ?DOC(
     " Validate that a filename has an acceptable C source file extension\n"
     "\n"
@@ -75,7 +75,7 @@ validate_extension(Filename) ->
                     Ext/binary>>}
     end.
 
--file("src\\utils.gleam", 69).
+-file("src/utils.gleam", 69).
 ?DOC(
     " Replace a file's extension with a new one, preserving the base name\n"
     "\n"
@@ -109,7 +109,7 @@ replace_extension(Filename, New_extension) ->
             end
     end.
 
--file("src\\utils.gleam", 95).
+-file("src/utils.gleam", 95).
 ?DOC(
     " Remove the extension from a filename, keeping everything else\n"
     "\n"
@@ -142,7 +142,7 @@ chop_extension(Filename) ->
             end
     end.
 
--file("src\\utils.gleam", 122).
+-file("src/utils.gleam", 122).
 ?DOC(
     " Execute a system command with arguments and return success/failure\n"
     "\n"
@@ -190,7 +190,7 @@ run_command(Cmd, Args) ->
                     Reason/binary>>}
     end.
 
--file("src\\utils.gleam", 163).
+-file("src/utils.gleam", 163).
 ?DOC(
     " Conditionally delete a file based on debug mode setting\n"
     "\n"
@@ -218,7 +218,7 @@ cleanup_file(File_path, Debug) ->
             nil
     end.
 
--file("src\\utils.gleam", 188).
+-file("src/utils.gleam", 188).
 ?DOC(
     " Execute a function with automatic file cleanup afterwards\n"
     "\n"
@@ -239,14 +239,14 @@ cleanup_file(File_path, Debug) ->
 -spec with_cleanup(
     binary(),
     boolean(),
-    fun((binary()) -> {ok, KAV} | {error, binary()})
-) -> {ok, KAV} | {error, binary()}.
+    fun((binary()) -> {ok, BIJ} | {error, binary()})
+) -> {ok, BIJ} | {error, binary()}.
 with_cleanup(File_path, Debug, Callback) ->
     Result = Callback(File_path),
     cleanup_file(File_path, Debug),
     Result.
 
--file("src\\utils.gleam", 219).
+-file("src/utils.gleam", 219).
 ?DOC(
     " Clean all intermediate and executable files generated from a source file\n"
     "\n"
@@ -284,3 +284,17 @@ clean_project_files(Src_file) ->
     ),
     _ = simplifile_erl:delete(Base_name),
     gleam_stdlib:println(<<"Cleaned: "/utf8, Base_name/binary>>).
+
+-file("src/utils.gleam", 238).
+?DOC(" Clean only the AST output file from parse mode\n").
+-spec clean_ast_output() -> nil.
+clean_ast_output() ->
+    _ = simplifile_erl:delete(<<"ast_output.txt"/utf8>>),
+    gleam_stdlib:println(<<"Cleaned: ast_output.txt"/utf8>>).
+
+-file("src/utils.gleam", 244).
+?DOC(" Clean only the test AST output file from tests\n").
+-spec clean_test_ast_output() -> nil.
+clean_test_ast_output() ->
+    _ = simplifile_erl:delete(<<"ast_output_test.txt"/utf8>>),
+    gleam_stdlib:println(<<"Cleaned: ast_output_test.txt"/utf8>>).

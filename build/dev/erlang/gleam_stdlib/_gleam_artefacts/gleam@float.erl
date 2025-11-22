@@ -1,6 +1,6 @@
 -module(gleam@float).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
--define(FILEPATH, "src\\gleam\\float.gleam").
+-define(FILEPATH, "src/gleam/float.gleam").
 -export([parse/1, to_string/1, compare/2, min/2, max/2, clamp/3, ceiling/1, floor/1, truncate/1, absolute_value/1, loosely_compare/3, loosely_equals/3, power/2, square_root/1, negate/1, round/1, to_precision/2, sum/1, product/1, random/0, modulo/2, divide/2, add/2, multiply/2, subtract/2, logarithm/1, exponential/1]).
 
 -if(?OTP_RELEASE >= 27).
@@ -44,7 +44,7 @@
     " in mathematics.\n"
 ).
 
--file("src\\gleam\\float.gleam", 51).
+-file("src/gleam/float.gleam", 51).
 ?DOC(
     " Attempts to parse a string as a `Float`, returning `Error(Nil)` if it was\n"
     " not possible.\n"
@@ -65,7 +65,7 @@
 parse(String) ->
     gleam_stdlib:parse_float(String).
 
--file("src\\gleam\\float.gleam", 64).
+-file("src/gleam/float.gleam", 64).
 ?DOC(
     " Returns the string representation of the provided `Float`.\n"
     "\n"
@@ -80,7 +80,7 @@ parse(String) ->
 to_string(X) ->
     gleam_stdlib:float_to_string(X).
 
--file("src\\gleam\\float.gleam", 95).
+-file("src/gleam/float.gleam", 95).
 ?DOC(
     " Compares two `Float`s, returning an `Order`:\n"
     " `Lt` for lower than, `Eq` for equals, or `Gt` for greater than.\n"
@@ -112,7 +112,7 @@ compare(A, B) ->
             end
     end.
 
--file("src\\gleam\\float.gleam", 176).
+-file("src/gleam/float.gleam", 176).
 ?DOC(
     " Compares two `Float`s, returning the smaller of the two.\n"
     "\n"
@@ -133,7 +133,7 @@ min(A, B) ->
             B
     end.
 
--file("src\\gleam\\float.gleam", 192).
+-file("src/gleam/float.gleam", 192).
 ?DOC(
     " Compares two `Float`s, returning the larger of the two.\n"
     "\n"
@@ -154,7 +154,7 @@ max(A, B) ->
             B
     end.
 
--file("src\\gleam\\float.gleam", 75).
+-file("src/gleam/float.gleam", 75).
 ?DOC(
     " Restricts a `Float` between a lower and upper bound.\n"
     "\n"
@@ -171,7 +171,7 @@ clamp(X, Min_bound, Max_bound) ->
     _pipe@1 = min(_pipe, Max_bound),
     max(_pipe@1, Min_bound).
 
--file("src\\gleam\\float.gleam", 210).
+-file("src/gleam/float.gleam", 210).
 ?DOC(
     " Rounds the value to the next highest whole number as a `Float`.\n"
     "\n"
@@ -186,7 +186,7 @@ clamp(X, Min_bound, Max_bound) ->
 ceiling(X) ->
     math:ceil(X).
 
--file("src\\gleam\\float.gleam", 223).
+-file("src/gleam/float.gleam", 223).
 ?DOC(
     " Rounds the value to the next lowest whole number as a `Float`.\n"
     "\n"
@@ -201,7 +201,7 @@ ceiling(X) ->
 floor(X) ->
     math:floor(X).
 
--file("src\\gleam\\float.gleam", 261).
+-file("src/gleam/float.gleam", 261).
 ?DOC(
     " Returns the value as an `Int`, truncating all decimal digits.\n"
     "\n"
@@ -216,7 +216,7 @@ floor(X) ->
 truncate(X) ->
     erlang:trunc(X).
 
--file("src\\gleam\\float.gleam", 311).
+-file("src/gleam/float.gleam", 311).
 ?DOC(
     " Returns the absolute value of the input as a `Float`.\n"
     "\n"
@@ -242,7 +242,7 @@ absolute_value(X) ->
             +0.0 - X
     end.
 
--file("src\\gleam\\float.gleam", 125).
+-file("src/gleam/float.gleam", 125).
 ?DOC(
     " Compares two `Float`s within a tolerance, returning an `Order`:\n"
     " `Lt` for lower than, `Eq` for equals, or `Gt` for greater than.\n"
@@ -274,7 +274,7 @@ loosely_compare(A, B, Tolerance) ->
             compare(A, B)
     end.
 
--file("src\\gleam\\float.gleam", 158).
+-file("src/gleam/float.gleam", 158).
 ?DOC(
     " Checks for equality of two `Float`s within a tolerance,\n"
     " returning an `Bool`.\n"
@@ -302,7 +302,7 @@ loosely_equals(A, B, Tolerance) ->
     Difference = absolute_value(A - B),
     Difference =< Tolerance.
 
--file("src\\gleam\\float.gleam", 348).
+-file("src/gleam/float.gleam", 348).
 ?DOC(
     " Returns the results of the base being raised to the power of the\n"
     " exponent, as a `Float`.\n"
@@ -346,7 +346,7 @@ power(Base, Exponent) ->
             {ok, math:pow(Base, Exponent)}
     end.
 
--file("src\\gleam\\float.gleam", 380).
+-file("src/gleam/float.gleam", 380).
 ?DOC(
     " Returns the square root of the input as a `Float`.\n"
     "\n"
@@ -366,7 +366,7 @@ power(Base, Exponent) ->
 square_root(X) ->
     power(X, 0.5).
 
--file("src\\gleam\\float.gleam", 393).
+-file("src/gleam/float.gleam", 393).
 ?DOC(
     " Returns the negative of the value provided.\n"
     "\n"
@@ -381,7 +381,7 @@ square_root(X) ->
 negate(X) ->
     -1.0 * X.
 
--file("src\\gleam\\float.gleam", 240).
+-file("src/gleam/float.gleam", 240).
 ?DOC(
     " Rounds the value to the nearest whole number as an `Int`.\n"
     "\n"
@@ -401,7 +401,7 @@ negate(X) ->
 round(X) ->
     erlang:round(X).
 
--file("src\\gleam\\float.gleam", 280).
+-file("src/gleam/float.gleam", 280).
 ?DOC(
     " Converts the value to a given precision as a `Float`.\n"
     " The precision is the number of allowed decimal places.\n"
@@ -441,7 +441,7 @@ to_precision(X, Precision) ->
             end
     end.
 
--file("src\\gleam\\float.gleam", 410).
+-file("src/gleam/float.gleam", 410).
 -spec sum_loop(list(float()), float()) -> float().
 sum_loop(Numbers, Initial) ->
     case Numbers of
@@ -452,7 +452,7 @@ sum_loop(Numbers, Initial) ->
             Initial
     end.
 
--file("src\\gleam\\float.gleam", 406).
+-file("src/gleam/float.gleam", 406).
 ?DOC(
     " Sums a list of `Float`s.\n"
     "\n"
@@ -467,7 +467,7 @@ sum_loop(Numbers, Initial) ->
 sum(Numbers) ->
     sum_loop(Numbers, +0.0).
 
--file("src\\gleam\\float.gleam", 430).
+-file("src/gleam/float.gleam", 430).
 -spec product_loop(list(float()), float()) -> float().
 product_loop(Numbers, Initial) ->
     case Numbers of
@@ -478,7 +478,7 @@ product_loop(Numbers, Initial) ->
             Initial
     end.
 
--file("src\\gleam\\float.gleam", 426).
+-file("src/gleam/float.gleam", 426).
 ?DOC(
     " Multiplies a list of `Float`s and returns the product.\n"
     "\n"
@@ -493,7 +493,7 @@ product_loop(Numbers, Initial) ->
 product(Numbers) ->
     product_loop(Numbers, 1.0).
 
--file("src\\gleam\\float.gleam", 452).
+-file("src/gleam/float.gleam", 452).
 ?DOC(
     " Generates a random float between the given zero (inclusive) and one\n"
     " (exclusive).\n"
@@ -512,7 +512,7 @@ product(Numbers) ->
 random() ->
     rand:uniform().
 
--file("src\\gleam\\float.gleam", 481).
+-file("src/gleam/float.gleam", 481).
 ?DOC(
     " Computes the modulo of an float division of inputs as a `Result`.\n"
     "\n"
@@ -555,7 +555,7 @@ modulo(Dividend, Divisor) ->
                     end) * Divisor)}
     end.
 
--file("src\\gleam\\float.gleam", 502).
+-file("src/gleam/float.gleam", 502).
 ?DOC(
     " Returns division of the inputs as a `Result`.\n"
     "\n"
@@ -585,7 +585,7 @@ divide(A, B) ->
                 end}
     end.
 
--file("src\\gleam\\float.gleam", 533).
+-file("src/gleam/float.gleam", 533).
 ?DOC(
     " Adds two floats together.\n"
     "\n"
@@ -615,7 +615,7 @@ divide(A, B) ->
 add(A, B) ->
     A + B.
 
--file("src\\gleam\\float.gleam", 561).
+-file("src/gleam/float.gleam", 561).
 ?DOC(
     " Multiplies two floats together.\n"
     "\n"
@@ -645,7 +645,7 @@ add(A, B) ->
 multiply(A, B) ->
     A * B.
 
--file("src\\gleam\\float.gleam", 594).
+-file("src/gleam/float.gleam", 594).
 ?DOC(
     " Subtracts one float from another.\n"
     "\n"
@@ -680,7 +680,7 @@ multiply(A, B) ->
 subtract(A, B) ->
     A - B.
 
--file("src\\gleam\\float.gleam", 623).
+-file("src/gleam/float.gleam", 623).
 ?DOC(
     " Returns the natural logarithm (base e) of the given as a `Result`. If the\n"
     " input is less than or equal to 0, returns `Error(Nil)`.\n"
@@ -717,7 +717,7 @@ logarithm(X) ->
             {ok, math:log(X)}
     end.
 
--file("src\\gleam\\float.gleam", 661).
+-file("src/gleam/float.gleam", 661).
 ?DOC(
     " Returns e (Euler's number) raised to the power of the given exponent, as\n"
     " a `Float`.\n"

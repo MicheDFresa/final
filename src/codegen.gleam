@@ -116,5 +116,15 @@ fn convert_statement(statement: ast.Statement) -> List(assembly.Instruction) {
 fn convert_expression(expr: ast.Expression) -> assembly.Operand {
   case expr {
     ast.Constant(i) -> assembly.Imm(i)
+    ast.Unary(op, e) -> {
+      case convert_expression(e) {
+        assembly.Imm(v) ->
+          case op {
+            ast.Negate -> assembly.Imm(-v)
+            ast.Complement -> assembly.Imm(-v - 1)
+          }
+        _ -> assembly.Register
+      }
+    }
   }
 }
