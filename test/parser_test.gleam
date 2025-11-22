@@ -271,3 +271,53 @@ pub fn parse_error_extra_tokens_test() {
   parser.parse(tokens)
   |> should.be_error()
 }
+
+pub fn parse_unary_negate_test() {
+  let tokens = [
+    tokens.KWInt,
+    tokens.Identifier("main"),
+    tokens.OpenParen,
+    tokens.KWVoid,
+    tokens.CloseParen,
+    tokens.OpenBrace,
+    tokens.KWReturn,
+    tokens.Minus,
+    tokens.Constant(42),
+    tokens.Semicolon,
+    tokens.CloseBrace,
+  ]
+
+  parser.parse(tokens)
+  |> should.be_ok()
+  |> should.equal(
+    ast.Program(ast.Function(
+      name: "main",
+      body: ast.Return(ast.Unary(ast.Negate, ast.Constant(42))),
+    )),
+  )
+}
+
+pub fn parse_unary_complement_test() {
+  let tokens = [
+    tokens.KWInt,
+    tokens.Identifier("main"),
+    tokens.OpenParen,
+    tokens.KWVoid,
+    tokens.CloseParen,
+    tokens.OpenBrace,
+    tokens.KWReturn,
+    tokens.Tilde,
+    tokens.Constant(5),
+    tokens.Semicolon,
+    tokens.CloseBrace,
+  ]
+
+  parser.parse(tokens)
+  |> should.be_ok()
+  |> should.equal(
+    ast.Program(ast.Function(
+      name: "main",
+      body: ast.Return(ast.Unary(ast.Complement, ast.Constant(5))),
+    )),
+  )
+}

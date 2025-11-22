@@ -169,3 +169,41 @@ pub fn generate_mov_targets_register_test() {
     _ -> should.be_true(False)
   }
 }
+
+pub fn codegen_unary_negate_test() {
+  let program =
+    ast.Program(ast.Function(
+      name: "main",
+      body: ast.Return(ast.Unary(ast.Negate, ast.Constant(42))),
+    ))
+
+  let asm = codegen.generate(program)
+  case asm {
+    assembly.Program(assembly.Function(_, instructions)) ->
+      case instructions {
+        [assembly.Mov(assembly.Imm(v), assembly.Register), assembly.Ret] ->
+          v |> should.equal(-42)
+        _ -> should.be_true(False)
+      }
+    _ -> should.be_true(False)
+  }
+}
+
+pub fn codegen_unary_complement_test() {
+  let program =
+    ast.Program(ast.Function(
+      name: "main",
+      body: ast.Return(ast.Unary(ast.Complement, ast.Constant(5))),
+    ))
+
+  let asm = codegen.generate(program)
+  case asm {
+    assembly.Program(assembly.Function(_, instructions)) ->
+      case instructions {
+        [assembly.Mov(assembly.Imm(v), assembly.Register), assembly.Ret] ->
+          v |> should.equal(-6)
+        _ -> should.be_true(False)
+      }
+    _ -> should.be_true(False)
+  }
+}
