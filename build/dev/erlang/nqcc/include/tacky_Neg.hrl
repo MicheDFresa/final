@@ -1,0 +1,1 @@
+-record(neg, {src :: tacky:operand(), dst :: tacky:operand()}).

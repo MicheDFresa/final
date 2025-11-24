@@ -1,0 +1,1 @@
+-record(result, {instrs :: list(tacky:instr()), next :: integer()}).

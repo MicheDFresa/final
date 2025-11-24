@@ -109,10 +109,16 @@ compile_to_ast(Source) ->
 compile_to_asm(Source) ->
     gleam@result:'try'(
         compile_to_ast(Source),
-        fun(Ast) -> {ok, codegen:generate(Ast)} end
+        fun(Ast) ->
+            Tacky_prog = tacky:lower_program(Ast),
+            {ok, tacky:to_assembly(Tacky_prog, case Ast of
+                        {program, {function, Name, _}} ->
+                            Name
+                    end)}
+        end
     ).
 
--file("src/compiler.gleam", 190).
+-file("src/compiler.gleam", 196).
 ?DOC(
     " Format a token for user-friendly display\n"
     "\n"
@@ -163,7 +169,7 @@ format_token(Token) ->
             <<"TILDE"/utf8>>
     end.
 
--file("src/compiler.gleam", 222).
+-file("src/compiler.gleam", 228).
 ?DOC(
     " Read source file content with proper error handling\n"
     "\n"

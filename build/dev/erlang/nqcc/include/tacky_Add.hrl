@@ -1,0 +1,1 @@
+-record(add, {a :: tacky:operand(), b :: tacky:operand(), dst :: tacky:operand()}).

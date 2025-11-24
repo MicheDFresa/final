@@ -1,8 +1,8 @@
 import assembly
 import ast
 import ast_printer
-import codegen
 import emitter
+import tacky
 
 import gleam/int
 import gleam/io
@@ -177,7 +177,13 @@ fn compile_to_ast(source: String) -> Result(ast.Program, CompileError) {
 /// - If codegen fails, it indicates a compiler bug, not user error
 fn compile_to_asm(source: String) -> Result(assembly.Assembly, CompileError) {
   use ast <- result.try(compile_to_ast(source))
-  Ok(codegen.generate(ast))
+  // Lower AST -> tacky IR -> assembly via tacky
+  let tacky_prog = tacky.lower_program(ast)
+  Ok(
+    tacky.to_assembly(tacky_prog, case ast {
+      ast.Program(ast.Function(name, _)) -> name
+    }),
+  )
 }
 
 /// Format a token for user-friendly display

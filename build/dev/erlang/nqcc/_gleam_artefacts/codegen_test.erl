@@ -1,7 +1,7 @@
 -module(codegen_test).
 -compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "test/codegen_test.gleam").
--export([generate_simple_function_test/0, generate_function_with_zero_return_test/0, generate_function_with_different_name_test/0, generate_function_with_large_number_test/0, generate_function_with_negative_number_test/0, generate_preserves_function_name_test/0, generate_creates_correct_instruction_count_test/0, generate_first_instruction_is_mov_test/0, generate_second_instruction_is_ret_test/0, generate_mov_uses_immediate_operand_test/0, generate_mov_targets_register_test/0]).
+-export([generate_simple_function_test/0, generate_function_with_zero_return_test/0, generate_function_with_different_name_test/0, generate_function_with_large_number_test/0, generate_function_with_negative_number_test/0, generate_preserves_function_name_test/0, generate_creates_correct_instruction_count_test/0, generate_first_instruction_is_mov_test/0, generate_second_instruction_is_ret_test/0, generate_mov_uses_immediate_operand_test/0, generate_mov_targets_register_test/0, codegen_unary_negate_test/0, codegen_unary_complement_test/0]).
 
 -file("test/codegen_test.gleam", 7).
 -spec generate_simple_function_test() -> nil.
@@ -160,4 +160,42 @@ generate_mov_targets_register_test() ->
 
         _ ->
             gleeunit@should:be_true(false)
+    end.
+
+-file("test/codegen_test.gleam", 173).
+-spec codegen_unary_negate_test() -> nil.
+codegen_unary_negate_test() ->
+    Program = {program,
+        {function, <<"main"/utf8>>, {return, {unary, negate, {constant, 42}}}}},
+    Asm = codegen:generate(Program),
+    case Asm of
+        {program, {function, _, Instructions}} ->
+            case Instructions of
+                [{mov, {imm, V}, register}, ret] ->
+                    _pipe = V,
+                    gleeunit@should:equal(_pipe, -42);
+
+                _ ->
+                    gleeunit@should:be_true(false)
+            end
+    end.
+
+-file("test/codegen_test.gleam", 191).
+-spec codegen_unary_complement_test() -> nil.
+codegen_unary_complement_test() ->
+    Program = {program,
+        {function,
+            <<"main"/utf8>>,
+            {return, {unary, complement, {constant, 5}}}}},
+    Asm = codegen:generate(Program),
+    case Asm of
+        {program, {function, _, Instructions}} ->
+            case Instructions of
+                [{mov, {imm, V}, register}, ret] ->
+                    _pipe = V,
+                    gleeunit@should:equal(_pipe, -6);
+
+                _ ->
+                    gleeunit@should:be_true(false)
+            end
     end.

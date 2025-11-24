@@ -185,7 +185,6 @@ pub fn codegen_unary_negate_test() {
           v |> should.equal(-42)
         _ -> should.be_true(False)
       }
-    _ -> should.be_true(False)
   }
 }
 
@@ -204,6 +203,5 @@ pub fn codegen_unary_complement_test() {
           v |> should.equal(-6)
         _ -> should.be_true(False)
       }
-    _ -> should.be_true(False)
   }
 }

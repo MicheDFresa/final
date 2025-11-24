@@ -1,6 +1,10 @@
-
-  .globl main
-main:
+	.section	__TEXT,__text,regular,pure_instructions
+	.globl	_main
+	.p2align	4, 0x90
+_main:
+	pushq	%rbp
+	movq	%rsp, %rbp
 	movl $-6, %eax
-	ret
-	.section .note.GNU-stack,"",@progbits
+	popq	%rbp
+	retq
+.subsections_via_symbols
