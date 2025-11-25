@@ -8,6 +8,9 @@ pub type Instr {
   Move(src: Operand, dst: Operand)
   Add(a: Operand, b: Operand, dst: Operand)
   Sub(a: Operand, b: Operand, dst: Operand)
+  Mul(a: Operand, b: Operand, dst: Operand)
+  Div(a: Operand, b: Operand, dst: Operand)
+  Rem(a: Operand, b: Operand, dst: Operand)
   Neg(src: Operand, dst: Operand)
   Label(name: String)
   Jump(name: String)
@@ -42,6 +45,27 @@ pub fn instr_to_string(i: Instr) -> String {
       <> operand_to_string(dst)
     Sub(a, b, dst) ->
       "sub "
+      <> operand_to_string(a)
+      <> ", "
+      <> operand_to_string(b)
+      <> " -> "
+      <> operand_to_string(dst)
+    Mul(a, b, dst) ->
+      "mul "
+      <> operand_to_string(a)
+      <> ", "
+      <> operand_to_string(b)
+      <> " -> "
+      <> operand_to_string(dst)
+    Div(a, b, dst) ->
+      "div "
+      <> operand_to_string(a)
+      <> ", "
+      <> operand_to_string(b)
+      <> " -> "
+      <> operand_to_string(dst)
+    Rem(a, b, dst) ->
+      "rem "
       <> operand_to_string(a)
       <> ", "
       <> operand_to_string(b)
@@ -103,6 +127,26 @@ fn lower_return(expr: ast.Expression, next_tmp: Int) -> LowerResult {
       Result([Move(Imm(i), Reg("ret")), Jump("exit")], next_tmp)
     }
 
+    ast.Binary(op, left, right) -> {
+      // Delegate to lower_expression and then move last temp into ret
+      case lower_expression(ast.Binary(op, left, right), next_tmp) {
+        Result(instrs, next1) -> {
+          // If lowering produced an immediate move into a temp, collapse it into ret
+          case instrs {
+            [Move(Imm(v), Reg(_)), ..] ->
+              Result([Move(Imm(v), Reg("ret")), Jump("exit")], next1)
+            _ -> {
+              // The result of lower_expression will be in r(next1 - 1)
+              let src = Reg("r" <> int.to_string(next1 - 1))
+              let full =
+                list.append(instrs, [Move(src, Reg("ret")), Jump("exit")])
+              Result(full, next1)
+            }
+          }
+        }
+      }
+    }
+
     ast.Unary(op, inner) -> {
       case inner {
         ast.Constant(i) -> {
@@ -141,6 +185,49 @@ fn lower_expression(e: ast.Expression, next_tmp: Int) -> LowerResult {
   case e {
     ast.Constant(i) -> {
       Result([Move(Imm(i), Reg("r" <> int.to_string(next_tmp)))], next_tmp + 1)
+    }
+    ast.Binary(op, left, right) -> {
+      // constant folding for binary ops on immediates
+      case left, right {
+        ast.Constant(a), ast.Constant(b) -> {
+          let v = case op {
+            ast.Add -> a + b
+            ast.Subtract -> a - b
+            ast.Multiply -> a * b
+            ast.Divide -> a / b
+            ast.Remainder -> a % b
+          }
+          Result(
+            [Move(Imm(v), Reg("r" <> int.to_string(next_tmp)))],
+            next_tmp + 1,
+          )
+        }
+        _, _ -> {
+          // lower left, then right, then emit op into new dst
+          case lower_expression(left, next_tmp) {
+            Result(lhs_instrs, next1) -> {
+              case lower_expression(right, next1) {
+                Result(rhs_instrs, next2) -> {
+                  let a_reg = Reg("r" <> int.to_string(next1 - 1))
+                  let b_reg = Reg("r" <> int.to_string(next2 - 1))
+                  let dst = Reg("r" <> int.to_string(next2))
+                  let instr = case op {
+                    ast.Add -> Add(a_reg, b_reg, dst)
+                    ast.Subtract -> Sub(a_reg, b_reg, dst)
+                    ast.Multiply -> Mul(a_reg, b_reg, dst)
+                    ast.Divide -> Div(a_reg, b_reg, dst)
+                    ast.Remainder -> Rem(a_reg, b_reg, dst)
+                  }
+                  Result(
+                    list.append(list.append(lhs_instrs, rhs_instrs), [instr]),
+                    next2 + 1,
+                  )
+                }
+              }
+            }
+          }
+        }
+      }
     }
     ast.Unary(op, inner) -> {
       case inner {

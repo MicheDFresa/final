@@ -92,5 +92,20 @@ fn expression_to_string(expr: Expression, indent: Int) -> String {
       }
       pad <> "Unary: " <> opname <> "\n" <> expression_to_string(e, indent + 2)
     }
+    ast.Binary(op, l, r) -> {
+      let opname = case op {
+        ast.Add -> "+"
+        ast.Subtract -> "-"
+        ast.Multiply -> "*"
+        ast.Divide -> "/"
+        ast.Remainder -> "%"
+      }
+      pad
+      <> "Binary: "
+      <> opname
+      <> "\n"
+      <> expression_to_string(l, indent + 2)
+      <> expression_to_string(r, indent + 2)
+    }
   }
 }

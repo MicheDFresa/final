@@ -7,6 +7,9 @@
 -type instr() :: {move, operand(), operand()} |
     {add, operand(), operand(), operand()} |
     {sub, operand(), operand(), operand()} |
+    {mul, operand(), operand(), operand()} |
+    {'div', operand(), operand(), operand()} |
+    {'rem', operand(), operand(), operand()} |
     {neg, operand(), operand()} |
     {label, binary()} |
     {jump, binary()}.
@@ -17,7 +20,7 @@
 
 -type lower_result() :: {result, list(instr()), integer()}.
 
--file("src/tacky.gleam", 25).
+-file("src/tacky.gleam", 28).
 -spec operand_to_string(operand()) -> binary().
 operand_to_string(Op) ->
     case Op of
@@ -28,7 +31,7 @@ operand_to_string(Op) ->
             erlang:integer_to_binary(I)
     end.
 
--file("src/tacky.gleam", 32).
+-file("src/tacky.gleam", 35).
 -spec instr_to_string(instr()) -> binary().
 instr_to_string(I) ->
     case I of
@@ -51,10 +54,31 @@ instr_to_string(I) ->
                     " -> "/utf8>>/binary,
                 (operand_to_string(Dst@2))/binary>>;
 
-        {neg, Src@1, Dst@3} ->
-            <<<<<<"neg "/utf8, (operand_to_string(Src@1))/binary>>/binary,
+        {mul, A@2, B@2, Dst@3} ->
+            <<<<<<<<<<"mul "/utf8, (operand_to_string(A@2))/binary>>/binary,
+                            ", "/utf8>>/binary,
+                        (operand_to_string(B@2))/binary>>/binary,
                     " -> "/utf8>>/binary,
                 (operand_to_string(Dst@3))/binary>>;
+
+        {'div', A@3, B@3, Dst@4} ->
+            <<<<<<<<<<"div "/utf8, (operand_to_string(A@3))/binary>>/binary,
+                            ", "/utf8>>/binary,
+                        (operand_to_string(B@3))/binary>>/binary,
+                    " -> "/utf8>>/binary,
+                (operand_to_string(Dst@4))/binary>>;
+
+        {'rem', A@4, B@4, Dst@5} ->
+            <<<<<<<<<<"rem "/utf8, (operand_to_string(A@4))/binary>>/binary,
+                            ", "/utf8>>/binary,
+                        (operand_to_string(B@4))/binary>>/binary,
+                    " -> "/utf8>>/binary,
+                (operand_to_string(Dst@5))/binary>>;
+
+        {neg, Src@1, Dst@6} ->
+            <<<<<<"neg "/utf8, (operand_to_string(Src@1))/binary>>/binary,
+                    " -> "/utf8>>/binary,
+                (operand_to_string(Dst@6))/binary>>;
 
         {label, Name} ->
             <<"label "/utf8, Name/binary>>;
@@ -63,7 +87,7 @@ instr_to_string(I) ->
             <<"jump "/utf8, Name@1/binary>>
     end.
 
--file("src/tacky.gleam", 57).
+-file("src/tacky.gleam", 81).
 -spec program_to_string(program()) -> binary().
 program_to_string(P) ->
     case P of
@@ -73,12 +97,12 @@ program_to_string(P) ->
             gleam@string:join(_pipe@1, <<"\n"/utf8>>)
     end.
 
--file("src/tacky.gleam", 71).
+-file("src/tacky.gleam", 95).
 -spec fresh_tmp(integer()) -> binary().
 fresh_tmp(N) ->
     <<"t"/utf8, (erlang:integer_to_binary(N))/binary>>.
 
--file("src/tacky.gleam", 140).
+-file("src/tacky.gleam", 184).
 -spec lower_expression(ast:expression(), integer()) -> lower_result().
 lower_expression(E, Next_tmp) ->
     case E of
@@ -91,15 +115,30 @@ lower_expression(E, Next_tmp) ->
                                 (erlang:integer_to_binary(Next_tmp))/binary>>}}],
                 Next_tmp + 1};
 
-        {unary, Op, Inner} ->
-            case Inner of
-                {constant, I@1} ->
+        {binary, Op, Left, Right} ->
+            case {Left, Right} of
+                {{constant, A}, {constant, B}} ->
                     V = case Op of
-                        negate ->
-                            - I@1;
+                        add ->
+                            A + B;
 
-                        complement ->
-                            - I@1 - 1
+                        subtract ->
+                            A - B;
+
+                        multiply ->
+                            A * B;
+
+                        divide ->
+                            case B of
+                                0 -> 0;
+                                Gleam@denominator -> A div Gleam@denominator
+                            end;
+
+                        remainder ->
+                            case B of
+                                0 -> 0;
+                                Gleam@denominator@1 -> A rem Gleam@denominator@1
+                            end
                     end,
                     {result,
                         [{move,
@@ -109,39 +148,97 @@ lower_expression(E, Next_tmp) ->
                                         (erlang:integer_to_binary(Next_tmp))/binary>>}}],
                         Next_tmp + 1};
 
+                {_, _} ->
+                    case lower_expression(Left, Next_tmp) of
+                        {result, Lhs_instrs, Next1} ->
+                            case lower_expression(Right, Next1) of
+                                {result, Rhs_instrs, Next2} ->
+                                    A_reg = {reg,
+                                        <<"r"/utf8,
+                                            (erlang:integer_to_binary(Next1 - 1))/binary>>},
+                                    B_reg = {reg,
+                                        <<"r"/utf8,
+                                            (erlang:integer_to_binary(Next2 - 1))/binary>>},
+                                    Dst = {reg,
+                                        <<"r"/utf8,
+                                            (erlang:integer_to_binary(Next2))/binary>>},
+                                    Instr = case Op of
+                                        add ->
+                                            {add, A_reg, B_reg, Dst};
+
+                                        subtract ->
+                                            {sub, A_reg, B_reg, Dst};
+
+                                        multiply ->
+                                            {mul, A_reg, B_reg, Dst};
+
+                                        divide ->
+                                            {'div', A_reg, B_reg, Dst};
+
+                                        remainder ->
+                                            {'rem', A_reg, B_reg, Dst}
+                                    end,
+                                    {result,
+                                        lists:append(
+                                            lists:append(Lhs_instrs, Rhs_instrs),
+                                            [Instr]
+                                        ),
+                                        Next2 + 1}
+                            end
+                    end
+            end;
+
+        {unary, Op@1, Inner} ->
+            case Inner of
+                {constant, I@1} ->
+                    V@1 = case Op@1 of
+                        negate ->
+                            - I@1;
+
+                        complement ->
+                            - I@1 - 1
+                    end,
+                    {result,
+                        [{move,
+                                {imm, V@1},
+                                {reg,
+                                    <<"r"/utf8,
+                                        (erlang:integer_to_binary(Next_tmp))/binary>>}}],
+                        Next_tmp + 1};
+
                 _ ->
                     case lower_expression(Inner, Next_tmp) of
-                        {result, Inner_instrs, Next1} ->
-                            Dst = {reg,
+                        {result, Inner_instrs, Next1@1} ->
+                            Dst@1 = {reg,
                                 <<"r"/utf8,
-                                    (erlang:integer_to_binary(Next1))/binary>>},
-                            Op_instr = case Op of
+                                    (erlang:integer_to_binary(Next1@1))/binary>>},
+                            Op_instr = case Op@1 of
                                 negate ->
                                     {neg,
                                         {reg,
                                             <<"r"/utf8,
                                                 (erlang:integer_to_binary(
-                                                    Next1 - 1
+                                                    Next1@1 - 1
                                                 ))/binary>>},
-                                        Dst};
+                                        Dst@1};
 
                                 complement ->
                                     {neg,
                                         {reg,
                                             <<"r"/utf8,
                                                 (erlang:integer_to_binary(
-                                                    Next1 - 1
+                                                    Next1@1 - 1
                                                 ))/binary>>},
-                                        Dst}
+                                        Dst@1}
                             end,
                             {result,
                                 lists:append(Inner_instrs, [Op_instr]),
-                                Next1 + 1}
+                                Next1@1 + 1}
                     end
             end
     end.
 
--file("src/tacky.gleam", 100).
+-file("src/tacky.gleam", 124).
 -spec lower_return(ast:expression(), integer()) -> lower_result().
 lower_return(Expr, Next_tmp) ->
     case Expr of
@@ -151,10 +248,33 @@ lower_return(Expr, Next_tmp) ->
                     {jump, <<"exit"/utf8>>}],
                 Next_tmp};
 
-        {unary, Op, Inner} ->
+        {binary, Op, Left, Right} ->
+            case lower_expression({binary, Op, Left, Right}, Next_tmp) of
+                {result, Instrs, Next1} ->
+                    case Instrs of
+                        [{move, {imm, V}, {reg, _}} | _] ->
+                            {result,
+                                [{move, {imm, V}, {reg, <<"ret"/utf8>>}},
+                                    {jump, <<"exit"/utf8>>}],
+                                Next1};
+
+                        _ ->
+                            Src = {reg,
+                                <<"r"/utf8,
+                                    (erlang:integer_to_binary(Next1 - 1))/binary>>},
+                            Full = lists:append(
+                                Instrs,
+                                [{move, Src, {reg, <<"ret"/utf8>>}},
+                                    {jump, <<"exit"/utf8>>}]
+                            ),
+                            {result, Full, Next1}
+                    end
+            end;
+
+        {unary, Op@1, Inner} ->
             case Inner of
                 {constant, I@1} ->
-                    V = case Op of
+                    V@1 = case Op@1 of
                         negate ->
                             - I@1;
 
@@ -162,15 +282,15 @@ lower_return(Expr, Next_tmp) ->
                             - I@1 - 1
                     end,
                     {result,
-                        [{move, {imm, V}, {reg, <<"ret"/utf8>>}},
+                        [{move, {imm, V@1}, {reg, <<"ret"/utf8>>}},
                             {jump, <<"exit"/utf8>>}],
                         Next_tmp};
 
                 _ ->
                     Tmp_name = fresh_tmp(Next_tmp),
                     case lower_expression(Inner, Next_tmp + 1) of
-                        {result, Inner_instrs, Next1} ->
-                            Op_instr = case Op of
+                        {result, Inner_instrs, Next1@1} ->
+                            Op_instr = case Op@1 of
                                 negate ->
                                     {neg,
                                         {reg, Tmp_name},
@@ -181,7 +301,7 @@ lower_return(Expr, Next_tmp) ->
                                         {reg, Tmp_name},
                                         {reg, <<"ret"/utf8>>}}
                             end,
-                            Extra = case Op of
+                            Extra = case Op@1 of
                                 complement ->
                                     [{sub,
                                             {imm, 1},
@@ -196,13 +316,13 @@ lower_return(Expr, Next_tmp) ->
                                 Rest1,
                                 [{jump, <<"exit"/utf8>>}]
                             ),
-                            Full = lists:append(Inner_instrs, Rest2),
-                            {result, Full, Next1}
+                            Full@1 = lists:append(Inner_instrs, Rest2),
+                            {result, Full@1, Next1@1}
                     end
             end
     end.
 
--file("src/tacky.gleam", 94).
+-file("src/tacky.gleam", 118).
 -spec lower_statement(ast:statement(), integer()) -> lower_result().
 lower_statement(S, Next_tmp) ->
     case S of
@@ -210,7 +330,7 @@ lower_statement(S, Next_tmp) ->
             lower_return(Expr, Next_tmp)
     end.
 
--file("src/tacky.gleam", 75).
+-file("src/tacky.gleam", 99).
 -spec lower_program(ast:program()) -> program().
 lower_program(P) ->
     case P of
@@ -233,7 +353,7 @@ lower_program(P) ->
             end
     end.
 
--file("src/tacky.gleam", 175).
+-file("src/tacky.gleam", 262).
 -spec to_assembly(program(), binary()) -> assembly:assembly().
 to_assembly(P, Name) ->
     case P of

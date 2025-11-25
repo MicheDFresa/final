@@ -1,3 +1,9 @@
-Function: test
+Function: div_rem
   Return:
-    Constant: 5
+    Binary: +
+      Binary: /
+        Constant: 20
+        Constant: 3
+      Binary: %
+        Constant: 4
+        Constant: 3

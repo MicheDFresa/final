@@ -166,10 +166,25 @@ format_token(Token) ->
             <<"MINUS"/utf8>>;
 
         tilde ->
-            <<"TILDE"/utf8>>
+            <<"TILDE"/utf8>>;
+
+        plus ->
+            <<"PLUS"/utf8>>;
+
+        star ->
+            <<"STAR"/utf8>>;
+
+        slash ->
+            <<"SLASH"/utf8>>;
+
+        percent ->
+            <<"PERCENT"/utf8>>;
+
+        comment ->
+            <<"COMMENT"/utf8>>
     end.
 
--file("src/compiler.gleam", 228).
+-file("src/compiler.gleam", 233).
 ?DOC(
     " Read source file content with proper error handling\n"
     "\n"

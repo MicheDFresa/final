@@ -1,0 +1,1 @@
+-record(mul, {a :: tacky:operand(), b :: tacky:operand(), dst :: tacky:operand()}).

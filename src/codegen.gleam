@@ -116,6 +116,21 @@ fn convert_statement(statement: ast.Statement) -> List(assembly.Instruction) {
 fn convert_expression(expr: ast.Expression) -> assembly.Operand {
   case expr {
     ast.Constant(i) -> assembly.Imm(i)
+    ast.Binary(op, l, r) -> {
+      case l, r {
+        ast.Constant(a), ast.Constant(b) -> {
+          let v = case op {
+            ast.Add -> a + b
+            ast.Subtract -> a - b
+            ast.Multiply -> a * b
+            ast.Divide -> a / b
+            ast.Remainder -> a % b
+          }
+          assembly.Imm(v)
+        }
+        _, _ -> assembly.Register
+      }
+    }
     ast.Unary(op, e) -> {
       case convert_expression(e) {
         assembly.Imm(v) ->

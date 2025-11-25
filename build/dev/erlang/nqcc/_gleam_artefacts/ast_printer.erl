@@ -42,7 +42,29 @@ expression_to_string(Expr, Indent) ->
             end,
             <<<<<<<<Pad/binary, "Unary: "/utf8>>/binary, Opname/binary>>/binary,
                     "\n"/utf8>>/binary,
-                (expression_to_string(E, Indent + 2))/binary>>
+                (expression_to_string(E, Indent + 2))/binary>>;
+
+        {binary, Op@1, L, R} ->
+            Opname@1 = case Op@1 of
+                add ->
+                    <<"+"/utf8>>;
+
+                subtract ->
+                    <<"-"/utf8>>;
+
+                multiply ->
+                    <<"*"/utf8>>;
+
+                divide ->
+                    <<"/"/utf8>>;
+
+                remainder ->
+                    <<"%"/utf8>>
+            end,
+            <<<<<<<<<<Pad/binary, "Binary: "/utf8>>/binary, Opname@1/binary>>/binary,
+                        "\n"/utf8>>/binary,
+                    (expression_to_string(L, Indent + 2))/binary>>/binary,
+                (expression_to_string(R, Indent + 2))/binary>>
     end.
 
 -file("src/ast_printer.gleam", 65).

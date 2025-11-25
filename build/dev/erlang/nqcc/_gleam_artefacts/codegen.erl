@@ -46,15 +46,46 @@ convert_expression(Expr) ->
         {constant, I} ->
             {imm, I};
 
-        {unary, Op, E} ->
+        {binary, Op, L, R} ->
+            case {L, R} of
+                {{constant, A}, {constant, B}} ->
+                    V = case Op of
+                        add ->
+                            A + B;
+
+                        subtract ->
+                            A - B;
+
+                        multiply ->
+                            A * B;
+
+                        divide ->
+                            case B of
+                                0 -> 0;
+                                Gleam@denominator -> A div Gleam@denominator
+                            end;
+
+                        remainder ->
+                            case B of
+                                0 -> 0;
+                                Gleam@denominator@1 -> A rem Gleam@denominator@1
+                            end
+                    end,
+                    {imm, V};
+
+                {_, _} ->
+                    register
+            end;
+
+        {unary, Op@1, E} ->
             case convert_expression(E) of
-                {imm, V} ->
-                    case Op of
+                {imm, V@1} ->
+                    case Op@1 of
                         negate ->
-                            {imm, - V};
+                            {imm, - V@1};
 
                         complement ->
-                            {imm, - V - 1}
+                            {imm, - V@1 - 1}
                     end;
 
                 _ ->

@@ -23,13 +23,18 @@
     close_brace |
     semicolon |
     minus |
-    tilde.
+    tilde |
+    plus |
+    star |
+    slash |
+    percent |
+    comment.
 
 -type token_def() :: {token_def,
         gleam@regexp:regexp(),
         fun((binary()) -> token())}.
 
--file("src/tokens.gleam", 178).
+-file("src/tokens.gleam", 183).
 ?DOC(
     " Creates a converter function for tokens that match fixed strings\n"
     "\n"
@@ -47,7 +52,7 @@
 literal(Token) ->
     fun(_) -> Token end.
 
--file("src/tokens.gleam", 194).
+-file("src/tokens.gleam", 199).
 ?DOC(
     " Convert matched identifier/keyword strings to appropriate tokens\n"
     "\n"
@@ -78,7 +83,7 @@ convert_identifier(S) ->
             {identifier, Other}
     end.
 
--file("src/tokens.gleam", 215).
+-file("src/tokens.gleam", 220).
 ?DOC(
     " Convert numeric string literals to integer constant tokens\n"
     "\n"
@@ -105,10 +110,10 @@ convert_int(S) ->
                     file => <<?FILEPATH/utf8>>,
                     module => <<"tokens"/utf8>>,
                     function => <<"convert_int"/utf8>>,
-                    line => 218})
+                    line => 223})
     end.
 
--file("src/tokens.gleam", 242).
+-file("src/tokens.gleam", 247).
 ?DOC(
     " Define all token patterns and their converters for the C language lexer\n"
     "\n"
@@ -187,16 +192,81 @@ token_defs() ->
                                                                         fun(
                                                                             Tilde_def
                                                                         ) ->
-                                                                            {ok,
-                                                                                [Identifier_def,
-                                                                                    Constant_def,
-                                                                                    Open_paren_def,
-                                                                                    Close_paren_def,
-                                                                                    Open_brace_def,
-                                                                                    Close_brace_def,
-                                                                                    Semicolon_def,
-                                                                                    Minus_def,
-                                                                                    Tilde_def]}
+                                                                            gleam@result:'try'(
+                                                                                Def(
+                                                                                    <<"\\+"/utf8>>,
+                                                                                    literal(
+                                                                                        plus
+                                                                                    )
+                                                                                ),
+                                                                                fun(
+                                                                                    Plus_def
+                                                                                ) ->
+                                                                                    gleam@result:'try'(
+                                                                                        Def(
+                                                                                            <<"\\*"/utf8>>,
+                                                                                            literal(
+                                                                                                star
+                                                                                            )
+                                                                                        ),
+                                                                                        fun(
+                                                                                            Star_def
+                                                                                        ) ->
+                                                                                            gleam@result:'try'(
+                                                                                                Def(
+                                                                                                    <<"\\/"/utf8>>,
+                                                                                                    literal(
+                                                                                                        slash
+                                                                                                    )
+                                                                                                ),
+                                                                                                fun(
+                                                                                                    Slash_def
+                                                                                                ) ->
+                                                                                                    gleam@result:'try'(
+                                                                                                        Def(
+                                                                                                            <<"%"/utf8>>,
+                                                                                                            literal(
+                                                                                                                percent
+                                                                                                            )
+                                                                                                        ),
+                                                                                                        fun(
+                                                                                                            Percent_def
+                                                                                                        ) ->
+                                                                                                            gleam@result:'try'(
+                                                                                                                Def(
+                                                                                                                    <<"//.*"/utf8>>,
+                                                                                                                    literal(
+                                                                                                                        comment
+                                                                                                                    )
+                                                                                                                ),
+                                                                                                                fun(
+                                                                                                                    Comment_def
+                                                                                                                ) ->
+                                                                                                                    {ok,
+                                                                                                                        [Identifier_def,
+                                                                                                                            Constant_def,
+                                                                                                                            Open_paren_def,
+                                                                                                                            Close_paren_def,
+                                                                                                                            Open_brace_def,
+                                                                                                                            Close_brace_def,
+                                                                                                                            Semicolon_def,
+                                                                                                                            Minus_def,
+                                                                                                                            Tilde_def,
+                                                                                                                            Plus_def,
+                                                                                                                            Star_def,
+                                                                                                                            Slash_def,
+                                                                                                                            Percent_def,
+                                                                                                                            Comment_def]}
+                                                                                                                end
+                                                                                                            )
+                                                                                                        end
+                                                                                                    )
+                                                                                                end
+                                                                                            )
+                                                                                        end
+                                                                                    )
+                                                                                end
+                                                                            )
                                                                         end
                                                                     )
                                                                 end

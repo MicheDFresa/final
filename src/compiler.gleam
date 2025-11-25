@@ -207,6 +207,11 @@ fn format_token(token: tokens.Token) -> String {
     tokens.Semicolon -> "SEMICOLON"
     tokens.Minus -> "MINUS"
     tokens.Tilde -> "TILDE"
+    tokens.Plus -> "PLUS"
+    tokens.Star -> "STAR"
+    tokens.Slash -> "SLASH"
+    tokens.Percent -> "PERCENT"
+    tokens.Comment -> "COMMENT"
   }
 }
 

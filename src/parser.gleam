@@ -270,25 +270,91 @@ fn parse_statement(
 fn parse_expression(
   stream: TokenStream,
 ) -> Result(#(Expression, TokenStream), ParseError) {
-  // Minimal change: allow unary prefix before integer constant
+  // Implement precedence-climbing parser for binary operators
+  // Operator precedences (higher number = higher precedence):
+  // * / %  -> 3
+  // + -    -> 2
+  // unary  -> 4 (handled in parse_prefix)
+
+  parse_expression_bp(stream, 0)
+}
+
+fn parse_expression_bp(
+  stream: TokenStream,
+  min_bp: Int,
+) -> Result(#(Expression, TokenStream), ParseError) {
+  // Parse prefix (unary) or primary
+  use #(left, s) <- result.try(parse_prefix(stream))
+
+  parse_expression_bp_loop(left, s, min_bp)
+}
+
+fn parse_prefix(
+  stream: TokenStream,
+) -> Result(#(Expression, TokenStream), ParseError) {
   case stream.tokens {
     [tokens.Minus, ..] -> {
       use #(_, s2) <- result.try(take_token(stream))
-      use #(expr, s3) <- result.try(parse_integer(s2))
+      use #(expr, s3) <- result.try(parse_prefix(s2))
       case expr {
         ast.Constant(i) -> Ok(#(ast.Unary(ast.Negate, ast.Constant(i)), s3))
-        _ -> Ok(#(expr, s3))
+        _ -> Ok(#(ast.Unary(ast.Negate, expr), s3))
       }
     }
     [tokens.Tilde, ..] -> {
       use #(_, s2) <- result.try(take_token(stream))
-      use #(expr, s3) <- result.try(parse_integer(s2))
+      use #(expr, s3) <- result.try(parse_prefix(s2))
       case expr {
         ast.Constant(i) -> Ok(#(ast.Unary(ast.Complement, ast.Constant(i)), s3))
-        _ -> Ok(#(expr, s3))
+        _ -> Ok(#(ast.Unary(ast.Complement, expr), s3))
       }
     }
+    [tokens.OpenParen, ..] -> {
+      use #(_, s2) <- result.try(take_token(stream))
+      use #(expr, s3) <- result.try(parse_expression_bp(s2, 0))
+      use #(_, s4) <- result.try(expect_token(s3, tokens.CloseParen))
+      Ok(#(expr, s4))
+    }
     _ -> parse_integer(stream)
+  }
+}
+
+// Helper loop for precedence climbing (module-level)
+fn parse_expression_bp_loop(
+  left: Expression,
+  s: TokenStream,
+  min_bp: Int,
+) -> Result(#(Expression, TokenStream), ParseError) {
+  case s.tokens {
+    [] -> Ok(#(left, s))
+    [tok, ..] -> {
+      // Map token to operator and binding powers if it's a binary operator
+      case operator_bp(tok) {
+        Ok(#(op, l_bp, r_bp)) ->
+          case l_bp < min_bp {
+            True -> Ok(#(left, s))
+            False -> {
+              use #(_, s2) <- result.try(take_token(s))
+              use #(right, s3) <- result.try(parse_expression_bp(s2, r_bp))
+              let new_left = ast.Binary(op, left, right)
+              parse_expression_bp_loop(new_left, s3, min_bp)
+            }
+          }
+        Error(_) -> Ok(#(left, s))
+      }
+    }
+  }
+}
+
+// Return operator and (left_bp, right_bp) for known binary operator tokens
+fn operator_bp(tok: tokens.Token) -> Result(#(ast.BinaryOp, Int, Int), Nil) {
+  case tok {
+    tokens.Star -> Ok(#(ast.Multiply, 3, 4))
+    tokens.Slash -> Ok(#(ast.Divide, 3, 4))
+    tokens.Percent -> Ok(#(ast.Remainder, 3, 4))
+    tokens.Plus -> Ok(#(ast.Add, 2, 3))
+    tokens.Minus -> Ok(#(ast.Subtract, 2, 3))
+    _ -> Error(Nil)
   }
 }
 

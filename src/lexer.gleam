@@ -1,9 +1,11 @@
 // Write here method for printing token tree
 
+// Write here method for printing token tree
+
 import gleam/list
 import gleam/regexp
 import gleam/string
-import tokens.{type Token, type TokenDef, token_defs}
+import tokens.{type Token, type TokenDef, token_defs, Comment}
 
 /// Error type for lexical analysis failures
 /// Wraps a descriptive string message about what went wrong during tokenization
@@ -31,7 +33,16 @@ pub fn lex(input: String) -> Result(List(Token), LexError) {
   case token_defs() {
     Ok(defs) ->
       case lex_recursive(input, defs) {
-        Ok(tokens) -> Ok(tokens)
+        Ok(tokens) -> {
+          // Remove comment tokens from final stream
+          let filtered = list.filter(tokens, fn(t) {
+            case t {
+              Comment -> False
+              _ -> True
+            }
+          })
+          Ok(filtered)
+        }
         Error(err) -> Error(LexError(err))
       }
     Error(_) -> Error(LexError("Failed to initialize token definitions"))

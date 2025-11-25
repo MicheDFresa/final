@@ -16,7 +16,32 @@
 
 -type token_stream() :: {token_stream, list(tokens:token()), integer()}.
 
--file("src/parser.gleam", 487).
+-file("src/parser.gleam", 350).
+-spec operator_bp(tokens:token()) -> {ok,
+        {ast:binary_op(), integer(), integer()}} |
+    {error, nil}.
+operator_bp(Tok) ->
+    case Tok of
+        star ->
+            {ok, {multiply, 3, 4}};
+
+        slash ->
+            {ok, {divide, 3, 4}};
+
+        percent ->
+            {ok, {remainder, 3, 4}};
+
+        plus ->
+            {ok, {add, 2, 3}};
+
+        minus ->
+            {ok, {subtract, 2, 3}};
+
+        _ ->
+            {error, nil}
+    end.
+
+-file("src/parser.gleam", 553).
 ?DOC(
     " Consume single token from stream and advance position\n"
     "\n"
@@ -67,7 +92,7 @@ take_token(Stream) ->
             {ok, {Head, {token_stream, Tail, erlang:element(3, Stream) + 1}}}
     end.
 
--file("src/parser.gleam", 327).
+-file("src/parser.gleam", 393).
 ?DOC(
     " Parse integer constant expression - literal numeric values\n"
     "\n"
@@ -119,94 +144,7 @@ parse_integer(Stream) ->
             {error, E}
     end.
 
--file("src/parser.gleam", 270).
-?DOC(
-    " Parse expression - value-producing language constructs\n"
-    "\n"
-    " Expression grammar strategy:\n"
-    " - Currently delegates to integer constant parsing\n"
-    " - Foundation for operator precedence and associativity\n"
-    " - Future: arithmetic operators, function calls, variables\n"
-    "\n"
-    " Expression hierarchy (future extensions):\n"
-    " - Primary expressions: constants, identifiers, parenthesized expressions\n"
-    " - Unary expressions: negation, logical not, address-of\n"
-    " - Binary expressions: arithmetic, comparison, logical operators\n"
-    " - Assignment expressions: variable modification\n"
-    " - Function call expressions: function invocation with arguments\n"
-    "\n"
-    " Why start with constants only:\n"
-    " - Simplest expression type for complete compilation pipeline\n"
-    " - No operator precedence parsing complexity\n"
-    " - Foundation for more sophisticated expression parsing\n"
-    " - Sufficient for return statement values\n"
-    "\n"
-    " Future parsing approach:\n"
-    " - Recursive descent with precedence climbing\n"
-    " - Separate parsing functions for each precedence level\n"
-    " - Left-to-right associativity for same-precedence operators\n"
-    " - Proper handling of parentheses for grouping\n"
-    "\n"
-    " Expression evaluation:\n"
-    " - Expressions produce values during code generation\n"
-    " - Type checking ensures expression consistency\n"
-    " - Constant folding optimizes compile-time known values\n"
-    " - Complex expressions generate instruction sequences\n"
-).
--spec parse_expression(token_stream()) -> {ok,
-        {ast:expression(), token_stream()}} |
-    {error, parse_error()}.
-parse_expression(Stream) ->
-    case erlang:element(2, Stream) of
-        [minus | _] ->
-            gleam@result:'try'(
-                take_token(Stream),
-                fun(_use0) ->
-                    {_, S2} = _use0,
-                    gleam@result:'try'(
-                        parse_integer(S2),
-                        fun(_use0@1) ->
-                            {Expr, S3} = _use0@1,
-                            case Expr of
-                                {constant, I} ->
-                                    {ok, {{unary, negate, {constant, I}}, S3}};
-
-                                _ ->
-                                    {ok, {Expr, S3}}
-                            end
-                        end
-                    )
-                end
-            );
-
-        [tilde | _] ->
-            gleam@result:'try'(
-                take_token(Stream),
-                fun(_use0@2) ->
-                    {_, S2@1} = _use0@2,
-                    gleam@result:'try'(
-                        parse_integer(S2@1),
-                        fun(_use0@3) ->
-                            {Expr@1, S3@1} = _use0@3,
-                            case Expr@1 of
-                                {constant, I@1} ->
-                                    {ok,
-                                        {{unary, complement, {constant, I@1}},
-                                            S3@1}};
-
-                                _ ->
-                                    {ok, {Expr@1, S3@1}}
-                            end
-                        end
-                    )
-                end
-            );
-
-        _ ->
-            parse_integer(Stream)
-    end.
-
--file("src/parser.gleam", 378).
+-file("src/parser.gleam", 444).
 ?DOC(
     " Parse identifier token - variable and function names\n"
     "\n"
@@ -264,7 +202,7 @@ parse_identifier(Stream) ->
             {error, E}
     end.
 
--file("src/parser.gleam", 429).
+-file("src/parser.gleam", 495).
 ?DOC(
     " Consume specific expected token from stream with validation\n"
     "\n"
@@ -327,6 +265,133 @@ expect_token(Stream, Expected) ->
         {error, E} ->
             {error, E}
     end.
+
+-file("src/parser.gleam", 292).
+-spec parse_prefix(token_stream()) -> {ok, {ast:expression(), token_stream()}} |
+    {error, parse_error()}.
+parse_prefix(Stream) ->
+    case erlang:element(2, Stream) of
+        [minus | _] ->
+            gleam@result:'try'(
+                take_token(Stream),
+                fun(_use0) ->
+                    {_, S2} = _use0,
+                    gleam@result:'try'(
+                        parse_prefix(S2),
+                        fun(_use0@1) ->
+                            {Expr, S3} = _use0@1,
+                            case Expr of
+                                {constant, I} ->
+                                    {ok, {{unary, negate, {constant, I}}, S3}};
+
+                                _ ->
+                                    {ok, {{unary, negate, Expr}, S3}}
+                            end
+                        end
+                    )
+                end
+            );
+
+        [tilde | _] ->
+            gleam@result:'try'(
+                take_token(Stream),
+                fun(_use0@2) ->
+                    {_, S2@1} = _use0@2,
+                    gleam@result:'try'(
+                        parse_prefix(S2@1),
+                        fun(_use0@3) ->
+                            {Expr@1, S3@1} = _use0@3,
+                            case Expr@1 of
+                                {constant, I@1} ->
+                                    {ok,
+                                        {{unary, complement, {constant, I@1}},
+                                            S3@1}};
+
+                                _ ->
+                                    {ok, {{unary, complement, Expr@1}, S3@1}}
+                            end
+                        end
+                    )
+                end
+            );
+
+        [open_paren | _] ->
+            gleam@result:'try'(
+                take_token(Stream),
+                fun(_use0@4) ->
+                    {_, S2@2} = _use0@4,
+                    gleam@result:'try'(
+                        parse_expression_bp(S2@2, 0),
+                        fun(_use0@5) ->
+                            {Expr@2, S3@2} = _use0@5,
+                            gleam@result:'try'(
+                                expect_token(S3@2, close_paren),
+                                fun(_use0@6) ->
+                                    {_, S4} = _use0@6,
+                                    {ok, {Expr@2, S4}}
+                                end
+                            )
+                        end
+                    )
+                end
+            );
+
+        _ ->
+            parse_integer(Stream)
+    end.
+
+-file("src/parser.gleam", 282).
+-spec parse_expression_bp(token_stream(), integer()) -> {ok,
+        {ast:expression(), token_stream()}} |
+    {error, parse_error()}.
+parse_expression_bp(Stream, Min_bp) ->
+    gleam@result:'try'(
+        parse_prefix(Stream),
+        fun(_use0) ->
+            {Left, S} = _use0,
+            parse_expression_bp_loop(Left, S, Min_bp)
+        end
+    ).
+
+-file("src/parser.gleam", 270).
+?DOC(
+    " Parse expression - value-producing language constructs\n"
+    "\n"
+    " Expression grammar strategy:\n"
+    " - Currently delegates to integer constant parsing\n"
+    " - Foundation for operator precedence and associativity\n"
+    " - Future: arithmetic operators, function calls, variables\n"
+    "\n"
+    " Expression hierarchy (future extensions):\n"
+    " - Primary expressions: constants, identifiers, parenthesized expressions\n"
+    " - Unary expressions: negation, logical not, address-of\n"
+    " - Binary expressions: arithmetic, comparison, logical operators\n"
+    " - Assignment expressions: variable modification\n"
+    " - Function call expressions: function invocation with arguments\n"
+    "\n"
+    " Why start with constants only:\n"
+    " - Simplest expression type for complete compilation pipeline\n"
+    " - No operator precedence parsing complexity\n"
+    " - Foundation for more sophisticated expression parsing\n"
+    " - Sufficient for return statement values\n"
+    "\n"
+    " Future parsing approach:\n"
+    " - Recursive descent with precedence climbing\n"
+    " - Separate parsing functions for each precedence level\n"
+    " - Left-to-right associativity for same-precedence operators\n"
+    " - Proper handling of parentheses for grouping\n"
+    "\n"
+    " Expression evaluation:\n"
+    " - Expressions produce values during code generation\n"
+    " - Type checking ensures expression consistency\n"
+    " - Constant folding optimizes compile-time known values\n"
+    " - Complex expressions generate instruction sequences\n"
+).
+-spec parse_expression(token_stream()) -> {ok,
+        {ast:expression(), token_stream()}} |
+    {error, parse_error()}.
+parse_expression(Stream) ->
+    parse_expression_bp(Stream, 0).
 
 -file("src/parser.gleam", 229).
 ?DOC(
@@ -581,3 +646,45 @@ parse_program(Stream) ->
 parse(Tokens) ->
     Stream = {token_stream, Tokens, 0},
     parse_program(Stream).
+
+-file("src/parser.gleam", 323).
+-spec parse_expression_bp_loop(ast:expression(), token_stream(), integer()) -> {ok,
+        {ast:expression(), token_stream()}} |
+    {error, parse_error()}.
+parse_expression_bp_loop(Left, S, Min_bp) ->
+    case erlang:element(2, S) of
+        [] ->
+            {ok, {Left, S}};
+
+        [Tok | _] ->
+            case operator_bp(Tok) of
+                {ok, {Op, L_bp, R_bp}} ->
+                    case L_bp < Min_bp of
+                        true ->
+                            {ok, {Left, S}};
+
+                        false ->
+                            gleam@result:'try'(
+                                take_token(S),
+                                fun(_use0) ->
+                                    {_, S2} = _use0,
+                                    gleam@result:'try'(
+                                        parse_expression_bp(S2, R_bp),
+                                        fun(_use0@1) ->
+                                            {Right, S3} = _use0@1,
+                                            New_left = {binary, Op, Left, Right},
+                                            parse_expression_bp_loop(
+                                                New_left,
+                                                S3,
+                                                Min_bp
+                                            )
+                                        end
+                                    )
+                                end
+                            )
+                    end;
+
+                {error, _} ->
+                    {ok, {Left, S}}
+            end
+    end.

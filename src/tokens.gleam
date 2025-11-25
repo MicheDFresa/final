@@ -98,6 +98,11 @@ pub type Token {
   Semicolon
   Minus
   Tilde
+  Plus
+  Star
+  Slash
+  Percent
+  Comment
 }
 
 /// Token definition - specifies how to recognize and convert lexical patterns
@@ -270,6 +275,12 @@ pub fn token_defs() -> Result(List(TokenDef), Nil) {
   use semicolon_def <- result.try(def(";", literal(Semicolon)))
   use minus_def <- result.try(def("-", literal(Minus)))
   use tilde_def <- result.try(def("~", literal(Tilde)))
+  use plus_def <- result.try(def("\\+", literal(Plus)))
+  use star_def <- result.try(def("\\*", literal(Star)))
+  use slash_def <- result.try(def("\\/", literal(Slash)))
+  use percent_def <- result.try(def("%", literal(Percent)))
+  // Comment: C-style single line comment (// ... )
+  use comment_def <- result.try(def("//.*", literal(Comment)))
 
   // Return compiled token definitions in a list
   // Lexer will try all patterns and use longest-match disambiguation
@@ -283,5 +294,10 @@ pub fn token_defs() -> Result(List(TokenDef), Nil) {
     semicolon_def,
     minus_def,
     tilde_def,
+    plus_def,
+    star_def,
+    slash_def,
+    percent_def,
+    comment_def,
   ])
 }

@@ -16,7 +16,7 @@
 
 -type match_def() :: {match_def, binary(), tokens:token_def()}.
 
--file("src/lexer.gleam", 125).
+-file("src/lexer.gleam", 136).
 ?DOC(
     " Attempt to match a single token definition against the input string\n"
     "\n"
@@ -43,7 +43,7 @@ find_match(Input, Token_def) ->
             {error, nil}
     end.
 
--file("src/lexer.gleam", 146).
+-file("src/lexer.gleam", 157).
 ?DOC(
     " Count leading whitespace characters for automatic whitespace skipping\n"
     "\n"
@@ -75,7 +75,7 @@ count_leading_ws(Input) ->
             {error, nil}
     end.
 
--file("src/lexer.gleam", 177).
+-file("src/lexer.gleam", 188).
 ?DOC(
     " Implement longest-match disambiguation for overlapping token patterns\n"
     "\n"
@@ -118,7 +118,7 @@ find_longest_match(Matches) ->
             {ok, gleam@list:fold(Rest, First, Compare_match_lengths)}
     end.
 
--file("src/lexer.gleam", 56).
+-file("src/lexer.gleam", 67).
 ?DOC(
     " Core recursive lexing function that mirrors the OCaml implementation exactly\n"
     "\n"
@@ -196,7 +196,7 @@ lex_recursive(Input, Defs) ->
             end
     end.
 
--file("src/lexer.gleam", 30).
+-file("src/lexer.gleam", 32).
 ?DOC(
     " Main entry point for lexical analysis\n"
     " Follows the OCaml lexer structure: initialize token definitions, then recursively lex\n"
@@ -213,7 +213,14 @@ lex(Input) ->
         {ok, Defs} ->
             case lex_recursive(Input, Defs) of
                 {ok, Tokens} ->
-                    {ok, Tokens};
+                    Filtered = gleam@list:filter(Tokens, fun(T) -> case T of
+                                comment ->
+                                    false;
+
+                                _ ->
+                                    true
+                            end end),
+                    {ok, Filtered};
 
                 {error, Err} ->
                     {error, {lex_error, Err}}

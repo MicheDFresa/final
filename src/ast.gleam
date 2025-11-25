@@ -39,11 +39,20 @@
 pub type Expression {
   Constant(Int)
   Unary(op: UnaryOp, expr: Expression)
+  Binary(op: BinaryOp, left: Expression, right: Expression)
 }
 
 pub type UnaryOp {
   Negate
   Complement
+}
+
+pub type BinaryOp {
+  Add
+  Subtract
+  Multiply
+  Divide
+  Remainder
 }
 
 /// Abstract Syntax Tree statement representation - actions and control flow
