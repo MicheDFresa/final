@@ -179,6 +179,10 @@ fn parse_function_definition(
 ) -> Result(#(FunctionDefinition, TokenStream), ParseError) {
   use #(_, stream) <- result.try(expect_token(stream, tokens.KWInt))
   use #(name, stream) <- result.try(parse_identifier(stream))
+  use _ <- result.try(case name {
+    "main" -> Ok(Nil)
+    _ -> Error(ParseError("Function must be named 'main'"))
+  })
   use #(_, stream) <- result.try(expect_token(stream, tokens.OpenParen))
   use #(_, stream) <- result.try(expect_token(stream, tokens.KWVoid))
   use #(_, stream) <- result.try(expect_token(stream, tokens.CloseParen))
