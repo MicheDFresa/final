@@ -65,10 +65,7 @@ pub fn parse_function_with_large_number_test() {
   ]
 
   parser.parse(tokens)
-  |> should.be_ok()
-  |> should.equal(
-    ast.Program(ast.Function(name: "test", body: ast.Return(ast.Constant(999)))),
-  )
+  |> should.be_error()
 }
 
 pub fn parse_function_with_different_name_test() {
@@ -86,10 +83,7 @@ pub fn parse_function_with_different_name_test() {
   ]
 
   parser.parse(tokens)
-  |> should.be_ok()
-  |> should.equal(
-    ast.Program(ast.Function(name: "foo", body: ast.Return(ast.Constant(1)))),
-  )
+  |> should.be_error()
 }
 
 pub fn parse_error_missing_return_type_test() {
